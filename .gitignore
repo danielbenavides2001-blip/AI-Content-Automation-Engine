@@ -16,8 +16,6 @@ models
 **/out
 **/out_long
 **/out_short/*
-!**/out_short/pre_rendered/
-!**/out_short/pre_rendered/**
 !flows/image_content_generator/out_short/next_queued_action.json
 !flows/image_content_generator/out_short/automated_posts_history.csv
 !flows/image_content_generator/out_short/ideas_tracking.csv
@@ -43,8 +41,5 @@ flows/image_content_generator/remotion/public/dynamic_audio/*.mp3
 !flows/image_content_generator/pipeline/micro_doc_catalog.json
 !flows/image_content_generator/pipeline/vox_paper_catalog.json
 !flows/image_content_generator/remotion/src/real_country_geodata.json
-!flows/image_content_generator/out_short/CaidaAvion8KmHielo_Master.mp4
 flows/image_content_generator/remotion/public/avion_hielo_assets/*_frames/
-
-!flows/image_content_generator/out_short/pre_rendered/
-!flows/image_content_generator/out_short/pre_rendered/**
+*.mp4
