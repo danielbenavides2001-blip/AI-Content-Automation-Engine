@@ -704,5 +704,53 @@
         "fb": "Powerful industrial machinery working"
       }
     ]
+  },
+  {
+    "id": "MD_18_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "Cuando un avión rompe el sonido, ¿qué ocurre realmente? ✈️💥",
+    "description": "Escuchas un estruendo brutal que sacude ventanas, y piensas: \"un avión explotó\". Pero un 'boom sónico' no es una explosión; es la física extrema del aire comprimido. ¿Alguna vez sentiste uno y te preguntaste qué lo causó?\n#FísicaAeronáutica #OndasDeChoque #VelocidadDelSonido #IngenieríaAérea #FenómenosExtremos",
+    "beats": [
+      {
+        "narration": "Un avión vuela supersónico. De repente, un estruendo brutal sacude todo a su paso.",
+        "q": "Supersonic jet flying fast",
+        "fb": "Fighter jet breaking sound barrier"
+      },
+      {
+        "narration": "No es una explosión, sino un 'boom sónico', un fenómeno físico sorprendente.",
+        "q": "Sonic boom shockwave visual",
+        "fb": "Pressure wave diagram"
+      },
+      {
+        "narration": "Un objeto volando más rápido que el sonido comprime brutalmente el aire frontal.",
+        "q": "Air compression supersonic flow",
+        "fb": "Shockwave formation animation"
+      },
+      {
+        "narration": "Este aire comprimido forma una onda de choque que el avión arrastra consigo.",
+        "q": "Jet creating shockwave cone",
+        "fb": "Supersonic shockwave physics"
+      },
+      {
+        "narration": "Imagina un cono invisible de presión intensa, que se extiende desde la aeronave.",
+        "q": "Conical shockwave illustration",
+        "fb": "Supersonic flight diagram"
+      },
+      {
+        "narration": "Este cono no es un evento único, sino una onda continua que el avión dibuja.",
+        "q": "Continuous shockwave propagation",
+        "fb": "Pressure wave movement"
+      },
+      {
+        "narration": "Cuando este cono de presión alcanza tus oídos, percibes el estruendo masivo.",
+        "q": "Sonic boom hitting ground sound",
+        "fb": "House shaking from noise"
+      },
+      {
+        "narration": "Es la prueba del ingenio humano dominando las fuerzas más extremas de la física.",
+        "q": "F-18 breaking sound barrier",
+        "fb": "Fighter jet breaking sound barrier"
+      }
+    ]
   }
 ]
