@@ -752,5 +752,53 @@
         "fb": "Fighter jet breaking sound barrier"
       }
     ]
+  },
+  {
+    "id": "MD_19_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "La estrella que gira a cientos de veces por segundo 🌀✨",
+    "description": "Imagina una cucharadita de materia pesando mil millones de toneladas. Así son las estrellas de neutrones, el objeto más denso del universo después de los agujeros negros. ¿Cómo puede existir algo tan extremo? #EstrellasNeutrones #CosmosExtremo #FísicaEstelar #AgujerosNegros #DensidadIncreíble",
+    "beats": [
+      {
+        "narration": "Tras colapsar, una estrella masiva comprime su núcleo a límites extremos.",
+        "q": "star collapsing supernova simulation",
+        "fb": "supernova explosion animation"
+      },
+      {
+        "narration": "Forma un objeto tamaño ciudad, pero más masivo que nuestro Sol.",
+        "q": "neutron star size comparison city",
+        "fb": "city night aerial view"
+      },
+      {
+        "narration": "Estrellas de neutrones giran vertiginosamente, cientos de veces por segundo.",
+        "q": "spinning neutron star animation",
+        "fb": "fast rotating star pulsar"
+      },
+      {
+        "narration": "Una cucharadita de su materia pesaría mil millones de toneladas.",
+        "q": "neutron star matter density concept",
+        "fb": "heavy dense material block"
+      },
+      {
+        "narration": "Su gravedad deforma el espacio-tiempo a su alrededor de forma poderosa.",
+        "q": "spacetime distortion gravity animation",
+        "fb": "gravitational lensing simulation"
+      },
+      {
+        "narration": "Algunas emiten haces de radiación que, al girar, se perciben como pulsos.",
+        "q": "pulsar radio beam animation",
+        "fb": "radio telescope dish array"
+      },
+      {
+        "narration": "Púlsares: faros cósmicos barriendo el universo con potentes haces.",
+        "q": "pulsar lighthouse effect animation",
+        "fb": "rotating light beam space"
+      },
+      {
+        "narration": "Laboratorio de física extrema, revela secretos profundos del universo.",
+        "q": "cosmic science laboratory concept",
+        "fb": "deep space galaxy exploration"
+      }
+    ]
   }
 ]
