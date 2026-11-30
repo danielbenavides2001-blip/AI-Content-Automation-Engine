@@ -800,5 +800,53 @@
         "fb": "deep space galaxy exploration"
       }
     ]
+  },
+  {
+    "id": "MD_20_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "El pulpo que imita 15 animales a la vez 🐙🎭",
+    "description": "Bajo el mar, un pulpo maestro del disfraz evade depredadores imitando formas y comportamientos de hasta quince criaturas peligrosas. ¿Qué otra adaptación animal te parece más asombrosa? #PulpoImitador #CamuflajeExtremo #VidaMarina #AdaptacionesAsombrosas #BiologíaMarina",
+    "beats": [
+      {
+        "narration": "Un pulpo se desliza por el lecho marino, buscando alimento sin ser visto.",
+        "q": "Mimic octopus gliding seafloor",
+        "fb": "Octopus ocean floor"
+      },
+      {
+        "narration": "De pronto, su cuerpo se estira y oscurece, transformándose en una serpiente marina.",
+        "q": "Mimic octopus imitates sea snake",
+        "fb": "Octopus shape shift"
+      },
+      {
+        "narration": "Este es el pulpo imitador, maestro indiscutible del camuflaje extremo submarino.",
+        "q": "Mimic octopus changing patterns",
+        "fb": "Octopus camouflage underwater"
+      },
+      {
+        "narration": "No solo cambia color y textura, sino que reconfigura su forma por completo.",
+        "q": "Octopus shape changing rapidly",
+        "fb": "Octopus morphing body"
+      },
+      {
+        "narration": "Puede imitar hasta quince animales venenosos o peligrosos del océano.",
+        "q": "Mimic octopus impersonating animals",
+        "fb": "Octopus mimicry underwater"
+      },
+      {
+        "narration": "Desde peces león y rayas hasta medusas o platelmintos mortales.",
+        "q": "Octopus mimicking lionfish",
+        "fb": "Octopus imitating venomous fish"
+      },
+      {
+        "narration": "Así confunde a sus depredadores, haciéndoles creer que es otra criatura.",
+        "q": "Predatory fish confused octopus",
+        "fb": "Fish avoiding octopus"
+      },
+      {
+        "narration": "Una adaptación asombrosa para sobrevivir y dominar las profundidades marinas.",
+        "q": "Mimic octopus survival skills",
+        "fb": "Underwater animal adaptation"
+      }
+    ]
   }
 ]
