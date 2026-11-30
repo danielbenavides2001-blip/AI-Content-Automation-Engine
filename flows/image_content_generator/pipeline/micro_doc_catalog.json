@@ -848,5 +848,53 @@
         "fb": "Underwater animal adaptation"
       }
     ]
+  },
+  {
+    "id": "MD_21_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "Los lagos mortales ocultos en el fondo del océano 🌊💀",
+    "description": "Imagina un lago bajo el mar, tan denso y salado que cualquier criatura que lo cruza muere al instante. Estos extraños ecosistemas albergan vida única en sus fronteras. ¿Qué otros secretos guarda la inmensidad abisal? #OceanosProfundos #GeologiaExtrema #BrinePools #VidaMarina #MisteriosDelMar",
+    "beats": [
+      {
+        "narration": "En el fondo del océano existen lagos invisibles, creados por geología extrema.",
+        "q": "Deep sea floor exploration",
+        "fb": "Underwater geological landscape"
+      },
+      {
+        "narration": "Estos lagos no son de agua, sino de salmuera cinco veces más salada que el mar.",
+        "q": "Underwater brine pool dark",
+        "fb": "Dense salty water deep sea"
+      },
+      {
+        "narration": "Se forman cuando el agua marina filtra la roca, disolviendo sal y reemergiendo.",
+        "q": "Underwater salt deposit formation",
+        "fb": "Geological process ocean floor"
+      },
+      {
+        "narration": "Con poco oxígeno y tóxicas, estas piscinas son trampas mortales para la mayoría.",
+        "q": "Toxic underwater environment",
+        "fb": "Deep ocean dangerous zone"
+      },
+      {
+        "narration": "Cualquier criatura que las cruza sufre shock fatal y se precipita al fondo.",
+        "q": "Dead fish sinking deep",
+        "fb": "Underwater creature falling"
+      },
+      {
+        "narration": "Pero en sus bordes, prosperan ecosistemas únicos con bacterias quimiosintéticas.",
+        "q": "Deep sea vent life",
+        "fb": "Underwater microbial mat"
+      },
+      {
+        "narration": "Cangrejos, gusanos y moluscos especiales se adaptan a este hábitat extremo y tóxico.",
+        "q": "Unique deep ocean creatures",
+        "fb": "Exotic marine life"
+      },
+      {
+        "narration": "Son laboratorios naturales, revelando cómo podría ser la vida en otros planetas.",
+        "q": "Scientists studying ocean floor",
+        "fb": "Underwater research exploration"
+      }
+    ]
   }
 ]
