@@ -944,5 +944,53 @@
         "fb": "amazing nature adaptation"
       }
     ]
+  },
+  {
+    "id": "MD_23_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "Fumarolas negras: vida extrema en el abismo 🌊🔥",
+    "description": "En las profundidades del océano, donde la luz solar no llega, existen chimeneas que expulsan fluidos supercalientes y ricos en minerales. Estos \"fumadores negros\" crean oasis de vida únicos.\n¿Cómo puede florecer un ecosistema entero sin la energía del sol?\n#FumarolasNegras #OceanoProfundo #GeologiaExtrema #Quimiosintesis #VidaAbisal",
+    "beats": [
+      {
+        "narration": "En el abismo marino, donde la luz solar jamás llega, existe un mundo oculto.",
+        "q": "Dark deep ocean floor",
+        "fb": "Abyssal plain dark"
+      },
+      {
+        "narration": "El agua gélida se filtra por grietas volcánicas y se sobrecalienta a más de cuatrocientos grados.",
+        "q": "Water seeping volcanic cracks",
+        "fb": "Hot water ocean floor"
+      },
+      {
+        "narration": "Al chocar con el agua fría del mar, emerge formando chimeneas gigantes.",
+        "q": "Black smoker vent forming",
+        "fb": "Hydrothermal vent emerging"
+      },
+      {
+        "narration": "Estas estructuras expulsan una densa \"humareda negra\" rica en minerales y azufre.",
+        "q": "Black smoke hydrothermal vent",
+        "fb": "Mineral rich water ocean"
+      },
+      {
+        "narration": "Son las \"fumarolas negras\", géiseres submarinos que perforan el lecho marino.",
+        "q": "Black smoker chimneys ocean",
+        "fb": "Deep sea vents active"
+      },
+      {
+        "narration": "Sorprendentemente, estas fuentes extremas sustentan un ecosistema vibrante y único.",
+        "q": "Deep sea ecosystem thriving",
+        "fb": "Thriving life deep ocean"
+      },
+      {
+        "narration": "Gusanos tubulares gigantes y cangrejos prosperan sin luz solar, ¡una maravilla!",
+        "q": "Giant tube worms crabs",
+        "fb": "Deep sea animals vents"
+      },
+      {
+        "narration": "Utilizan quimiosíntesis, convirtiendo químicos en energía, desafiando toda lógica biológica.",
+        "q": "Chemosynthesis deep sea organisms",
+        "fb": "Bacteria converting chemicals"
+      }
+    ]
   }
 ]
