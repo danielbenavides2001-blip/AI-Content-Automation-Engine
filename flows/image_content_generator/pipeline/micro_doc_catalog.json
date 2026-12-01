@@ -896,5 +896,53 @@
         "fb": "Underwater research exploration"
       }
     ]
+  },
+  {
+    "id": "MD_22_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "El maestro del camuflaje que parece una hoja 🦎🍂",
+    "description": "Este reptil de Madagascar ha evolucionado para imitar a la perfección hojas secas, cortezas o musgo. Su piel y forma lo hacen virtualmente invisible en su entorno, engañando a cualquier depredador. ¿Cómo logran pasar desapercibidos incluso a pocos centímetros de distancia?\n#Uroplatus #CamuflajeExtremo #BiologiaAsombrosa #Reptiles #Naturaleza",
+    "beats": [
+      {
+        "narration": "Este lagarto parece una hoja muerta o corteza, es un maestro del engaño.",
+        "q": "leaf-tailed gecko camouflaged tree",
+        "fb": "gecko blending tree"
+      },
+      {
+        "narration": "Son los geckos Uroplatus, transformándose virtualmente en su entorno.",
+        "q": "uroplatus gecko on branch",
+        "fb": "gecko on branch"
+      },
+      {
+        "narration": "Su piel imita hojas secas, musgo o la corteza de los árboles.",
+        "q": "uroplatus gecko bark texture",
+        "fb": "gecko skin texture"
+      },
+      {
+        "narration": "Sus colas planas y cuerpos dentados rompen perfectamente su silueta.",
+        "q": "uroplatus gecko flat tail",
+        "fb": "gecko tail camouflage"
+      },
+      {
+        "narration": "Habitan los densos bosques de Madagascar, la vegetación es su escondite.",
+        "q": "madagascar dense forest",
+        "fb": "lush madagascar jungle"
+      },
+      {
+        "narration": "Esta estrategia es vital para cazar insectos y evadir depredadores.",
+        "q": "uroplatus gecko hunting",
+        "fb": "gecko stalking prey"
+      },
+      {
+        "narration": "Permanecen inmóviles por horas, volviéndose indetectables en el paisaje.",
+        "q": "uroplatus gecko motionless",
+        "fb": "gecko still camouflaged"
+      },
+      {
+        "narration": "Una de las adaptaciones más impresionantes para sobrevivir en la naturaleza.",
+        "q": "incredible animal camouflage",
+        "fb": "amazing nature adaptation"
+      }
+    ]
   }
 ]
