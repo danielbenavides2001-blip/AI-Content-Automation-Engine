@@ -992,5 +992,53 @@
         "fb": "Bacteria converting chemicals"
       }
     ]
+  },
+  {
+    "id": "MD_24_tecnologia_mecanica",
+    "pillar": "tecnologia_industrial",
+    "title": "Microsensores: El mundo invisible que impulsa tu tecnología 🔬✨",
+    "description": "Millones de diminutas máquinas trabajan sin que las veas dentro de tu móvil, coche o consola. Fabricadas con la precisión de un microchip, estas maravillas invisibles detectan movimiento, presión y hasta el sonido. ¿Cómo logramos construir mecanismos tan complejos a una escala tan minúscula?\n#MEMS #MicroTecnologia #Ingenieria #Precision #Ciencia",
+    "beats": [
+      {
+        "narration": "Dentro de tu smartphone o coche, existen máquinas invisibles que detectan el mundo real.",
+        "q": "smartphone internal components",
+        "fb": "microchip inside phone"
+      },
+      {
+        "narration": "Hablamos de MEMS: Sistemas Microelectromecánicos, motores, engranajes y sensores minúsculos.",
+        "q": "microscopic gears turning",
+        "fb": "tiny mechanical parts"
+      },
+      {
+        "narration": "Se construyen con técnicas similares a las de los microchips de silicio, capa por capa.",
+        "q": "silicon wafer manufacturing",
+        "fb": "microchip factory cleanroom"
+      },
+      {
+        "narration": "Capas ultrafinas de material son depositadas y grabadas con una precisión extrema.",
+        "q": "photolithography process close-up",
+        "fb": "semiconductor wafer etching"
+      },
+      {
+        "narration": "Así, láseres y químicos esculpen estructuras tridimensionales microscópicas en un mismo chip.",
+        "q": "laser microfabrication silicon",
+        "fb": "advanced chip manufacturing"
+      },
+      {
+        "narration": "Crean acelerómetros que giran tu pantalla o giroscopios que estabilizan cualquier dron.",
+        "q": "drone stabilization gyroscope",
+        "fb": "smartphone accelerometer sensor"
+      },
+      {
+        "narration": "Micrófonos que capturan tu voz y sensores de presión para controlar la temperatura.",
+        "q": "MEMS microphone component",
+        "fb": "tiny pressure sensor"
+      },
+      {
+        "narration": "Una ingeniería que convierte lo inimaginable en realidad, potenciando nuestra vida diaria.",
+        "q": "futuristic microtechnology close-up",
+        "fb": "precision engineering innovations"
+      }
+    ]
   }
 ]
