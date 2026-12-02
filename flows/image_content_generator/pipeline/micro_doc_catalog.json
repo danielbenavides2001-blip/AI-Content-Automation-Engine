@@ -1083,5 +1083,48 @@
         "fb": "machined metal component"
       }
     ]
+  },
+  {
+    "id": "MD_26_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "Este pez transparente deja ver todos sus órganos en movimiento 🐟✨",
+    "description": "El pez cabeza de vidrio posee un cráneo completamente transparente que le permite rotar sus ojos tubulares dentro de su propia cabeza para vigilar a sus presas desde cualquier ángulo. ¿Cómo evolucionó una estructura tan compleja para sobrevivir en la oscuridad marina?\n#biologia #naturaleza #oceano #curiosidades #ciencia",
+    "beats": [
+      {
+        "narration": "Un extraño pez nada lentamente en las oscuras y profundas aguas del océano.",
+        "q": "deep sea fish swimming dark water",
+        "fb": "ocean abyss fish swimming"
+      },
+      {
+        "narration": "Su cabeza es completamente transparente como si fuera una cúpula de cristal puro.",
+        "q": "transparent fish head close up",
+        "fb": "clear sea creature underwater"
+      },
+      {
+        "narration": "Adentro se pueden ver claramente sus ojos verdes brillando en la oscuridad.",
+        "q": "fish glowing green eyes dark",
+        "fb": "deep sea creature glowing eyes"
+      },
+      {
+        "narration": "Esos tubos verdes son sus ojos reales girando protegidos bajo el escudo transparente.",
+        "q": "fish eyes rotating macro shot",
+        "fb": "underwater fish eye close up"
+      },
+      {
+        "narration": "Esta extraña adaptación le permite mirar hacia arriba buscando comida todo el tiempo.",
+        "q": "fish looking upwards underwater light",
+        "fb": "marine life swimming ocean"
+      },
+      {
+        "narration": "Un escudo líquido protege su cerebro de cualquier ataque mientras busca alimento.",
+        "q": "transparent animal head anatomy",
+        "fb": "marine organism underwater view"
+      },
+      {
+        "narration": "La naturaleza diseñó una armadura invisible para sobrevivir en la zona abisal.",
+        "q": "deep sea mysterious environment dark",
+        "fb": "dark ocean depths water"
+      }
+    ]
   }
 ]
