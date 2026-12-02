@@ -1040,5 +1040,48 @@
         "fb": "precision engineering innovations"
       }
     ]
+  },
+  {
+    "id": "MD_25_tecnologia_mecanica",
+    "pillar": "Tecnología industrial fascinante",
+    "title": "Cómo una fresadora CNC corta titanio sólido con precisión milimétrica ⚙️💎",
+    "description": "Una herramienta de carburo gira a quince mil revoluciones por minuto para esculpiar componentes aeroespaciales imposibles de hacer a mano. ¿Qué tan exacto crees que debe ser un motor espacial?\n#TecnologiaIndustrial #Manufactura #Ingenieria #CNC #Innovacion",
+    "beats": [
+      {
+        "narration": "Un bloque de titanio pesado se fija firmemente a la mesa de acero.",
+        "q": "metal block clamped machine",
+        "fb": "industrial machine part"
+      },
+      {
+        "narration": "Una broca de carburo comienza a girar a máxima velocidad.",
+        "q": "cnc machine spindle rotating",
+        "fb": "drill press machine"
+      },
+      {
+        "narration": "El filo de corte penetra el metal desprendiendo virutas metálicas brillantes.",
+        "q": "metal cutting machine chips",
+        "fb": "lathe machine metal"
+      },
+      {
+        "narration": "Un chorro constante de líquido refrigerante evita que la pieza se deforme.",
+        "q": "cnc coolant fluid nozzle",
+        "fb": "industrial water spray"
+      },
+      {
+        "narration": "El cabezal se mueve en tres dimensiones siguiendo un código digital exacto.",
+        "q": "robotic arm cnc movement",
+        "fb": "automated mechanical arm"
+      },
+      {
+        "narration": "Las líneas de la superficie quedan perfectamente lisas y sin ninguna imperfección.",
+        "q": "polished metal surface close up",
+        "fb": "shiny metal texture"
+      },
+      {
+        "narration": "El resultado final es una pieza compleja lista para volar al espacio.",
+        "q": "aerospace turbine blade part",
+        "fb": "machined metal component"
+      }
+    ]
   }
 ]
