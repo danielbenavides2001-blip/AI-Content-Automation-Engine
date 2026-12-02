@@ -1318,5 +1318,53 @@
         "fb": "melting ice abstract"
       }
     ]
+  },
+  {
+    "id": "MD_31_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "Este lagarto dispara sangre por los ojos para sobrevivir 🦎🩸",
+    "description": "El camaleón de Texas presiona sus senos nasales hasta romper pequeños vasos sanguíneos, lanzando un chorro tóxico a casi dos metros de distancia para espantar a los coyotes. ¿Qué otro animal conoces con una defensa tan extrema?\n\n#Biologia #Naturaleza #Curiosidades #Animales #Ciencia",
+    "beats": [
+      {
+        "narration": "Un pequeño lagarto camuflado sobre la arena seca espera inmóvil el peligro.",
+        "q": "horned lizard camouflaged desert sand",
+        "fb": "lizard desert sand closeup"
+      },
+      {
+        "narration": "Un coyote hambriento se acerca lentamente para atacarlo por sorpresa.",
+        "q": "coyote walking desert ground",
+        "fb": "wild coyote hunting"
+      },
+      {
+        "narration": "El animal aumenta la presión sanguínea dentro de su cabeza en segundos.",
+        "q": "lizard head closeup macro",
+        "fb": "reptile head detail"
+      },
+      {
+        "narration": "Los diminutos vasos sanguíneos alrededor de sus ojos se rompen con fuerza.",
+        "q": "lizard eye macro shot",
+        "fb": "reptile eye blinking"
+      },
+      {
+        "narration": "Un chorro de sangre sale disparado directamente hacia el hocico del atacante.",
+        "q": "red liquid spraying fast",
+        "fb": "water splash high speed"
+      },
+      {
+        "narration": "Este líquido sabe tan mal que el depredador huye despavorido de inmediato.",
+        "q": "coyote running away fast",
+        "fb": "wild animal running"
+      },
+      {
+        "narration": "La sangre contiene un químico especial insoportable para los cánidos.",
+        "q": "lizard on dry ground",
+        "fb": "desert reptile walking"
+      },
+      {
+        "narration": "Una perfecta estrategia evolutiva para sobrevivir en el desierto.",
+        "q": "horned lizard desertwide shot",
+        "fb": "desert landscape wide"
+      }
+    ]
   }
 ]
