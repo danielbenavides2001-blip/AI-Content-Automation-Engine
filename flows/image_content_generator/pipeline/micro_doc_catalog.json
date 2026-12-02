@@ -1366,5 +1366,48 @@
         "fb": "desert landscape wide"
       }
     ]
+  },
+  {
+    "id": "MD_32_ingenieria_extrema",
+    "pillar": "ingenieria_extrema",
+    "title": "La monstruosa máquina que excava túneles bajo la tierra 🚇🦾",
+    "description": "Una gigantesca rueda de corte giratoria tritura la roca sólida mientras avanza abriendo grandes túneles subterráneos. ¿Cómo logra soportar la tremenda presión de la tierra sin colapsar?\n\n#IngenieríaExtrema #Tuneladora #Megaestructuras #Tecnología #Construcción",
+    "beats": [
+      {
+        "narration": "Un cilindro gigantesco de acero avanza lentamente triturando toda la roca sólida",
+        "q": "giant tunnel boring machine cutterhead",
+        "fb": "tunnel boring machine underground"
+      },
+      {
+        "narration": "La rueda frontal gira con cientos de dientes de carburo muy afilados",
+        "q": "heavy duty cutterhead spinning rock",
+        "fb": "industrial machine cutting metal"
+      },
+      {
+        "narration": "Los potentes motores hidráulicos empujan la estructura hacia adelante sin detenerse jamás",
+        "q": "hydraulic pistons pushing heavy machinery",
+        "fb": "hydraulic press industrial"
+      },
+      {
+        "narration": "Un sistema interno retira toneladas de escombros usando una larga cinta transportadora",
+        "q": "conveyor belt moving rocks dirt",
+        "fb": "industrial conveyor belt mining"
+      },
+      {
+        "narration": "Los brazos mecánicos colocan bloques de concreto curvo para formar las paredes",
+        "q": "robotic arm placing concrete segments",
+        "fb": "construction workers tunnel"
+      },
+      {
+        "narration": "El escudo protector soporta millones de toneladas de presión del terreno superior",
+        "q": "underground tunnel concrete structure",
+        "fb": "dark tunnel engineering"
+      },
+      {
+        "narration": "Esta obra de ingeniería permite conectar montañas y ciudades enteras bajo tierra",
+        "q": "modern subway tunnel interior",
+        "fb": "underground metro station"
+      }
+    ]
   }
 ]
