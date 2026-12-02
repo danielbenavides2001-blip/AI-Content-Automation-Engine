@@ -1126,5 +1126,53 @@
         "fb": "dark ocean depths water"
       }
     ]
+  },
+  {
+    "id": "MD_27_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "Este ave marina escupe un aceite mortal para defenderse 🦅🔥",
+    "description": "El petrel gigante expulsa un líquido estomacal fétido y corrosivo con una precisión letal contra cualquier depredador que se acerque a su nido. ¿Conocías este mecanismo de defensa extremo en los cielos?\n#Biologia #Naturaleza #Aves #Ciencia #Curiosidades",
+    "beats": [
+      {
+        "narration": "Un ave marina solitaria descansa sobre un nido en la costa rocosa.",
+        "q": "giant petrel bird nesting coast",
+        "fb": "sea bird nest rocks"
+      },
+      {
+        "narration": "Al sentirse amenazada, regurgita un líquido denso y naranja desde su estómago.",
+        "q": "bird vomiting liquid orange",
+        "fb": "bird feeding regurgitate"
+      },
+      {
+        "narration": "Este aceite estomacal huele a pescado podrido y materia orgánica en descomposición.",
+        "q": "rotten fish dead ocean",
+        "fb": "dirty water disgusting"
+      },
+      {
+        "narration": "Dispara este chorro corrosivo con perfecta puntería a varios metros de distancia.",
+        "q": "bird spitting fluid attack",
+        "fb": "animal attack defense"
+      },
+      {
+        "narration": "El líquido destruye el plumaje de otras aves y arruina su capacidad de volar.",
+        "q": "bird feathers dirty oil",
+        "fb": "damaged bird feathers"
+      },
+      {
+        "narration": "La sustancia se adhiere tanto que resulta imposible de limpiar con agua salada.",
+        "q": "oil stuck on feather",
+        "fb": "water repellent surface"
+      },
+      {
+        "narration": "Incluso los depredadores más grandes prefieren huir antes de recibir este impacto.",
+        "q": "predator bird running away",
+        "fb": "animal running scared"
+      },
+      {
+        "narration": "Así, un simple estómago convierte al petrel en el pirata más temido del océano.",
+        "q": "giant petrel flying ocean",
+        "fb": "sea bird flying sky"
+      }
+    ]
   }
 ]
