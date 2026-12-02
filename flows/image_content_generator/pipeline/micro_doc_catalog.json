@@ -1222,5 +1222,53 @@
         "fb": "deep ocean exploration"
       }
     ]
+  },
+  {
+    "id": "MD_29_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "Por qué este metal se dobla solo al calentarlo 🔬🔥",
+    "description": "El sorprendente secreto físico de las aleaciones con memoria de forma que desafían la lógica. ¿Cómo un alambre doblado recupera su forma original con solo aplicar calor? #Física #Ciencia #Ingeniería #Curiosidades #Tecnología",
+    "beats": [
+      {
+        "narration": "Un trozo de alambre metálico deformado se sumerge dentro de agua caliente.",
+        "q": "metal wire hot water",
+        "fb": "metal wire heat"
+      },
+      {
+        "narration": "De forma inmediata, el metal recobra milagrosamente su forma original sin ayuda mecánica.",
+        "q": "shape memory alloy bending",
+        "fb": "metal bending"
+      },
+      {
+        "narration": "Esto no es magia, es el resultado exacto de la física cuántica aplicada.",
+        "q": "scientist looking at metal",
+        "fb": "laboratory microscope"
+      },
+      {
+        "narration": "Este material posee una estructura cristalina doble que cambia según la temperatura.",
+        "q": "crystal lattice structure animation",
+        "fb": "molecular structure"
+      },
+      {
+        "narration": "A bajas temperaturas, los átomos adoptan una posición flexible y fácil de alterar.",
+        "q": "atoms moving animation",
+        "fb": "particle physics"
+      },
+      {
+        "narration": "Pero al recibir calor, la red atómica regresa rápidamente a su configuración original.",
+        "q": "thermal expansion metal heat",
+        "fb": "hot metal glow"
+      },
+      {
+        "narration": "Esta tecnología ya se usa en medicina para crear stents que salvan vidas.",
+        "q": "medical stent insertion",
+        "fb": "surgery instrument"
+      },
+      {
+        "narration": "Un recordatorio de cómo la estructura molecular gobierna todo nuestro mundo físico.",
+        "q": "futuristic metal technology",
+        "fb": "modern engineering"
+      }
+    ]
   }
 ]
