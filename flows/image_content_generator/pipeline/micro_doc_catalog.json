@@ -1174,5 +1174,53 @@
         "fb": "sea bird flying sky"
       }
     ]
+  },
+  {
+    "id": "MD_28_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "El misterio del pulpo Dumbo a seis mil metros de profundidad 🐙🌊",
+    "description": "Una criatura abisal con aletas como orejas sobrevive a una presión aplastante donde la luz del Sol jamás llega. ¿Cómo es posible la vida en este infierno líquido?\n\n#Ciencia #Abismo #Oceano #BiologiaMarina #Curiosidades",
+    "beats": [
+      {
+        "narration": "A seis mil metros bajo el mar, la presión aplastaría cualquier submarino convencional.",
+        "q": "deep ocean dark water",
+        "fb": "dark ocean water"
+      },
+      {
+        "narration": "En este abismo eterno flota una de las criaturas más extrañas del planeta.",
+        "q": "dumbo octopus swimming deep sea",
+        "fb": "deep sea octopus"
+      },
+      {
+        "narration": "Su nombre común proviene de dos grandes aletas que recuerdan a un famoso elefante.",
+        "q": "octopus ears swimming underwater",
+        "fb": "deep sea creature"
+      },
+      {
+        "narration": "No posee los sacos de tinta ni los músculos defensivos de otros pulpos.",
+        "q": "transparent deep sea octopus glowing",
+        "fb": "jellyfish deep sea"
+      },
+      {
+        "narration": "Su cuerpo gelatinoso le permite neutralizar el peso de toneladas de agua salada.",
+        "q": "gelatinous marine organism underwater",
+        "fb": "underwater transparent animal"
+      },
+      {
+        "narration": "Se alimenta atrapando pequeños gusanos y crustáceos que flotan en la oscuridad absoluta.",
+        "q": "deep sea crustacean swimming",
+        "fb": "ocean floor animals"
+      },
+      {
+        "narration": "Para reproducirse, las hembras guardan esperma durante meses hasta encontrar condiciones ideales.",
+        "q": "deep sea glowing organism",
+        "fb": "benthic ocean floor"
+      },
+      {
+        "narration": "Este fantasma de las profundidades demuestra que la vida siempre encuentra un camino.",
+        "q": "mysterious deep sea exploration",
+        "fb": "deep ocean exploration"
+      }
+    ]
   }
 ]
