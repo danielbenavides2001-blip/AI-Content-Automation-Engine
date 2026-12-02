@@ -1270,5 +1270,53 @@
         "fb": "modern engineering"
       }
     ]
+  },
+  {
+    "id": "MD_30_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "Por qué el agua a veces puede hervir y congelarse al mismo tiempo 🧊🔥",
+    "description": "El punto triple del agua permite presenciar coexistencia imposible de materia gracias a la presión exacta. ¿Qué sucede exactamente en ese instante con las moléculas? #Física #Ciencia #Curiosidades #Fenómenos #Termodinámica",
+    "beats": [
+      {
+        "narration": "El agua en este recipiente hermético está a punto de experimentar un fenómeno imposible.",
+        "q": "water boiling in glass container",
+        "fb": "boiling water close up"
+      },
+      {
+        "narration": "Al extraer el aire rápidamente, la presión interior desciende de forma drástica.",
+        "q": "vacuum chamber pressure gauge operating",
+        "fb": "scientific laboratory equipment gauge"
+      },
+      {
+        "narration": "El líquido comienza a hervir con violencia aunque la temperatura desciende continuamente.",
+        "q": "water boiling vigorously in flask",
+        "fb": "boiling bubbles water"
+      },
+      {
+        "narration": "En cuestión de segundos, la superficie líquida se transforma en cristales de hielo sólidos.",
+        "q": "water freezing forming ice crystals",
+        "fb": "ice freezing macro shot"
+      },
+      {
+        "narration": "Este estado extremo se llama punto triple y desafía nuestra intuición cotidiana.",
+        "q": "triple point water physics experiment",
+        "fb": "science experiment laboratory"
+      },
+      {
+        "narration": "Aquí conviven simultáneamente el estado líquido, el sólido y el gaseoso sin alterar la energía.",
+        "q": "ice floating in boiling water",
+        "fb": "melting ice cubes macro"
+      },
+      {
+        "narration": "Todo ocurre porque la presión atmosférica exacta equilibra las tres fases del agua.",
+        "q": "pressure chamber scientific demonstration",
+        "fb": "physics laboratory equipment"
+      },
+      {
+        "narration": "Una prueba perfecta de que las leyes de la física cambian bajo condiciones extremas.",
+        "q": "ice melting science timelapse",
+        "fb": "melting ice abstract"
+      }
+    ]
   }
 ]
