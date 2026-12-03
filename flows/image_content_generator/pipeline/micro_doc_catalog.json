@@ -1639,5 +1639,48 @@
         "fb": "delicious dessert bowl top view"
       }
     ]
+  },
+  {
+    "id": "MD_38_tecnologia_mecanica",
+    "pillar": "tecnologia_mecanica",
+    "title": "La ciencia secreta detrás de las lentes de alta precisión 🔬✨",
+    "description": "Un bloque de vidrio bruto se transforma en una lente perfecta mediante un pulido atómico que desafía los límites de la física. ¿Cómo logra una máquina alinear superficies con un margen de error menor que una milésima parte de un cabello humano? #TecnologiaIndustrial #OpticaDePrecision #ManufacturaAvanzada #IngenieriaModerna #CienciaYTecnologia",
+    "beats": [
+      {
+        "narration": "Un bloque de vidrio bruto gira lentamente sobre una base de acero pesado.",
+        "q": "raw glass block spinning industrial machine",
+        "fb": "heavy industrial machine spinning"
+      },
+      {
+        "narration": "Un brazo mecánico desciende y aplica un líquido abrasivo denso y brillante.",
+        "q": "mechanical arm applying abrasive liquid",
+        "fb": "industrial arm liquid machine"
+      },
+      {
+        "narration": "Las partículas microscópicas desgastan la superficie áspera eliminando cada pequeña imperfección visible.",
+        "q": "microscopic particles polishing glass surface",
+        "fb": "industrial polishing sparks"
+      },
+      {
+        "narration": "La velocidad aumenta mientras el agua pulverizada enfría la fricción constante.",
+        "q": "water spray cooling spinning metal",
+        "fb": "water spray industrial machine"
+      },
+      {
+        "narration": "El operador examina el reflejo utilizando una luz láser de color verde.",
+        "q": "operator checking glass with laser",
+        "fb": "green laser light inspection"
+      },
+      {
+        "narration": "Patrones de interferencia coloridos aparecen confirmando una alineación absolutamente perfecta.",
+        "q": "colorful light interference patterns physics",
+        "fb": "laser light patterns physics"
+      },
+      {
+        "narration": "Esta precisión milimétrica permite fabricar los telescopios y cámaras más potentes del mundo.",
+        "q": "large telescope mirror polishing precision",
+        "fb": "modern camera lens manufacturing"
+      }
+    ]
   }
 ]
