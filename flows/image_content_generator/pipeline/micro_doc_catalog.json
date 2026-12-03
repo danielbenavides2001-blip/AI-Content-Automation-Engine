@@ -1457,5 +1457,48 @@
         "fb": "galaxy stars universe motion"
       }
     ]
+  },
+  {
+    "id": "MD_34_tecnologia_mecanica",
+    "pillar": "tecnologia_mecanica",
+    "title": "La máquina que teje satélites en el espacio 🛰️✨",
+    "description": "Una impresionante tecnología industrial fabrica estructuras kilométrica directamente en el vacío orbital sin intervención humana directa. ¿Cómo se logra mantener la precisión milimétrica a cero gravedad?\n\n#Ingeniería #TecnologíaEspacial #Manufactura #Satélites #Ciencia",
+    "beats": [
+      {
+        "narration": "Un brazo robótico industrial extruye fibra de carbono fundida en el espacio.",
+        "q": "robotic arm extruding carbon fiber",
+        "fb": "industrial robotic arm manufacturing"
+      },
+      {
+        "narration": "El material se endurece instantáneamente al contacto con los rayos solares directos.",
+        "q": "carbon fiber curing in sun",
+        "fb": "industrial laser hardening metal"
+      },
+      {
+        "narration": "Una matriz giratoria da forma cilíndrica continua a la estructura metálica ligera.",
+        "q": "rotating metal mesh cylinder machine",
+        "fb": "industrial weaving machine operating"
+      },
+      {
+        "narration": "Los sensores láser miden cada micra de grosor para evitar fallas estructurales.",
+        "q": "laser scanner measuring industrial metal",
+        "fb": "laser measuring device steel"
+      },
+      {
+        "narration": "La viga resultante crece kilómetros sin necesidad de uniones ni soldaduras pesadas.",
+        "q": "long metallic beam manufacturing factory",
+        "fb": "metal extrusion machine production"
+      },
+      {
+        "narration": "Este sistema automatizado reduce el costo de transporte espacial en noventa por ciento.",
+        "q": "futuristic spacecraft manufacturing facility",
+        "fb": "advanced industrial assembly line"
+      },
+      {
+        "narration": "La estructura final soportará antenas gigantescas para telecomunicaciones interplanetarias de alta velocidad.",
+        "q": "large satellite antenna in space",
+        "fb": "satellite dish rotating slowly"
+      }
+    ]
   }
 ]
