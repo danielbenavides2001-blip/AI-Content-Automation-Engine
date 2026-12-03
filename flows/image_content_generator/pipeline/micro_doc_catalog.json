@@ -1500,5 +1500,53 @@
         "fb": "satellite dish rotating slowly"
       }
     ]
+  },
+  {
+    "id": "MD_35_tecnologia_mecanica",
+    "pillar": "tecnologia_mecanica",
+    "title": "La máquina que imprime piezas de titanio puro usando un láser 🛰️🔥",
+    "description": "Una impresora industrial funde polvo metálico capa por capa para crear piezas aeroespaciales imposibles de fabricar antes. ¿Qué otro componente crítico crees que se produce con esta tecnología hoy en día? #Impresión3D #Ingeniería #Manufactura #Tecnología #Innovación",
+    "beats": [
+      {
+        "narration": "Un potente láser industrial funde polvo de titanio sobre una plataforma metálica.",
+        "q": "industrial metal 3d printer laser",
+        "fb": "laser metal printing machine"
+      },
+      {
+        "narration": "El cabezal se mueve con extrema precisión siguiendo un complejo diseño digital.",
+        "q": "cnc laser cutting head moving",
+        "fb": "high tech manufacturing machine"
+      },
+      {
+        "narration": "Una fina capa de material en polvo cae uniformemente antes de cada pasada.",
+        "q": "metal powder bed fusion machine",
+        "fb": "industrial manufacturing process"
+      },
+      {
+        "narration": "El calor extremo fusiona las partículas microscópicas formando una estructura sólida y densa.",
+        "q": "molten metal sparks industrial welding",
+        "fb": "hot metal manufacturing"
+      },
+      {
+        "narration": "Esta técnica permite fabricar geometrías internas imposibles para las fresadoras tradicionales.",
+        "q": "complex metal part industrial design",
+        "fb": "machined metal component"
+      },
+      {
+        "narration": "Los componentes resultantes soportan temperaturas extremas manteniendo un peso sorprendentemente bajo.",
+        "q": "aerospace turbine blade close up",
+        "fb": "metal turbine engine"
+      },
+      {
+        "narration": "Cada pieza impresa reduce drásticamente el desperdicio de materia prima costosa.",
+        "q": "precision engineering metal manufacturing",
+        "fb": "factory robot arm working"
+      },
+      {
+        "narration": "La manufactura aditiva revoluciona la construcción de cohetes espaciales y motores modernos.",
+        "q": "rocket engine manufacturing industrial",
+        "fb": "aerospace engineering factory"
+      }
+    ]
   }
 ]
