@@ -1548,5 +1548,48 @@
         "fb": "aerospace engineering factory"
       }
     ]
+  },
+  {
+    "id": "MD_36_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "Este diminuto animal sobrevive congelado en el espacio exterior 🐻❄️",
+    "description": "El tardígrado puede soportar radiación letal y temperaturas extremas gracias a un escudo biológico único. ¿Cómo logra desafiar las leyes de la física y la vida? #Tardigrados #Biologia #Ciencia #Curiosidades #Naturaleza",
+    "beats": [
+      {
+        "narration": "Este microscópico oso de agua resiste condiciones letales que matarían a cualquier otro ser vivo.",
+        "q": "tardigrade crawling under microscope macro",
+        "fb": "microscopic tardigrade water bear"
+      },
+      {
+        "narration": "Cuando el entorno se vuelve hostil, expulsa toda el agua de su cuerpo.",
+        "q": "microscopic cell drying up close up",
+        "fb": "cells dehydrating scientific animation"
+      },
+      {
+        "narration": "Se transforma en una diminuta esfera seca llamada tonel para detener su metabolismo.",
+        "q": "dried seed close up macro shot",
+        "fb": "dry organic sphere macro"
+      },
+      {
+        "narration": "En este estado latente, reemplaza sus fluidos vitales con un azúcar especial llamado trehalosa.",
+        "q": "sugar crystals dissolving under microscope",
+        "fb": "chemical reaction liquid microscopic"
+      },
+      {
+        "narration": "Este escudo cristalino protege sus órganos internos de daños severos por radiación cósmica.",
+        "q": "glowing blue microscopic abstract science",
+        "fb": "scientific glowing cells animation"
+      },
+      {
+        "narration": "Puede soportar el vacío absoluto del espacio exterior y temperaturas bajo cero extremo.",
+        "q": "frozen ice crystals macro close up",
+        "fb": "ice texture macro cold"
+      },
+      {
+        "narration": "Al recibir agua nuevamente, revive en pocos minutos como si nada hubiera pasado.",
+        "q": "water droplet falling on dry leaf macro",
+        "fb": "water drop hydration macro"
+      }
+    ]
   }
 ]
