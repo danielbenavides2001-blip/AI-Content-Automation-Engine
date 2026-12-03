@@ -1591,5 +1591,53 @@
         "fb": "water drop hydration macro"
       }
     ]
+  },
+  {
+    "id": "MD_37_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "Por qué una cuchara fría corta el helado duro al instante 🥄🍨",
+    "description": "Una aleación especial y un líquido interno transfieren calor al instante para derretir el postre sin esfuerzo. ¿Qué otros utensilios cotidianos ocultan principios termodinámicos avanzados?\n\n#Termodinámica #Física #Ciencia #Curiosidades #Ingeniería",
+    "beats": [
+      {
+        "narration": "Al intentar cortar este helado congelado, la cuchara común se dobla peligrosamente.",
+        "q": "metal spoon bending in ice cream",
+        "fb": "spoon cutting hard ice cream"
+      },
+      {
+        "narration": "Esta cuchara térmica especial logra atravesarlo como si fuera mantequilla fresca.",
+        "q": "thermal ice cream scoop cutting easily",
+        "fb": "scooping frozen dessert smoothly"
+      },
+      {
+        "narration": "El secreto no tiene motor ni batería, sino física pura y termodinámica avanzada.",
+        "q": "metallic spoon close up macro",
+        "fb": "shiny silver spoon surface"
+      },
+      {
+        "narration": "En su interior hermético, contiene un líquido refrigerante de alta conductividad térmica.",
+        "q": "clear liquid shaking inside glass tube",
+        "fb": "fluid moving inside transparent container"
+      },
+      {
+        "narration": "Cuando tu mano toca el mango, el calor corporal viaja velozmente hacia la punta.",
+        "q": "hand holding warm metallic object",
+        "fb": "thermal hand touching metal"
+      },
+      {
+        "narration": "Esa energía acumulada funde el hielo milisegundo antes de que la hoja avance.",
+        "q": "ice melting rapidly on hot metal",
+        "fb": "ice cube melting on surface"
+      },
+      {
+        "narration": "El metal transmite el calor seiscientas veces más rápido que el acero inoxidable normal.",
+        "q": "sparkles transferring heat glowing metal",
+        "fb": "thermal conduction animation abstract"
+      },
+      {
+        "narration": "Así, un simple cambio de temperatura transforma una tarea pesada en pura física.",
+        "q": "scooping smooth ice cream sphere",
+        "fb": "delicious dessert bowl top view"
+      }
+    ]
   }
 ]
