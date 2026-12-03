@@ -1409,5 +1409,53 @@
         "fb": "underground metro station"
       }
     ]
+  },
+  {
+    "id": "MD_33_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "La extraña lluvia de diamantes que ocurre en este planeta 🪐💎",
+    "description": "Una intensa tormenta de carbono puro cae constantemente sobre gigantescos mundos lejanos. ¿Te imaginas caminar bajo una preciosa tempestad de gemas?\n\n#astronomia #espacio #planetas #ciencia #universo",
+    "beats": [
+      {
+        "narration": "Gigantescos planetas gaseosos ocultan tormentas inimaginables en sus densas y oscuras capas atmosféricas.",
+        "q": "gas giant planet stormy atmosphere",
+        "fb": "deep space planet cosmos"
+      },
+      {
+        "narration": "Altas presiones descomunales comprimen intensamente el metano hasta romper sus enlaces moleculares internos.",
+        "q": "glowing methane gas pressure chamber",
+        "fb": "abstract glowing chemistry reaction"
+      },
+      {
+        "narration": "El gas puro se transforma repentinamente en millones de diminutas partículas de carbón sólido.",
+        "q": "black carbon powder falling down",
+        "fb": "dark particles floating air"
+      },
+      {
+        "narration": "Fuertes vientos atmosféricos arrastran estos oscuros fragmentos hacia las profundidades del planeta gigante.",
+        "q": "stormy clouds swirling time lapse",
+        "fb": "fast moving dark clouds"
+      },
+      {
+        "narration": "El calor extremo funde el carbono mientras desciende velozmente hacia el núcleo inferior.",
+        "q": "melting carbon glowing hot metal",
+        "fb": "fire glowing hot embers"
+      },
+      {
+        "narration": "Esa intensa presión convierte el material derretido en auténticos diamantes puros y brillantes.",
+        "q": "rough uncut diamonds glowing light",
+        "fb": "shiny crystal rocks minerals"
+      },
+      {
+        "narration": "Preciosas gemas caen como una lluvia continua hacia un mar de hidrógeno líquido.",
+        "q": "diamonds falling underwater slow motion",
+        "fb": "falling crystal beads water"
+      },
+      {
+        "narration": "Inmensas tormentas de riqueza pura cruzan silenciosamente el infinito cosmos sin testigos humanos.",
+        "q": "deep space nebula shining stars",
+        "fb": "galaxy stars universe motion"
+      }
+    ]
   }
 ]
