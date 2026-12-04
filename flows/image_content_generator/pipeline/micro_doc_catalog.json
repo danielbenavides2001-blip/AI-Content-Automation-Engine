@@ -1773,5 +1773,48 @@
         "fb": "electric fire hazard sparks"
       }
     ]
+  },
+  {
+    "id": "MD_41_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "Este extraño pez transparente ve a través de su propia cabeza 🐟👁️",
+    "description": "El pez barril posee una cúpula transparente que le permite rotar sus ojos tubulares en busca de presas. ¿Cómo evolucionó esta increíble visión nocturna submarina?\n\n#BiologiaMarina #PezBarril #Curiosidades #Oceano #CienciaAsombrosa",
+    "beats": [
+      {
+        "narration": "Este extraño pez abisal posee una cabeza completamente transparente y llena de líquido.",
+        "q": "transparent head fish deep sea",
+        "fb": "deep sea fish glowing"
+      },
+      {
+        "narration": "Bajo esa cúpula cristalina flotan dos esferas verdes que funcionan como ojos tubulares.",
+        "q": "green glowing fish eyes",
+        "fb": "fish eyes macro"
+      },
+      {
+        "narration": "A diferencia de otros animales, estos ojos pueden girar hacia arriba para buscar presas.",
+        "q": "fish moving eyes closeup",
+        "fb": "underwater marine life"
+      },
+      {
+        "narration": "El líquido protector filtra la luz solar tenue que desciende desde la superficie del mar.",
+        "q": "sunlight rays underwater ocean",
+        "fb": "deep blue ocean water"
+      },
+      {
+        "narration": "Esto le otorga una visión panorámica perfecta para detectar sombras de pequeños animales flotantes.",
+        "q": "small fish swimming dark water",
+        "fb": "ocean currents deep"
+      },
+      {
+        "narration": "Además, sus grandes escudos oculares protegen la retina de los depredadores más agresivos.",
+        "q": "deep sea predator swimming",
+        "fb": "ocean abyss dark"
+      },
+      {
+        "narration": "La naturaleza diseñó este casco biológico para dominar la oscuridad total del océano profundo.",
+        "q": "dark mysterious ocean abyss",
+        "fb": "underwater darkness"
+      }
+    ]
   }
 ]
