@@ -1816,5 +1816,53 @@
         "fb": "underwater darkness"
       }
     ]
+  },
+  {
+    "id": "MD_42_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "Este diminuto crustáceo golpea con la fuerza de una bala 🦐💥",
+    "description": "El camarón mantis acelera sus garras a la velocidad de un proyectil, creando burbujas que alcanzan la temperatura del Sol. ¿Cómo resiste el impacto sin destruir sus propias pinzas? #Biología #Ciencia #Curiosidades #Naturaleza #Física",
+    "beats": [
+      {
+        "narration": "El camarón mantis esconde el golpe más violento de todo el reino animal acuático.",
+        "q": "mantis shrimp underwater macro",
+        "fb": "colorful marine shrimp swimming"
+      },
+      {
+        "narration": "Sus coloridas pinzas funcionan como un potente mecanismo de ballesta con doble resorte.",
+        "q": "mantis shrimp claws closeup",
+        "fb": "crustacean close up underwater"
+      },
+      {
+        "narration": "Al liberarse, la extremidad acelera bajo el agua a más de ochenta kilómetros por hora.",
+        "q": "fast moving underwater motion",
+        "fb": "water splash high speed"
+      },
+      {
+        "narration": "El impacto es tan veloz que hierve el agua circundante de manera instantánea.",
+        "q": "underwater bubbles boiling water",
+        "fb": "boiling water bubbles closeup"
+      },
+      {
+        "narration": "Este fenómeno crea una burbuja de cavitación que libera un destello de luz y calor extremo.",
+        "q": "underwater shockwave flash",
+        "fb": "glowing underwater light"
+      },
+      {
+        "narration": "La presa recibe un doble golpe devastador tanto por el impacto físico como por la onda.",
+        "q": "crab struck underwater",
+        "fb": "marine predator hunting"
+      },
+      {
+        "narration": "Para soportar esta fuerza destructiva, su exoesqueleto absorbe el choque mediante una estructura helicoidal.",
+        "q": "microscopic crustacean shell pattern",
+        "fb": "abstract carbon fiber texture"
+      },
+      {
+        "narration": "Ningún otro animal logra generar semejante nivel de energía con un solo miembro.",
+        "q": "mantis shrimp swimming fast",
+        "fb": "ocean marine life"
+      }
+    ]
   }
 ]
