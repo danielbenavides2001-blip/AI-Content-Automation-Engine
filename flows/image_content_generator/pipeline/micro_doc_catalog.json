@@ -1725,5 +1725,53 @@
         "fb": "spacecraft parts factory"
       }
     ]
+  },
+  {
+    "id": "MD_40_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "El violento fenómeno detrás del microondas en tu cocina ⚡🔥",
+    "description": "Las ondas electromagnéticas hacen vibrar millones de moléculas de agua por segundo en tu comida. ¿Qué pasaría si metieras un objeto metálico con puntas afiladas dentro de este aparato?\n#FisicaCotidiana #Microondas #CienciaDivertida #FenomenosExtremos #Curiosidades",
+    "beats": [
+      {
+        "narration": "El horno microondas bombardea el interior con ondas invisibles de alta energía.",
+        "q": "microwave oven heating food close up",
+        "fb": "kitchen appliance interior glowing"
+      },
+      {
+        "narration": "Esas ondas hacen oscilar millones de moléculas de agua hacia adelante y hacia atrás.",
+        "q": "water molecules vibrating microscopic animation",
+        "fb": "abstract particles motion simulation"
+      },
+      {
+        "narration": "La fricción molecular extrema genera calor instantáneo en todo el alimento.",
+        "q": "hot steam rising from food",
+        "fb": "boiling hot water steam"
+      },
+      {
+        "narration": "Pero si introduces un tenedor de metal, la física cambia por completo.",
+        "q": "metal fork glowing inside microwave",
+        "fb": "metal cutlery kitchenware"
+      },
+      {
+        "narration": "Los electrones libres del metal se acumulan rápidamente en las puntas afiladas.",
+        "q": "electricity sparks jumping on metal",
+        "fb": "electric arc discharge macro"
+      },
+      {
+        "narration": "El campo eléctrico supera la rigidez dieléctrica del aire circundante.",
+        "q": "high voltage electric spark plasma",
+        "fb": "electric lightning effect"
+      },
+      {
+        "narration": "Esto ioniza los gases y produce un arco eléctrico brillante y plasma.",
+        "q": "plasma ball lightning inside glass",
+        "fb": "bright electrical sparks dark background"
+      },
+      {
+        "narration": "Un simple error geométrico que desata un mini relámpago artificial en casa.",
+        "q": "fire sparks burning inside appliance",
+        "fb": "electric fire hazard sparks"
+      }
+    ]
   }
 ]
