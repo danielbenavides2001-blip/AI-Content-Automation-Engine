@@ -1864,5 +1864,48 @@
         "fb": "ocean marine life"
       }
     ]
+  },
+  {
+    "id": "MD_43_ingenieria_extrema",
+    "pillar": "ingenieria_extrema",
+    "title": "El puente móvil más largo del mundo que se esconde bajo el agua 🌉🌊",
+    "description": "Una gigantesca estructura flotante de hormigón atraviesa un fiordo profundo sin tocar el lecho marino. ¿Cómo resiste la fuerza brutal de las olas del mar?\n#ingenieria #megaconstrucciones #noruega #puentes #ciencia",
+    "beats": [
+      {
+        "narration": "Cientos de metros de hormigón armado flotan sobre aguas profundas sin tocar el fondo.",
+        "q": "floating concrete bridge aerial",
+        "fb": "bridge over water"
+      },
+      {
+        "narration": "Tubos gigantescos de acero conectan los enormes pontones que sostienen toda la carretera.",
+        "q": "huge steel pontoon bridge structure",
+        "fb": "bridge structure steel"
+      },
+      {
+        "narration": "Cables de alta resistencia anclan la estructura directamente contra el lecho marino rocoso.",
+        "q": "underwater steel cables anchor",
+        "fb": "metal cables tension"
+      },
+      {
+        "narration": "Las corrientes marinas violentas golpean constantemente los costados de los enormes flotadores.",
+        "q": "ocean waves crashing concrete wall",
+        "fb": "waves hitting structure"
+      },
+      {
+        "narration": "Articulaciones mecánicas especiales absorben la torsión generada por el viento y las mareas.",
+        "q": "mechanical hinge joint metal",
+        "fb": "machine joints moving"
+      },
+      {
+        "narration": "Vehículos pesados cruzan diariamente este coloso flotante suspendido en medio del fiordo.",
+        "q": "cars driving on bridge aerial",
+        "fb": "highway traffic bridge"
+      },
+      {
+        "narration": "La ingeniería moderna logra vencer la profundidad extrema desafiando las leyes de la física.",
+        "q": "modern bridge architecture aerial",
+        "fb": "mega engineering structure"
+      }
+    ]
   }
 ]
