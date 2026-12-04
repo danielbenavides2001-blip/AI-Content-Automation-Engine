@@ -1682,5 +1682,48 @@
         "fb": "modern camera lens manufacturing"
       }
     ]
+  },
+  {
+    "id": "MD_39_tecnologia_mecanica",
+    "pillar": "Tecnología industrial fascinante",
+    "title": "La máquina que teje tubos de fibra de carbono a velocidad extrema 🧵⚙️",
+    "description": "Una maravilla de la ingeniería textil industrial entrelaza filamentos invisibles para crear estructuras ultrarresistentes para la industria aeroespacial. ¿Cómo logra mantener una tensión perfecta en miles de hilos simultáneos?\n#ingenieria #tecnologia #manufactura #fibra #ciencia",
+    "beats": [
+      {
+        "narration": "Cientos de hilos negros se deslizan con velocidad milimétrica dentro de una matriz.",
+        "q": "carbon fiber weaving machine spinning",
+        "fb": "industrial weaving machine thread"
+      },
+      {
+        "narration": "Un cabezal circular gira sin descanso entrelazando cada fibra con precisión absoluta.",
+        "q": "rotating industrial weaving head machine",
+        "fb": "industrial machine spinning fast"
+      },
+      {
+        "narration": "El tubo resultante adquiere una resistencia superior al acero con un peso mínimo.",
+        "q": "carbon fiber tube manufacturing process",
+        "fb": "composite material manufacturing factory"
+      },
+      {
+        "narration": "Cada carrete ajusta su tensión de forma automática para evitar el mínimo fallo.",
+        "q": "industrial thread spools rotating",
+        "fb": "spinning machine spools textile"
+      },
+      {
+        "narration": "Un láser escanea la superficie buscando imperfecciones microscópicas en tiempo real.",
+        "q": "laser scanner inspecting metal surface",
+        "fb": "industrial quality control laser"
+      },
+      {
+        "narration": "La estructura tubular sale lista para soportar las exigencias del espacio exterior.",
+        "q": "carbon fiber tube factory exit",
+        "fb": "industrial manufacturing factory floor"
+      },
+      {
+        "narration": "Esta tecnología permite construir cohetes más ligeros y naves espaciales más seguras.",
+        "q": "aerospace rocket manufacturing facility",
+        "fb": "spacecraft parts factory"
+      }
+    ]
   }
 ]
