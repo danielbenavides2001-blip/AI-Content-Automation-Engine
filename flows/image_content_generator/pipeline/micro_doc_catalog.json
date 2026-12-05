@@ -2142,5 +2142,48 @@
         "fb": "fish moving underwater"
       }
     ]
+  },
+  {
+    "id": "MD_49_tecnologia_mecanica",
+    "pillar": "tecnologia_mecanica",
+    "title": "La máquina que corta vidrio con un chorro de agua 💧🔪",
+    "description": "Un chorro microscópico de agua a ultra alta presión perfora acero y roca sólida en segundos con precisión milimétrica. ¿Cómo logra el agua superar la dureza de los metales más pesados? #ingeniería #tecnología #ciencia #curiosidades #industrial",
+    "beats": [
+      {
+        "narration": "Un chorro de agua invisible atraviesa una placa de acero sólido como si fuera mantequilla.",
+        "q": "waterjet cutting steel industrial machine",
+        "fb": "industrial laser cutting steel"
+      },
+      {
+        "narration": "El secreto no es solo el agua, sino una presión colosal de cuatro mil bares.",
+        "q": "high pressure water pump industrial",
+        "fb": "industrial machine valve mechanism"
+      },
+      {
+        "narration": "Esta fuerza multiplica por tres la velocidad del sonido al salir por una boquilla microscópica.",
+        "q": "water jet nozzle close up",
+        "fb": "high pressure water spray"
+      },
+      {
+        "narration": "Para cortar metal se mezcla arena de granate extremadamente fina con el chorro líquido.",
+        "q": "abrasive garnet sand pouring machine",
+        "fb": "sand falling in slow motion"
+      },
+      {
+        "narration": "Este impacto constante erosiona el material a nivel molecular sin generar calor ni deformar piezas.",
+        "q": "water cutting metal bright sparks",
+        "fb": "spark from metal cutting"
+      },
+      {
+        "narration": "Ningún metal conocido en la Tierra puede resistir esta fuerza erosiva focalizada.",
+        "q": "thick steel plate cut cleanly",
+        "fb": "metal sheet industrial manufacturing"
+      },
+      {
+        "narration": "El resultado final es un borde perfectamente liso que no requiere ningún proceso de pulido posterior.",
+        "q": "smooth cut metal edge closeup",
+        "fb": "metal part manufacturing factory"
+      }
+    ]
   }
 ]
