@@ -2233,5 +2233,48 @@
         "fb": "fish mangroves"
       }
     ]
+  },
+  {
+    "id": "MD_51_ingenieria_extrema",
+    "pillar": "ingenieria_extrema",
+    "title": "El monstruo marino que instala cables kilométricos en el fondo 🚢🌊",
+    "description": "Una gigantesca embarcación transatlántica surca los océanos alimentando con internet al planeta entero mediante cables submarinos milimétricos. ¿Cómo logra soportar la tremenda presión marina sin romperse jamás?\n\n#ingenieria #tecnologia #oceano #maravillas #ciencia",
+    "beats": [
+      {
+        "narration": "Un gigantesco buque especializado avanza lentamente sobre las profundidades del océano.",
+        "q": "large cable layer ship ocean",
+        "fb": "ship aerial view ocean"
+      },
+      {
+        "narration": "En su interior almacena miles de kilómetros de fibra óptica ultrarresistente.",
+        "q": "submarine communications cable spool",
+        "fb": "industrial cable spool factory"
+      },
+      {
+        "narration": "El cable desciende al agua guiado por una enorme rueda metálica.",
+        "q": "cable laying wheel ship stern",
+        "fb": "industrial machinery rolling metal"
+      },
+      {
+        "narration": "Soporta una presión aplastante capaz de destruir cualquier submarino convencional.",
+        "q": "deep ocean dark blue water",
+        "fb": "underwater ocean abyss view"
+      },
+      {
+        "narration": "Un pesado arado submarino cava una trinchera para protegerlo de las anclas.",
+        "q": "seabed plow trenching machine",
+        "fb": "underwater robotic vehicle ocean"
+      },
+      {
+        "narration": "Las capas de acero y polietileno blindan el frágil núcleo de cristal.",
+        "q": "steel wire rope manufacturing process",
+        "fb": "heavy metal cable closeup"
+      },
+      {
+        "narration": "Este hilo invisible conecta continentes enteros transportando la red mundial de información.",
+        "q": "digital network global data flow",
+        "fb": "fiber optic glowing cables"
+      }
+    ]
   }
 ]
