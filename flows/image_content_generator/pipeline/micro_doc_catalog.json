@@ -1907,5 +1907,48 @@
         "fb": "mega engineering structure"
       }
     ]
+  },
+  {
+    "id": "MD_44_ingenieria_extrema",
+    "pillar": "ingenieria_extrema",
+    "title": "La bestia de acero que pavimenta autopistas enteras 🛣️🚜",
+    "description": "Una colosal máquina desplaza pavimento continuo formando carreteras perfectas en tiempo récord. ¿Cómo logra mantener una precisión milimétrica sobre terrenos tan irregulares? #ingenieria #megamaquinas #construccion #tecnologia #asfalto",
+    "beats": [
+      {
+        "narration": "Esta monstruosa pavimentadora de concreto transforma caminos de tierra en autopistas perfectas al instante.",
+        "q": "giant concrete paving machine working",
+        "fb": "road construction machinery aerial"
+      },
+      {
+        "narration": "Su estructura metálica mide hasta doce metros de ancho cubriendo ambos carriles simultáneamente.",
+        "q": "wide road paver machine moving",
+        "fb": "heavy construction equipment rolling"
+      },
+      {
+        "narration": "Toneladas de mezcla ingresan por la tolva delantera siendo distribuidas con fuerza hidráulica.",
+        "q": "dump truck pouring asphalt into machine",
+        "fb": "pouring concrete construction site"
+      },
+      {
+        "narration": "Vibradores internos eliminan cada burbuja de aire compactando firmemente la estructura sólida.",
+        "q": "concrete vibrator tool working liquid",
+        "fb": "construction workers pouring concrete"
+      },
+      {
+        "narration": "Un molde deslizante trasero esculpe los bordes laterales con una precisión milimétrica impresionante.",
+        "q": "slipform paver concrete edge shaping",
+        "fb": "heavy machinery working on road"
+      },
+      {
+        "narration": "Sensores láser milimétricos nivelan la superficie compensando cualquier inclinación del terreno natural.",
+        "q": "laser leveling equipment construction site",
+        "fb": "surveyor measuring road construction"
+      },
+      {
+        "narration": "Al avanzar lentamente deja atrás una plancha de concreto perfectamente lisa y resistente.",
+        "q": "smooth fresh concrete road surface",
+        "fb": "new asphalt road aerial view"
+      }
+    ]
   }
 ]
