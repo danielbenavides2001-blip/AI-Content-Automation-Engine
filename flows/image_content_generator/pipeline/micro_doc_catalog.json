@@ -1998,5 +1998,53 @@
         "fb": "liquid metal motion"
       }
     ]
+  },
+  {
+    "id": "MD_46_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "La misteriosa estrella que falla en convertirse en agujero negro 🌌✨",
+    "description": "Una estrella gigante colapsa sobre sí misma pero el universo la congela en el tiempo antes de devorarla. ¿Cómo es posible que un astro masivo quede atrapado eternamente en el borde de la oscuridad sin llegar a desaparecer por completo? #Astronomia #AgujeroNegro #Espacio #Ciencia #Universo",
+    "beats": [
+      {
+        "narration": "Una estrella gigantesca agota todo su combustible nuclear y comienza a colapsar violentamente sobre su propio núcleo.",
+        "q": "dying star collapsing space animation",
+        "fb": "massive star explosion space"
+      },
+      {
+        "narration": "La gravedad se vuelve tan extrema que el espacio y el tiempo empiezan a deformarse de manera radical.",
+        "q": "spacetime curvature gravitational waves simulation",
+        "fb": "black hole distortion space"
+      },
+      {
+        "narration": "Sin embargo algo frena el proceso exacto en el último segundo antes de formar un agujero negro definitivo.",
+        "q": "glowing cosmic anomaly space",
+        "fb": "mysterious nebula glowing"
+      },
+      {
+        "narration": "La materia exterior queda suspendida en un limbo gravitacional congelada para siempre en el borde del abismo.",
+        "q": "frozen light space cosmic dust",
+        "fb": "particles floating in space"
+      },
+      {
+        "narration": "Para un observador externo la luz de la estrella se debilita lentamente hasta volverse completamente invisible.",
+        "q": "fading star light darkness",
+        "fb": "darkness in deep space"
+      },
+      {
+        "narration": "El objeto resultante no es un agujero negro tradicional sino una esfera ultradensa atrapada en su propia paradoja.",
+        "q": "dense sphere glowing in space",
+        "fb": "abstract glowing planet space"
+      },
+      {
+        "narration": "Este fenómeno desafía las leyes actuales de la astrofísica moderna y abre preguntas sobre la naturaleza del tiempo.",
+        "q": "scientist looking at galaxy screen",
+        "fb": "astronomer telescope night sky"
+      },
+      {
+        "narration": "Un fantasma cósmico que permanece eternamente al borde de la nada.",
+        "q": "isolated star deep space",
+        "fb": "deep space background stars"
+      }
+    ]
   }
 ]
