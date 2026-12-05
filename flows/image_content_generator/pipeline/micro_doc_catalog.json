@@ -2046,5 +2046,53 @@
         "fb": "deep space background stars"
       }
     ]
+  },
+  {
+    "id": "MD_47_ingenieria_extrema",
+    "pillar": "ingenieria_extrema",
+    "title": "La colosal máquina que construye puentes en el aire 🌉🏗️",
+    "description": "Una gigantesca viga lanzadora avanza por los abismos colocando enormes bloques de concreto sin tocar el suelo. ¿Cómo logra soportar su propio peso mientras vuela sobre el vacío?\n#IngenieríaExtrema #Megaconstrucciones #Puentes #Construcción #Ciencia",
+    "beats": [
+      {
+        "narration": "Esta monstruosa viga metálica roja atraviesa el vacío entre dos pilares.",
+        "q": "huge red launching gantry bridge construction",
+        "fb": "bridge construction site aerial"
+      },
+      {
+        "narration": "Funciona como un puente portátil que se mueve solo por los aires.",
+        "q": "heavy machinery lifting concrete beam aerial",
+        "fb": "heavy crane lifting concrete"
+      },
+      {
+        "narration": "Un sistema de cables hidráulicos soporta millones de kilos de peso suspendido.",
+        "q": "industrial hydraulic cables pulling tension",
+        "fb": "heavy industrial cables"
+      },
+      {
+        "narration": "La estructura avanza milímetro a milímetro usando rieles de acero reforzado.",
+        "q": "metal tracks moving industrial machine",
+        "fb": "heavy machinery tracks"
+      },
+      {
+        "narration": "Grúas internas transportan bloques masivos de concreto prefabricado con precisión milimétrica.",
+        "q": "crane lifting concrete block construction",
+        "fb": "construction crane working"
+      },
+      {
+        "narration": "Cada pieza se ensambla y se sella en el aire sin andamios inferiores.",
+        "q": "workers assembling bridge concrete segments",
+        "fb": "workers on bridge construction"
+      },
+      {
+        "narration": "Al terminar la unión, la gran viga se desliza hacia el siguiente vano.",
+        "q": "launching gantry moving forward aerial",
+        "fb": "bridge building machine moving"
+      },
+      {
+        "narration": "Así es como la ingeniería cruza cualquier abismo sin tocar el suelo.",
+        "q": "finished highway bridge aerial view",
+        "fb": "suspension bridge aerial"
+      }
+    ]
   }
 ]
