@@ -2185,5 +2185,53 @@
         "fb": "metal part manufacturing factory"
       }
     ]
+  },
+  {
+    "id": "MD_50_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "El pez que camina en la tierra y respira aire 🐟🌿",
+    "description": "Este asombroso pez abandona el agua y trepa árboles usando sus aletas pectorales para escapar de la sequía. ¿Cómo logra sobrevivir fuera de su hábitat natural? #Biología #Naturaleza #Pez #Ciencia #Curiosidades",
+    "beats": [
+      {
+        "narration": "Este extraño pez sale voluntariamente del agua para caminar sobre la tierra firme.",
+        "q": "mudskipper walking on mud flat",
+        "fb": "fish out of water"
+      },
+      {
+        "narration": "Posee aletas pectorales musculosas que funcionan como extremidades para impulsarse con fuerza.",
+        "q": "mudskipper moving on land",
+        "fb": "fish crawling mud"
+      },
+      {
+        "narration": "Para respirar fuera del agua, almacena aire y agua en sus grandes cámaras branquiales.",
+        "q": "fish gills close up",
+        "fb": "amphibious fish breathing"
+      },
+      {
+        "narration": "Incluso puede absorber oxígeno directamente a través de su piel húmeda y especializada.",
+        "q": "mudskipper skin texture close up",
+        "fb": "wet fish skin"
+      },
+      {
+        "narration": "Sus ojos sobresalen en la parte superior permitiéndole una visión panorámica de trescientos sesenta grados.",
+        "q": "mudskipper bulging eyes macro",
+        "fb": "fish eyes close up"
+      },
+      {
+        "narration": "Utiliza su cola flexible para dar saltos sorprendentes y escapar rápidamente de cualquier peligro.",
+        "q": "mudskipper jumping on mud",
+        "fb": "fish jumping mud"
+      },
+      {
+        "narration": "Construye madrigueras subterráneas donde se refugia durante la marea alta y cuida sus huevos.",
+        "q": "mudskipper entering burrow",
+        "fb": "animal burrow mud"
+      },
+      {
+        "narration": "Esta evolución única demuestra que la vida siempre encuentra formas extremas de adaptación.",
+        "q": "mudskipper on mangrove root",
+        "fb": "fish mangroves"
+      }
+    ]
   }
 ]
