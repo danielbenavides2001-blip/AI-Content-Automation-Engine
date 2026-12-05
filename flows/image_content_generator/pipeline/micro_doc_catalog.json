@@ -2094,5 +2094,53 @@
         "fb": "suspension bridge aerial"
       }
     ]
+  },
+  {
+    "id": "MD_48_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "Este extraño pez camina por el fondo marino con sus propias aletas 🐟🌊",
+    "description": "El pez mano rojo utiliza sus aletas pectorales como manos para caminar sobre el lecho marino en lugar de nadar. ¿Qué otras extrañas adaptaciones evolutivas desconocemos en las profundidades del océano? #BiologiaMarina #Naturaleza #Curiosidades #Oceanografia #Ciencia",
+    "beats": [
+      {
+        "narration": "Este fascinante pez marino ignora por completo la natación convencional.",
+        "q": "rare red handfish underwater",
+        "fb": "unusual fish underwater"
+      },
+      {
+        "narration": "Utiliza unas aletas especiales adaptadas exactamente igual que si fueran extremidades.",
+        "q": "fish walking with fins",
+        "fb": "marine creature walking ocean"
+      },
+      {
+        "narration": "Camina lentamente sobre la arena utilizando sus extremidades para buscar alimento.",
+        "q": "red handfish walking on seabed",
+        "fb": "fish walking on sand"
+      },
+      {
+        "narration": "Su cuerpo rechoncho está cubierto por una densa capa de dentículos dérmicos.",
+        "q": "close up fish skin texture",
+        "fb": "detailed fish scales"
+      },
+      {
+        "narration": "Tiene una pequeña estructura en la cabeza que funciona como señuelo biológico.",
+        "q": "anglerfish lure glowing close up",
+        "fb": "deep sea fish head"
+      },
+      {
+        "narration": "Debido a su limitada movilidad solo habita en zonas muy específicas.",
+        "q": "coral reef seabed sandy bottom",
+        "fb": "ocean floor landscape"
+      },
+      {
+        "narration": "Esta extraña especie representa uno de los misterios evolutivos más frágiles.",
+        "q": "rare marine animal underwater",
+        "fb": "endangered sea creature"
+      },
+      {
+        "narration": "Sobrevive caminando paso a paso en un océano que cambia velozmente.",
+        "q": "red handfish swimming away",
+        "fb": "fish moving underwater"
+      }
+    ]
   }
 ]
