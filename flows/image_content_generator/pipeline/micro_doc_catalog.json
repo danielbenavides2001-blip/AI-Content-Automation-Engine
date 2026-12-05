@@ -1950,5 +1950,53 @@
         "fb": "new asphalt road aerial view"
       }
     ]
+  },
+  {
+    "id": "MD_45_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "Por qué este metal se funde al tocarlo con agua 💧🔥",
+    "description": "Una reacción química extrema libera tanto calor que funde el metal instantáneamente al entrar en contacto con el líquido. ¿Qué fenómeno físico provoca esta transferencia térmica tan violenta? #fisica #ciencia #quimica #metal #fenomeno",
+    "beats": [
+      {
+        "narration": "Un trozo de metal alcalino flota sobre la superficie de un recipiente con agua.",
+        "q": "sodium metal floating on water",
+        "fb": "metal floating water reaction"
+      },
+      {
+        "narration": "El bloque metálico comienza a moverse rápidamente generando un pequeño gas inflamable.",
+        "q": "chemical reaction metal fizzing water",
+        "fb": "bubbling chemical reaction liquid"
+      },
+      {
+        "narration": "En cuestión de segundos una llama brillante estalla sobre la superficie del líquido.",
+        "q": "bright chemical flame on water",
+        "fb": "fire burning on water"
+      },
+      {
+        "narration": "El intenso calor de la reacción funde el metal convirtiéndolo en una esfera brillante.",
+        "q": "molten metal sphere burning brightly",
+        "fb": "liquid metal glowing hot"
+      },
+      {
+        "narration": "Esto ocurre porque el metal libera electrones tan rápido que descompщает las moléculas del agua.",
+        "q": "extreme chemical reaction close up",
+        "fb": "science experiment chemical reaction"
+      },
+      {
+        "narration": "La energía liberada es tan concentrada que la temperatura supera los mil grados Celsius.",
+        "q": "extreme heat glowing fire sparks",
+        "fb": "hot glowing metal surface"
+      },
+      {
+        "narration": "Finalmente la esfera explota pulverizándose en el aire de forma totalmente violenta.",
+        "q": "small explosion in water close up",
+        "fb": "chemical explosion sparks"
+      },
+      {
+        "narration": "Una simple gota de agua desata una furia termodinámica imparable.",
+        "q": "molten metal drops falling down",
+        "fb": "liquid metal motion"
+      }
+    ]
   }
 ]
