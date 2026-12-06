@@ -2324,5 +2324,53 @@
         "fb": "deep sea glowing"
       }
     ]
+  },
+  {
+    "id": "MD_53_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "El ave que camina bajo el agua usando sus alas 🐧🌊",
+    "description": "Este asombroso pingüino de las profundidades desciende cientos de metros para cazar peces sin usar una sola pluma voladora. ¿Cómo logra soportar la tremenda presión del océano austral? #BiologiaMarina #Naturaleza #Curiosidades #Oceanos #Ciencia",
+    "beats": [
+      {
+        "narration": "Este pingüino se sumerge en las heladas aguas del océano antártico profundo.",
+        "q": "penguin diving underwater ocean",
+        "fb": "penguin swimming ocean"
+      },
+      {
+        "narration": "Sus alas rígidas funcionan exactamente igual que las aspas de un avión.",
+        "q": "penguin underwater wings motion",
+        "fb": "penguin swimming fast"
+      },
+      {
+        "narration": "Cada aleteo impulsa su cuerpo pesado a través de la densa columna acuática.",
+        "q": "penguin swimming deep sea",
+        "fb": "penguin diving fast"
+      },
+      {
+        "narration": "Sus huesos densos y pesados actúan como un verdadero cinturón de plomo.",
+        "q": "penguin swimming close up",
+        "fb": "seabird diving water"
+      },
+      {
+        "narration": "Esto evita que su cuerpo flote y le permite descender sin esfuerzo alguno.",
+        "q": "penguin sinking underwater",
+        "fb": "penguin ocean dive"
+      },
+      {
+        "narration": "A seiscientos metros de profundidad la presión aplastaría cualquier pulmón humano normal.",
+        "q": "deep ocean dark blue",
+        "fb": "deep sea water"
+      },
+      {
+        "narration": "Pero su caja torácica colapsa de forma controlada para proteger sus órganos vitales.",
+        "q": "penguin underwater glowing",
+        "fb": "penguin swimming dark"
+      },
+      {
+        "narration": "Una perfecta obra de ingeniería biológica adaptada para dominar el abismo marino.",
+        "q": "penguin jumping out water",
+        "fb": "penguin ice sheet"
+      }
+    ]
   }
 ]
