@@ -2415,5 +2415,53 @@
         "fb": "jet plane flying sky"
       }
     ]
+  },
+  {
+    "id": "MD_55_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "El misterio del oro que llueve en las entrañas de Júpiter 🪐✨",
+    "description": "Una intensa tormenta de carbono puro se transforma en rocas preciosas que caen sin parar. ¿Cómo es posible este fenómeno en un gigante gaseoso?\n\n#jupiter #espacio #astronomia #ciencia #universo",
+    "beats": [
+      {
+        "narration": "Tormentas eléctricas descomunales azotan la densa atmósfera del gigante gaseoso Júpiter.",
+        "q": "jupiter storm lightning close up",
+        "fb": "storm clouds lighting dark"
+      },
+      {
+        "narration": "Los potentes rayos rompen las moléculas de metano flotantes en el aire.",
+        "q": "electric sparks dark background",
+        "fb": "electricity plasma glowing"
+      },
+      {
+        "narration": "Esto libera puro carbono negro que empieza a precipitarse hacia abajo.",
+        "q": "black ash falling dark",
+        "fb": "falling particles abstract"
+      },
+      {
+        "narration": "Conforme desciende, la presión atmosférica aumenta de forma brutal y extrema.",
+        "q": "heavy pressure deep dark",
+        "fb": "dark abstract motion"
+      },
+      {
+        "narration": "Esa presión aplasta el carbono y lo convierte instantáneamente en grafito sólido.",
+        "q": "graphite mineral close up",
+        "fb": "dark stone texture"
+      },
+      {
+        "narration": "Más abajo todavía, el calor funde el grafito en ríos de carbono líquido.",
+        "q": "flowing hot liquid metal",
+        "fb": "lava flowing glowing"
+      },
+      {
+        "narration": "Finalmente, el núcleo cristaliza el material en auténticos diamantes gigantescos.",
+        "q": "diamonds falling dark background",
+        "fb": "crystal sparkling luxury"
+      },
+      {
+        "narration": "Una lluvia interminable de gemas preciosas cae en la oscuridad absoluta.",
+        "q": "falling glitter dark background",
+        "fb": "shiny particles falling"
+      }
+    ]
   }
 ]
