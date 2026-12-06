@@ -2463,5 +2463,53 @@
         "fb": "shiny particles falling"
       }
     ]
+  },
+  {
+    "id": "MD_56_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "El violento fenómeno de cavitación que destruye el acero ⚙️💥",
+    "description": "Una burbuja microscópica en el agua puede generar una temperatura similar a la del Sol al colapsar. ¿Cómo logra un simple líquido perforar el metal más resistente sin tocarlo?\n\n#fisica #ciencia #curiosidades #ingenieria #fenomenos",
+    "beats": [
+      {
+        "narration": "El agua fluye con tanta velocidad sobre esta hélice marina que crea zonas de baja presión.",
+        "q": "fast spinning propeller underwater",
+        "fb": "boat propeller underwater"
+      },
+      {
+        "narration": "Estas diminutas burbujas de vapor se forman de la nada debido al violento cambio de presión.",
+        "q": "bubbles forming underwater close up",
+        "fb": "air bubbles in water"
+      },
+      {
+        "narration": "Pero el verdadero peligro comienza cuando esas frágiles burbujas chocan contra zonas de alta presión.",
+        "q": "water bubbles collapsing macro",
+        "fb": "bubbles popping water"
+      },
+      {
+        "narration": "En menos de un milisegundo, la burbuja colapsa sobre sí misma con una fuerza destructiva impresionante.",
+        "q": "microscopic bubble burst science",
+        "fb": "water drop splash macro"
+      },
+      {
+        "narration": "Este implacable colapso genera un micro chorro de agua que viaja a más de mil kilómetros por hora.",
+        "q": "high speed water jet cutting",
+        "fb": "water stream powerful"
+      },
+      {
+        "narration": "El impacto directo de este chorro líquido golpea la superficie metálica con una presión descomunal.",
+        "q": "metal surface close up texture",
+        "fb": "steel plate surface"
+      },
+      {
+        "narration": "La temperatura en ese minúsculo punto alcanza niveles comparables con la superficie del Sol.",
+        "q": "extreme heat sparks abstract",
+        "fb": "hot metal glowing"
+      },
+      {
+        "narration": "El acero más resistente termina perforado y destruido sin que ninguna herramienta física lo haya tocado.",
+        "q": "damaged rusty metal propeller",
+        "fb": "corroded metal surface"
+      }
+    ]
   }
 ]
