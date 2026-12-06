@@ -2276,5 +2276,53 @@
         "fb": "fiber optic glowing cables"
       }
     ]
+  },
+  {
+    "id": "MD_52_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "La fosa oceánica donde el agua hierve sola 🌋🌊",
+    "description": "A diez mil metros bajo el mar, la presión colosal alimenta géiseres submarinos que expulsan metales hirviendo. ¿Cómo sobrevive la vida aquí?\n\n#Ciencia #OceanoProfundo #Geologia #Misterios #Abismo",
+    "beats": [
+      {
+        "narration": "A diez mil metros de profundidad, el lecho marino es un infierno oscuro.",
+        "q": "deep ocean abyss dark water",
+        "fb": "dark ocean background"
+      },
+      {
+        "narration": "Aquí la presión del agua aplastaría cualquier submarino moderno sin esfuerzo alguno.",
+        "q": "deep sea pressure dark water",
+        "fb": "ocean depth background"
+      },
+      {
+        "narration": "Sin embargo, grietas titánicas en la corteza terrestre liberan calor extremo.",
+        "q": "underwater volcanic fissure glowing",
+        "fb": "volcano underwater"
+      },
+      {
+        "narration": "El agua se filtra, se calienta a más de cuatrocientos grados y es expulsada.",
+        "q": "hydrothermal vent black smoker",
+        "fb": "underwater geyser"
+      },
+      {
+        "narration": "A pesar de la temperatura letal, el fluido no hierve debido a la presión colosal.",
+        "q": "superheated water underwater vent",
+        "fb": "hot water vent"
+      },
+      {
+        "narration": "Este chorro mineral alimenta colonias enteras de criaturas que ignoran al sol.",
+        "q": "deep sea hydrothermal vent crabs",
+        "fb": "ocean vents life"
+      },
+      {
+        "narration": "Bacterias microscópicas convierten químicos tóxicos en energía pura para sobrevivir.",
+        "q": "microscopic bacteria animation science",
+        "fb": "bacteria glowing"
+      },
+      {
+        "narration": "Un ecosistema alienígena que prospera desafiando las leyes de la física terrestre.",
+        "q": "strange deep sea creatures glowing",
+        "fb": "deep sea glowing"
+      }
+    ]
   }
 ]
