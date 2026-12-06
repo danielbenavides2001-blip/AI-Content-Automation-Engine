@@ -2372,5 +2372,48 @@
         "fb": "penguin ice sheet"
       }
     ]
+  },
+  {
+    "id": "MD_54_tecnologia_mecanica",
+    "pillar": "tecnologia_industrial",
+    "title": "El monstruo metálico que resiste el fuego del infierno 🔥⚙️",
+    "description": "Una maravilla de la ingeniería aeroespacial que gira a diez mil revoluciones por minuto soportando temperaturas superiores al punto de fusión de su propio metal. ¿Cómo es posible que los álabes de esta turbina no se desintegren en pleno vuelo?\n\n#ingenieria #tecnologia #turbinas #ciencia #mecanica",
+    "beats": [
+      {
+        "narration": "Esta pieza metálica gira a velocidad extrema dentro de un motor colosal.",
+        "q": "jet turbine engine spinning fast",
+        "fb": "turbine rotation close up"
+      },
+      {
+        "narration": "Soporta temperaturas que superarían el punto de fusión del acero común.",
+        "q": "metal melting in industrial furnace",
+        "fb": "extreme heat fire glowing"
+      },
+      {
+        "narration": "Para lograrlo, cada álabe es cultivado como un único cristal metálico perfecto.",
+        "q": "industrial metal casting manufacturing",
+        "fb": "factory robot precision process"
+      },
+      {
+        "narration": "Además, complejos canales internos expulsan aire frío creando una barrera invisible.",
+        "q": "airflow visualization technology animation",
+        "fb": "cool air blowing on metal"
+      },
+      {
+        "narration": "Una red de miles de microperforaciones láser distribuye el flujo protector con precisión.",
+        "q": "laser drilling metal precision",
+        "fb": "laser cutting industrial spark"
+      },
+      {
+        "narration": "Capas cerámicas especiales aíslan térmicamente la aleación contra el fuego directo.",
+        "q": "ceramic coating industrial process",
+        "fb": "protective coating spray"
+      },
+      {
+        "narration": "Esta obra maestra de la metalurgia impulsa aviones gigantes atravesando los cielos.",
+        "q": "airplane engine taking off",
+        "fb": "jet plane flying sky"
+      }
+    ]
   }
 ]
