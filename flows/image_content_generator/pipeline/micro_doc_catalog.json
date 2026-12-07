@@ -2655,5 +2655,48 @@
         "fb": "global internet communication lines"
       }
     ]
+  },
+  {
+    "id": "MD_60_tecnologia_mecanica",
+    "pillar": "Tecnología industrial fascinante",
+    "title": "La máquina que corta el acero sólido con fuego puro ⚙️🔥",
+    "description": "Un soplete industrial de oxígeno y acetileno alcanza temperaturas extremas para fundir y separar metales pesados en segundos.\n¿Cómo es posible que un chorro de gas controle un corte tan perfecto?\n#TecnologíaIndustrial #Ingeniería #Metalurgia #Ciencia #Innovación",
+    "beats": [
+      {
+        "narration": "Un potente soplete industrial concentra una llama extrema sobre una gruesa plancha de acero sólido.",
+        "q": "industrial torch cutting thick steel",
+        "fb": "metal cutting torch sparks"
+      },
+      {
+        "narration": "El oxígeno a alta presión oxida instantáneamente el metal fundido formando una línea perfecta.",
+        "q": "oxygen torch cutting metal plate",
+        "fb": "welding torch close up"
+      },
+      {
+        "narration": "Miles de chispas incandescentes caen como una cascada brillante mientras la boquilla avanza.",
+        "q": "hot sparks falling metal cutting",
+        "fb": "bright sparks flying machine"
+      },
+      {
+        "narration": "El calor extremo se concentra en un punto microscópico para evitar deformar el resto del bloque.",
+        "q": "laser metal cutting industrial machine",
+        "fb": "factory metal fabrication"
+      },
+      {
+        "narration": "Un sistema robótico guía el soplete con milimétrica precisión siguiendo un diseño digital previo.",
+        "q": "robotic arm cutting metal sheet",
+        "fb": "automated factory machine working"
+      },
+      {
+        "narration": "El metal se separa en dos piezas idénticas con bordes completamente rectos y listos para ensamblar.",
+        "q": "cut steel plate industrial factory",
+        "fb": "metal pieces manufacturing"
+      },
+      {
+        "narration": "Este brutal control térmico permite construir desde puentes hasta enormes estructuras navales en tiempo récord.",
+        "q": "shipyard steel construction welding",
+        "fb": "heavy industry manufacturing"
+      }
+    ]
   }
 ]
