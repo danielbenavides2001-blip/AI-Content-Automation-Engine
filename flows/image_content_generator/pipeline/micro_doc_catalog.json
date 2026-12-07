@@ -2698,5 +2698,48 @@
         "fb": "heavy industry manufacturing"
       }
     ]
+  },
+  {
+    "id": "MD_61_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "Este pulpo imita la forma de veinte animales marinos diferentes 🐙🌊",
+    "description": "El pulpo mimo cambia de color y textura para adoptar la apariencia exacta de serpientes marinas o lenguados venenosos según el depredador que lo aceche. ¿Cómo sabe exactamente qué animal elegir para aterrorizar a su atacante?\n#pulpo #biologia #maravillas #naturaleza #oceano",
+    "beats": [
+      {
+        "narration": "Este inteligente pulpo marino camina sigiloso sobre el fondo arenoso buscando comida.",
+        "q": "octopus walking on sandy ocean floor",
+        "fb": "octopus underwater crawling"
+      },
+      {
+        "narration": "De repente modifica su piel para imitar la silueta de una serpiente venenosa.",
+        "q": "mimic octopus morphing shape underwater",
+        "fb": "octopus changing color camouflage"
+      },
+      {
+        "narration": "Sus células especializadas replican patrones complejos en fracciones de segundo sin dudar.",
+        "q": "close up octopus skin color change chromatophores",
+        "fb": "octopus skin texture transformation"
+      },
+      {
+        "narration": "Extiende sus largos tentáculos planos para simular el nado letal de un pez lenguado.",
+        "q": "mimic octopus swimming like flatfish",
+        "fb": "flatfish swimming sandy bottom"
+      },
+      {
+        "narration": "Cada postura exacta confunde completamente al hambriento tiburón que se acerca.",
+        "q": "shark swimming over coral reef overhead",
+        "fb": "shark underwater hunting"
+      },
+      {
+        "narration": "El depredador huye despavorido al creer que enfrenta a una criatura mortal.",
+        "q": "shark turning away swimming fast",
+        "fb": "shark swimming away ocean"
+      },
+      {
+        "narration": "Esta impresionante maestría de actuación es la clave maestra de su supervivencia.",
+        "q": "octopus hiding in coral reef",
+        "fb": "octopus underwater marine life"
+      }
+    ]
   }
 ]
