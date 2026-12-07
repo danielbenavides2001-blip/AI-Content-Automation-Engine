@@ -2559,5 +2559,53 @@
         "fb": "underwater ocean scenery"
       }
     ]
+  },
+  {
+    "id": "MD_58_tecnologia_mecanica",
+    "pillar": "tecnologia_industrial",
+    "title": "El hilo de cristal que mueve el mundo entero 🌐✨",
+    "description": "Un cabello de vidrio puro transporta toda la información del planeta a la velocidad de la luz mediante rebotes perfectos. ¿Cómo es posible que la luz no escape de este tubo transparente?\n\n#FibraOptica #Tecnologia #Ciencia #Ingenieria #Innovacion",
+    "beats": [
+      {
+        "narration": "Un filamento de vidrio extremadamente delgado cruza los océanos oscuros transportando datos.",
+        "q": "fiber optic cable macro shot",
+        "fb": "fiber optics light"
+      },
+      {
+        "narration": "La luz láser entra disparada por el centro del hilo transparente y veloz.",
+        "q": "laser beam glass tube",
+        "fb": "laser light beam"
+      },
+      {
+        "narration": "Las paredes internas actúan como espejos perfectos reflejando cada destello hacia adelante.",
+        "q": "total internal reflection physics experiment",
+        "fb": "light reflection glass"
+      },
+      {
+        "narration": "Ningún fotón puede escapar gracias al principio de reflexión total interna.",
+        "q": "laser glowing inside glass rod",
+        "fb": "glowing fiber optic"
+      },
+      {
+        "narration": "El pulso luminoso viaja casi a trescientos mil kilómetros por segundo sin pausa.",
+        "q": "fiber optic cables glowing abstract",
+        "fb": "fast glowing light lines"
+      },
+      {
+        "narration": "Cada video y cada mensaje navega por este tubo microscópico cada segundo.",
+        "q": "data center servers fiber optic",
+        "fb": "server room cables"
+      },
+      {
+        "narration": "El revestimiento exterior protege la frágil fibra de cualquier daño externo posible.",
+        "q": "industrial manufacturing fiber optic cable",
+        "fb": "cable factory machine"
+      },
+      {
+        "narration": "Así es como un hilo de arena fundida conecta civilizaciones enteras instantáneamente.",
+        "q": "underwater fiber optic cable installation",
+        "fb": "ocean cable ship"
+      }
+    ]
   }
 ]
