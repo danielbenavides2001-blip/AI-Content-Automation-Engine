@@ -2607,5 +2607,53 @@
         "fb": "ocean cable ship"
       }
     ]
+  },
+  {
+    "id": "MD_59_tecnologia_mecanica",
+    "pillar": "Tecnología industrial fascinante",
+    "title": "La máquina que transforma arena pura en filamentos invisibles 🧵✨",
+    "description": "Un gigantesco horno funde cuarzo puro a dos mil grados para extraer un hilo de vidrio mil veces más delgado que un cabello humano. ¿Cómo logra la luz viajar kilómetros sin perder velocidad en su interior?\n#Ciencia #Tecnología #Ingeniería #Física #Curiosidades",
+    "beats": [
+      {
+        "narration": "Un horno industrial funde cuarzo puro a más de dos mil grados centígrados.",
+        "q": "industrial glass melting furnace glowing",
+        "fb": "molten glass factory production"
+      },
+      {
+        "narration": "El líquido incandescente cae lentamente hacia un sistema de estirado mecánico de alta precisión.",
+        "q": "molten glass dripping machine line",
+        "fb": "factory molten metal drop"
+      },
+      {
+        "narration": "Una torre de enfriamiento solidifica el material mientras se estira a velocidad extrema.",
+        "q": "fiber optic manufacturing cooling tower",
+        "fb": "industrial machine spinning wire"
+      },
+      {
+        "narration": "El filamento resultante es mucho más delgado que un cabello humano.",
+        "q": "thin glass fiber macro shot",
+        "fb": "microscopic fiber strand"
+      },
+      {
+        "narration": "Un recubrimiento protector de polímero se aplica instantáneamente para evitar cualquier fractura microscópica.",
+        "q": "cable coating manufacturing machine factory",
+        "fb": "wire coating industrial process"
+      },
+      {
+        "narration": "La luz láser entra rebotando perfectamente gracias a la diferencia de densidades del vidrio.",
+        "q": "laser light reflection fiber optic",
+        "fb": "light beam glowing inside glass"
+      },
+      {
+        "narration": "Este principio físico permite enviar millones de datos al otro lado del mundo.",
+        "q": "digital data stream abstract tech",
+        "fb": "global network fiber optic"
+      },
+      {
+        "narration": "Un solo hilo continuo conecta continentes enteros a la velocidad de la luz.",
+        "q": "underwater fiber optic cable ocean",
+        "fb": "global internet communication lines"
+      }
+    ]
   }
 ]
