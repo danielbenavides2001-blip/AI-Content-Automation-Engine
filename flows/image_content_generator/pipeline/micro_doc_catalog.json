@@ -2511,5 +2511,53 @@
         "fb": "corroded metal surface"
       }
     ]
+  },
+  {
+    "id": "MD_57_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "El pez que cambia de sexo según el grupo marina 🐠🔄",
+    "description": "Este asombroso animal marino puede transformar completamente su género biológico en cuestión de días si el líder del grupo desaparece. ¿Cómo logra su cuerpo esta rápida y perfecta metamorfosis celular?\n\n#BiologiaMarina #NaturalezaAsombrosa #CienciaYCuriosidades #MundoAnimal #AdaptacionExtrema",
+    "beats": [
+      {
+        "narration": "Este colorido pez marino nada tranquilo entre los arrecifes de coral tropicales.",
+        "q": "colorful reef fish swimming coral",
+        "fb": "coral reef underwater"
+      },
+      {
+        "narration": "Vive en pequeños grupos liderados siempre por una única hembra dominante.",
+        "q": "group of reef fish underwater",
+        "fb": "marine life ocean"
+      },
+      {
+        "narration": "Pero si el líder del grupo desaparece repentinamente, ocurre algo extraordinario.",
+        "q": "fish swimming underwater close up",
+        "fb": "fish ocean swimming"
+      },
+      {
+        "narration": "El ejemplar más grande y fuerte comienza a cambiar de sexo inmediatamente.",
+        "q": "fish turning changing color underwater",
+        "fb": "fish underwater movement"
+      },
+      {
+        "narration": "Sus órganos reproductivos se transforman por completo en pocos días.",
+        "q": "microscopic cellular animation science",
+        "fb": "abstract science background"
+      },
+      {
+        "narration": "También cambia sus patrones de coloración brillante de forma radical.",
+        "q": "vibrant colored fish swimming coral",
+        "fb": "tropical fish ocean"
+      },
+      {
+        "narration": "Asume el rol de liderazgo y asegura la supervivencia de toda la especie.",
+        "q": "fish leading school of fish",
+        "fb": "fish swimming together"
+      },
+      {
+        "narration": "Una mutación biológica perfecta que desafía los límites de la naturaleza.",
+        "q": "stunning coral reef ocean wildlife",
+        "fb": "underwater ocean scenery"
+      }
+    ]
   }
 ]
