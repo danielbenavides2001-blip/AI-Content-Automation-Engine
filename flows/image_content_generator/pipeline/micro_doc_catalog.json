@@ -2880,5 +2880,48 @@
         "fb": "ice crystals forming"
       }
     ]
+  },
+  {
+    "id": "MD_65_tecnologia_mecanica",
+    "pillar": "Tecnología industrial fascinante",
+    "title": "La máquina que imprime casas completas de cemento en horas 🏗️🤯",
+    "description": "Un gigantesco brazo robótico extruye capas precisas de mezcla especial para levantar muros sin un solo ladrillo. ¿Crees que este método reemplazará por completo a la construcción tradicional?\n\n#TecnologiaIndustrial #ArquitecturaModerna #IngenieriaCivil #RobotsConstructores #Innovacion",
+    "beats": [
+      {
+        "narration": "Un gigantesco brazo mecánico se desplaza sobre rieles metálicos en un terreno baldío.",
+        "q": "giant robotic construction arm moving",
+        "fb": "industrial robot arm working"
+      },
+      {
+        "narration": "Una boquilla especial expulsa un flujo constante de mezcla gris y espesa.",
+        "q": "concrete printer nozzle extruding material",
+        "fb": "industrial machine dispensing paste"
+      },
+      {
+        "narration": "El material se acumula formando ondulaciones perfectas que dibujan los futuros muros.",
+        "q": "fresh concrete wall layers close up",
+        "fb": "concrete layers piling up"
+      },
+      {
+        "narration": "Sensores láser milimétricos calibran la altura exacta de cada capa de cemento.",
+        "q": "laser sensor scanning industrial machine",
+        "fb": "laser measuring device working"
+      },
+      {
+        "narration": "La estructura seca rápidamente gracias a aditivos químicos de fraguado ultra rápido.",
+        "q": "drying concrete wall surface texture",
+        "fb": "grey cement texture surface"
+      },
+      {
+        "narration": "No hay andamios ni cuadrillas de obreros colocando ladrillos uno por uno.",
+        "q": "empty construction site robotic printer",
+        "fb": "automated construction site"
+      },
+      {
+        "narration": "En menos de veinticuatro horas la casa queda totalmente lista para instalar el techo.",
+        "q": "modern concrete house structure exterior",
+        "fb": "finished concrete building"
+      }
+    ]
   }
 ]
