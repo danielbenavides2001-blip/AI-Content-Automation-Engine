@@ -2741,5 +2741,48 @@
         "fb": "octopus underwater marine life"
       }
     ]
+  },
+  {
+    "id": "MD_62_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "El misterioso abismo marino donde la luz muere para siempre 🌊🌌",
+    "description": "A diez mil metros de profundidad, la presión atmosférica aplasta el metal como si fuera papel y crea mundos totalmente oscuros.\n¿Qué clase de criaturas invisibles lograron adaptarse a este infierno sin oxígeno?\n#FosaDeLasMarianas #OcéanoProfundo #CienciaFascinante #MisteriosDelMar #BiologíaMarina",
+    "beats": [
+      {
+        "narration": "A diez mil metros de profundidad, la luz solar desaparece por completo en el abismo.",
+        "q": "deep ocean dark blue water abyss",
+        "fb": "dark ocean water background"
+      },
+      {
+        "narration": "La presión del agua en este lugar supera mil veces la de la superficie.",
+        "q": "deep sea pressure conceptual visual",
+        "fb": "deep water background"
+      },
+      {
+        "narration": "Cualquier estructura metálica común quedaría reducida a polvo metálico en pocos segundos.",
+        "q": "metal crushing heavy pressure",
+        "fb": "metal crushing machine"
+      },
+      {
+        "narration": "Sin embargo, extrañas criaturas bioluminiscentes brillan creando su propia luz en la oscuridad total.",
+        "q": "bioluminescent deep sea jellyfish glowing",
+        "fb": "glowing jellyfish ocean"
+      },
+      {
+        "narration": "Estos animales poseen membranas celulares flexibles repletas de grasas especiales que evitan el colapso.",
+        "q": "deep sea fish swimming dark",
+        "fb": "underwater creature swimming"
+      },
+      {
+        "narration": "En lugar de huesos rígidos, su esqueleto es blando y gelatinoso para soportar el peso líquido.",
+        "q": "transparent deep sea fish",
+        "fb": "rare sea animal"
+      },
+      {
+        "narration": "Este entorno extremo demuestra que la vida encuentra un camino incluso en los lugares más hostiles.",
+        "q": "extreme deep sea environment",
+        "fb": "ocean abyss view"
+      }
+    ]
   }
 ]
