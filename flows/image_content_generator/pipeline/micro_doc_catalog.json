@@ -2784,5 +2784,53 @@
         "fb": "ocean abyss view"
       }
     ]
+  },
+  {
+    "id": "MD_63_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "Este lagarto dispara sangre a presión desde sus propios ojos 🦎🩸",
+    "description": "El lagarto cornudo utiliza una defensa extrema mezclando sangre con sustancias químicas para espantar felinos. ¿Qué otro animal conoces con una habilidad defensiva tan extraña? #biologia #naturaleza #animales #curiosidades #ciencia",
+    "beats": [
+      {
+        "narration": "Un pequeño lagarto camina lentamente sobre la arena seca del desierto americano.",
+        "q": "horned lizard walking desert sand",
+        "fb": "lizard walking sand desert"
+      },
+      {
+        "narration": "Un coyote hambriento se acerca sigilosamente para intentar devorar al pequeño reptil.",
+        "q": "coyote hunting desert wildlife",
+        "fb": "wild coyote walking desert"
+      },
+      {
+        "narration": "El animal se siente acorralado y aumenta drásticamente la presión sanguínea en su cabeza.",
+        "q": "lizard head close up macro",
+        "fb": "reptile head extreme close up"
+      },
+      {
+        "narration": "Pequeños vasos sanguíneos ubicados junto a sus ojos se rompen de forma controlada.",
+        "q": "lizard eye macro shot",
+        "fb": "reptile eye close up"
+      },
+      {
+        "narration": "Un potente chorro de sangre sale disparado con fuerza directamente hacia el depredador.",
+        "q": "blood spraying liquid motion",
+        "fb": "red liquid splashing macro"
+      },
+      {
+        "narration": "El líquido contiene sustancias químicas con un sabor extremadamente desagradable para los cánidos.",
+        "q": "liquid droplet falling macro",
+        "fb": "water drop splashing close up"
+      },
+      {
+        "narration": "El coyote retrocede confundido y asqueado por el desagradable sabor del extraño fluido.",
+        "q": "coyote running away desert",
+        "fb": "wild animal running fast"
+      },
+      {
+        "narration": "Esta extraña adaptación permite sobrevivir al lagarto frente a los depredadores más peligrosos.",
+        "q": "horned lizard sitting on sand",
+        "fb": "small lizard desert sun"
+      }
+    ]
   }
 ]
