@@ -2832,5 +2832,53 @@
         "fb": "small lizard desert sun"
       }
     ]
+  },
+  {
+    "id": "MD_64_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "Por qué el agua caliente se congela más rápido que la fría 🧊🔥",
+    "description": "El agua caliente desafía la intuición al congelarse antes que la fría debido a una compleja batalla molecular. ¿Qué misterios ocultos esconde aún la termodinámica cotidiana?\n#Física #Ciencia #Curiosidades #Termodinámica #EfectoMpemba",
+    "beats": [
+      {
+        "narration": "El agua caliente se congela mucho más rápido que el agua fría.",
+        "q": "boiling water freezing cold air",
+        "fb": "hot water ice cold"
+      },
+      {
+        "narration": "Este extraño fenómeno es conocido mundialmente como el famoso efecto Mpemba.",
+        "q": "steaming hot water thrown outside",
+        "fb": "hot water steam cold"
+      },
+      {
+        "narration": "A altas temperaturas las moléculas vibran con muchísima más energía cinética.",
+        "q": "water molecules vibrating microscopic view",
+        "fb": "liquid molecules animation"
+      },
+      {
+        "narration": "Esto provoca que los enlaces de hidrógeno se estiren de forma asimétrica.",
+        "q": "chemical bonds microscopic abstract",
+        "fb": "molecular structure animation"
+      },
+      {
+        "narration": "Además el calor acelera la evaporación masiva del líquido en el recipiente.",
+        "q": "water vapor rising hot pot",
+        "fb": "steam rising water"
+      },
+      {
+        "narration": "Al perder masa rápidamente el volumen total disminuye y requiere menos frío.",
+        "q": "water boiling steam close up",
+        "fb": "boiling water bubbles"
+      },
+      {
+        "narration": "Las corrientes internas de convección térmica también transfieren el calor con velocidad.",
+        "q": "hot liquid swirling thermal currents",
+        "fb": "water swirling glass"
+      },
+      {
+        "narration": "La física oculta detrás de la termodinámica cotidiana sigue desafiando la lógica.",
+        "q": "ice forming rapidly cold surface",
+        "fb": "ice crystals forming"
+      }
+    ]
   }
 ]
