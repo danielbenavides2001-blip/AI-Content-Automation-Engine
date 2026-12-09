@@ -3206,5 +3206,53 @@
         "fb": "skyscraper construction modern"
       }
     ]
+  },
+  {
+    "id": "MD_72_ingenieria_extrema",
+    "pillar": "ingenieria_extrema",
+    "title": "La colosal bestia de acero que excava montañas por dentro 🚇⛰️",
+    "description": "Una gigantesca tuneladora subterránea tritura la roca sólida mientras avanza metros bajo la tierra sin detenerse jamás. ¿Cómo soporta la inmensa presión de toneladas de roca sobre su cabeza de corte?\n#IngenieríaExtrema #Tuneladora #Megaestructuras #Tecnología #Construcción",
+    "beats": [
+      {
+        "narration": "Esta gigantesca rueda dentada de acero destruye roca sólida bajo las montañas.",
+        "q": "tunnel boring machine cutterhead spinning",
+        "fb": "heavy industrial machine spinning"
+      },
+      {
+        "narration": "Cientos de rodillos hidráulicos aplastan la piedra mientras la máquina avanza sin parar.",
+        "q": "hydraulic rock breaker machine underground",
+        "fb": "mining heavy machinery working"
+      },
+      {
+        "narration": "Potentes pistones empujan el cuerpo metálico completo apoyándose en las paredes del túnel.",
+        "q": "hydraulic cylinders pushing heavy metal",
+        "fb": "industrial pistons moving machinery"
+      },
+      {
+        "narration": "Una cinta transportadora continua expulsa toneladas de escombros hacia el exterior oscuro.",
+        "q": "conveyor belt moving dirt tunnel",
+        "fb": "industrial conveyor belt mining"
+      },
+      {
+        "narration": "Anillos de hormigón prefabricado son colocados inmediatamente para blindar el techo recién excavado.",
+        "q": "concrete segments tunnel construction",
+        "fb": "underground tunnel construction work"
+      },
+      {
+        "narration": "Inmensas bombas inyectan cemento líquido sellando cada grieta contra filtraciones de agua.",
+        "q": "concrete pumping construction site",
+        "fb": "industrial cement pump working"
+      },
+      {
+        "narration": "Cabinas computarizadas monitorean milimétricamente la presión extrema sobre la estructura principal.",
+        "q": "engineers looking at monitors control room",
+        "fb": "control room screens technology"
+      },
+      {
+        "narration": "Este monstruo mecánico conecta continentes enteros atravesando la roca más dura del planeta.",
+        "q": "long underground tunnel lit lights",
+        "fb": "dark tunnel lights perspective"
+      }
+    ]
   }
 ]
