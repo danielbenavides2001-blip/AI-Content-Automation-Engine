@@ -3067,5 +3067,48 @@
         "fb": "pure water pouring"
       }
     ]
+  },
+  {
+    "id": "MD_69_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "La extraña lluvia de diamantes que ocurre en Saturno 🪐💎",
+    "description": "Las tormentas eléctricas descomponen el metano atmosférico convirtiéndolo en puro carbono sólido cristalizado. ¿Te imaginas caminar bajo una tempestad de piedras preciosas cayendo del cielo? #Astronomía #Saturno #Espacio #Ciencia #Planetas",
+    "beats": [
+      {
+        "narration": "Tormentas eléctricas descomponen el metano atmosférico en las capas altas de Saturno.",
+        "q": "lightning storm clouds night sky",
+        "fb": "storm clouds lightning"
+      },
+      {
+        "narration": "El gas se transforma en puro hollín negro mientras desciende hacia el interior.",
+        "q": "black carbon smoke floating air",
+        "fb": "dark smoke rising"
+      },
+      {
+        "narration": "La enorme presión atmosférica comprime el carbono ennegrecido con fuerza brutal.",
+        "q": "hydraulic press crushing coal rock",
+        "fb": "heavy pressure machine"
+      },
+      {
+        "narration": "Los fragmentos se endurecen hasta convertirse en auténticos diamantes puros y brillantes.",
+        "q": "raw diamonds sparkling in light",
+        "fb": "shiny crystals macro"
+      },
+      {
+        "narration": "Las piedras preciosas caen precipitadas hacia las profundidades ardientes del planeta gigante.",
+        "q": "falling gems glowing dark background",
+        "fb": "falling sparkling stars"
+      },
+      {
+        "narration": "El calor extremo funde los diamantes convirtiéndolos en un océano líquido.",
+        "q": "molten glowing metal liquid flow",
+        "fb": "hot lava flowing"
+      },
+      {
+        "narration": "Un ciclo interminable de riqueza mineral invisible cruza los cielos alienígenas.",
+        "q": "rotating planet saturn rings space",
+        "fb": "planet earth spinning"
+      }
+    ]
   }
 ]
