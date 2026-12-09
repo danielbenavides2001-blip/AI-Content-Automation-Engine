@@ -3019,5 +3019,53 @@
         "fb": "underground tunnel lights"
       }
     ]
+  },
+  {
+    "id": "MD_68_tecnologia_mecanica",
+    "pillar": "Tecnología industrial fascinante",
+    "title": "El muro molecular que purifica el agua del mar en segundos 💧⚙️",
+    "description": "Una membrana mil veces más delgada que un cabello humano retiene la sal a presión extrema. ¿Cómo logra este filtro separar el líquido vital sin fallar jamás? #OsmosisInversa #Ingenieria #AguaPura #Tecnologia #Ciencia",
+    "beats": [
+      {
+        "narration": "Agua de mar turbia ingresa con violencia a un tubo cilíndrico de acero.",
+        "q": "industrial water pipe high pressure",
+        "fb": "industrial water flow"
+      },
+      {
+        "narration": "Bombas gigantescas generan una presión brutal equivalente a decenas de atmósferas.",
+        "q": "huge industrial water pump machine",
+        "fb": "industrial machinery working"
+      },
+      {
+        "narration": "El líquido choca directamente contra una membrana polimérica enrollada en espiral.",
+        "q": "membrane filtration roll industrial",
+        "fb": "filter technology close up"
+      },
+      {
+        "narration": "Los poros microscópicos miden apenas una fracción de nanómetro de diámetro.",
+        "q": "microscopic view futuristic science",
+        "fb": "abstract technology grid"
+      },
+      {
+        "narration": "Las moléculas de agua pura logran atravesar el laberinto molecular con éxito.",
+        "q": "clean water drops falling macro",
+        "fb": "water flowing crystal"
+      },
+      {
+        "narration": "Los átomos de sal y los minerales pesados quedan atrapados sin remedio atrás.",
+        "q": "salt crystals macro close up",
+        "fb": "mineral crystals texture"
+      },
+      {
+        "narration": "El rechazo salino se acumula y es expulsado constantemente por otra tubería.",
+        "q": "industrial wastewater discharge pipe",
+        "fb": "water drainage industrial"
+      },
+      {
+        "narration": "El resultado final es agua completamente potable lista para abastecer ciudades enteras.",
+        "q": "glass of fresh drinking water",
+        "fb": "pure water pouring"
+      }
+    ]
   }
 ]
