@@ -3110,5 +3110,53 @@
         "fb": "planet earth spinning"
       }
     ]
+  },
+  {
+    "id": "MD_70_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "Cuando el agua fría se congela de golpe al tocarla 🧊💥",
+    "description": "El agua líquida mantiene su temperatura bajo cero hasta que un simple toque desencadena una rápida cristalización total. ¿Qué secreto físico guarda este fenómeno instantáneo para desafiar la lógica del hielo? #fisica #ciencia #curiosidades #hielo #fenomeno",
+    "beats": [
+      {
+        "narration": "Un chorro de agua líquida transparente cae lentamente sobre un bloque de hielo.",
+        "q": "water pouring on ice block",
+        "fb": "pouring water ice"
+      },
+      {
+        "narration": "Este líquido superenfriado se encuentra por debajo de cero grados sin congelarse todavía.",
+        "q": "clear liquid thermometer cold lab",
+        "fb": "cold liquid glass"
+      },
+      {
+        "narration": "Las moléculas permanecen en un delicado equilibrio inestable buscando un punto de apoyo.",
+        "q": "water molecules microscopic animation science",
+        "fb": "microscopic particles motion"
+      },
+      {
+        "narration": "Al recibir el más mínimo impacto físico o tocar otra superficie sólida.",
+        "q": "finger touching cold glass surface",
+        "fb": "touching cold surface"
+      },
+      {
+        "narration": "Se rompe la tensión interna y se forman cristales de hielo a velocidad récord.",
+        "q": "ice crystals forming rapidly macro",
+        "fb": "frost growing fast"
+      },
+      {
+        "narration": "La cristalización avanza visiblemente hacia arriba convirtiendo todo el líquido en sólido.",
+        "q": "water freezing instantly macro",
+        "fb": "freezing water time lapse"
+      },
+      {
+        "narration": "Este proceso libera calor latente de manera súbita durante la transición de fase.",
+        "q": "thermal imaging ice melting heat",
+        "fb": "heat transfer science"
+      },
+      {
+        "narration": "Una simple perturbación mecánica basta para reordenar la materia en segundos.",
+        "q": "frozen water bottle hard ice",
+        "fb": "solid ice block"
+      }
+    ]
   }
 ]
