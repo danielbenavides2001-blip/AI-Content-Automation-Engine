@@ -2923,5 +2923,53 @@
         "fb": "finished concrete building"
       }
     ]
+  },
+  {
+    "id": "MD_66_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "Este parásito marino reemplaza la lengua de su pez huésped 🐟👅",
+    "description": "Un crustáceo devora la lengua del pez y se instala en su boca para actuar como un órgano viviente. ¿Cómo sobrevive este parásito sin ser expulsado?\n\n#BiologiaMarina #Parasitos #NaturalezaAsombrosa #Curiosidades #Oceanos",
+    "beats": [
+      {
+        "narration": "Un diminuto crustáceo marino busca implacable una víctima dentro del océano.",
+        "q": "small parasite swimming underwater",
+        "fb": "tiny crustacean in ocean"
+      },
+      {
+        "narration": "El animal entra por las branquias hasta llegar a la boca.",
+        "q": "fish mouth close up",
+        "fb": "fish underwater breathing"
+      },
+      {
+        "narration": "Se aferra con sus garras directamente sobre la lengua del pez.",
+        "q": "parasite attached to fish mouth",
+        "fb": "crustacean on fish"
+      },
+      {
+        "narration": "Succionando toda la sangre, provoca que el órgano original se atrofie.",
+        "q": "fish bleeding underwater close up",
+        "fb": "fish gills close up"
+      },
+      {
+        "narration": "La lengua cae por completo dejando un espacio vacío en la mandíbula.",
+        "q": "inside fish mouth teeth",
+        "fb": "fish jaw open"
+      },
+      {
+        "narration": "El intruso ocupa exactamente ese lugar y se adhiere a los músculos.",
+        "q": "parasite inside fish mouth",
+        "fb": "sea creature inside fish"
+      },
+      {
+        "narration": "Increíblemente funciona como una lengua real atrapando la comida del hospedador.",
+        "q": "fish eating food underwater",
+        "fb": "fish feeding ocean"
+      },
+      {
+        "narration": "Es el único caso conocido donde un parásito reemplaza un órgano funcional.",
+        "q": "strange sea parasite swimming",
+        "fb": "ocean creature close up"
+      }
+    ]
   }
 ]
