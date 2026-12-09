@@ -3158,5 +3158,53 @@
         "fb": "solid ice block"
       }
     ]
+  },
+  {
+    "id": "MD_71_ingenieria_extrema",
+    "pillar": "ingenieria_extrema",
+    "title": "La gigantesca garra que levanta puentes enteros en segundos 🌉🤯",
+    "description": "Una impresionante mole metálica camina sobre pilotes para ensamblar autopistas completas en el aire sin tocar el suelo. ¿Cómo soporta este coloso semejante peso suspendido en el vacío?\n\n#Ingeniería #Megaestructuras #Construcción #Tecnología #Asombroso",
+    "beats": [
+      {
+        "narration": "Esta monstruosa viga de acero suspende toneladas de concreto en el aire.",
+        "q": "giant launching gantry bridge construction",
+        "fb": "bridge construction crane heavy"
+      },
+      {
+        "narration": "Su estructura kilométrica se extiende lentamente entre dos pilares de gran altura.",
+        "q": "massive bridge girder extension engineering",
+        "fb": "metal truss bridge structure"
+      },
+      {
+        "narration": "Potentes cables de acero sostienen la enorme sección prefabricada sin titubear.",
+        "q": "heavy steel cables lifting concrete",
+        "fb": "crane lifting heavy load"
+      },
+      {
+        "narration": "Motores hidráulicos milimétricos alinean la pieza exacta con precisión quirúrgica absoluta.",
+        "q": "hydraulic pistons pushing metal beams",
+        "fb": "industrial machinery pistons moving"
+      },
+      {
+        "narration": "La estructura entera se desplaza sobre rieles ocultos hacia el siguiente tramo.",
+        "q": "gantry crane moving on rails",
+        "fb": "industrial crane tracks moving"
+      },
+      {
+        "narration": "Ningún camión tradicional podría transportar semejante peso por las calles urbanas.",
+        "q": "heavy transport truck on highway",
+        "fb": "large construction vehicle driving"
+      },
+      {
+        "narration": "Este puente flotante avanza sobre el vacío desafiando las leyes de la física.",
+        "q": "suspension bridge engineering high view",
+        "fb": "highway bridge aerial view"
+      },
+      {
+        "narration": "La ingeniería moderna redefine los límites de lo imposible en cada obra.",
+        "q": "modern bridge architecture aerial shot",
+        "fb": "skyscraper construction modern"
+      }
+    ]
   }
 ]
