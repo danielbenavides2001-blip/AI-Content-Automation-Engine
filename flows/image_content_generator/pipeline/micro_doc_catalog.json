@@ -2971,5 +2971,53 @@
         "fb": "ocean creature close up"
       }
     ]
+  },
+  {
+    "id": "MD_67_ingenieria_extrema",
+    "pillar": "ingenieria_extrema",
+    "title": "La colosal máquina que congela la tierra para cavar túneles 🚇❄️",
+    "description": "Una gigantesca estructura inyecta nitrógeno líquido para congelar el lodo inestable antes de que la tuneladora avance a través de él. ¿Cómo logra la ingeniería moderna excavar bajo edificios sin que colapsen las calles?\n\n#IngenieríaExtrema #Tuneladoras #MegaConstrucción #Tecnología #Ciencia",
+    "beats": [
+      {
+        "narration": "Esta monstruosa rueda de acero gira bajo las densas calles de la ciudad.",
+        "q": "giant tunnel boring machine cutting head",
+        "fb": "tunnel boring machine underground"
+      },
+      {
+        "narration": "A veces la tierra es tan blanda que se desmorona al instante.",
+        "q": "wet mud collapsing in trench",
+        "fb": "dirt falling underground"
+      },
+      {
+        "narration": "Para evitar el desastre, ingenieros inyectan nitrógeno líquido a temperaturas bajo cero.",
+        "q": "liquid nitrogen freezing vapor close up",
+        "fb": "industrial cold gas release"
+      },
+      {
+        "narration": "El agua del suelo se transforma en roca de hielo sólido en segundos.",
+        "q": "ice forming rapidly cold surface",
+        "fb": "frozen ground ice crystals"
+      },
+      {
+        "narration": "Este muro congelado sostiene todo el peso de la superficie sin ceder.",
+        "q": "frozen soil underground wall construction",
+        "fb": "frozen earth wall"
+      },
+      {
+        "narration": "La cabeza cortante tritura la tierra congelada con extrema precisión milimétrica.",
+        "q": "industrial cutter machine digging rock",
+        "fb": "heavy machine drilling concrete"
+      },
+      {
+        "narration": "Anillos de concreto prefabricado forman el túnel definitivo justo detrás de la máquina.",
+        "q": "concrete tunnel segments being installed",
+        "fb": "tunnel construction segments"
+      },
+      {
+        "narration": "Así la ingeniería vence a la física del suelo para conectar ciudades enteras.",
+        "q": "modern illuminated underground subway tunnel",
+        "fb": "underground tunnel lights"
+      }
+    ]
   }
 ]
