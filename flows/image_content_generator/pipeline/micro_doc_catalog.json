@@ -3399,5 +3399,53 @@
         "fb": "ocean waves aerial view"
       }
     ]
+  },
+  {
+    "id": "MD_76_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "El misterio del agua que hierve a temperatura ambiente 💧🔥",
+    "description": "Cuando la presión cae drásticamente, el agua puede hervir y congelarse al mismo tiempo sin necesidad de calor extremo. ¿Cómo es posible que las leyes de la termodinámica se desafíen de esta forma?\n#Física #Ciencia #Termodinámica #Curiosidades #Fenómenos",
+    "beats": [
+      {
+        "narration": "El agua líquida comienza a hervir intensamente sin que ninguna fuente de calor la toque.",
+        "q": "boiling water close up",
+        "fb": "boiling water"
+      },
+      {
+        "narration": "Esto ocurre dentro de una jeringa transparente cuando se extrae el émbolo con fuerza.",
+        "q": "syringe pulling plunger close up",
+        "fb": "medical syringe"
+      },
+      {
+        "narration": "Al bajar la presión interna, las moléculas de agua escapan violentamente hacia la superficie.",
+        "q": "water bubbles boiling fast",
+        "fb": "water bubbles"
+      },
+      {
+        "narration": "No se necesita fuego para generar vapor si el entorno pierde toda su presión atmosférica.",
+        "q": "steam rising from water",
+        "fb": "steam vapor"
+      },
+      {
+        "narration": "El líquido experimenta un cambio de fase extremo impulsado únicamente por la física mecánica.",
+        "q": "water boiling vigorously science",
+        "fb": "boiling water"
+      },
+      {
+        "narration": "Este fenómeno violento de vaporización instantánea se conoce científicamente como ebullición por descompresión.",
+        "q": "bubbles rising underwater close",
+        "fb": "bubbles"
+      },
+      {
+        "narration": "Las burbujas se forman y colapsan con tanta energía que pueden destruir metales sólidos cercanos.",
+        "q": "metal surface macro close up",
+        "fb": "metal texture"
+      },
+      {
+        "narration": "La presión ambiental invisible controla el punto exacto de ebullición de cualquier líquido conocido.",
+        "q": "scientific glass tube experiment",
+        "fb": "science lab"
+      }
+    ]
   }
 ]
