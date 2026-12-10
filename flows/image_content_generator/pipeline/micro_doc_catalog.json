@@ -3543,5 +3543,53 @@
         "fb": "exotic insect macro"
       }
     ]
+  },
+  {
+    "id": "MD_79_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "El misterio del metal que olvida su forma al calentarse 🌀🔥",
+    "description": "Una aleación metálica recupera su forma original con solo aplicar calor gracias a su memoria atómica. ¿Cómo logran los átomos reorganizarse tras una deformación extrema?\n#fisica #ciencia #metal #curiosidades #ingenieria",
+    "beats": [
+      {
+        "narration": "Este alambre de metal deformado parece arruinado para siempre.",
+        "q": "bent metal wire close up",
+        "fb": "metal wire close up"
+      },
+      {
+        "narration": "Sin embargo, al recibir calor, comienza un cambio drástico.",
+        "q": "heat flame on metal wire",
+        "fb": "fire burning metal"
+      },
+      {
+        "narration": "El material recupera milagrosamente su estructura original ante tus ojos.",
+        "q": "metal wire bending back shape",
+        "fb": "metal bending animation"
+      },
+      {
+        "narration": "Esto ocurre porque la aleación posee memoria de forma cristalina.",
+        "q": "molecular crystal structure animation",
+        "fb": "science atom graphic"
+      },
+      {
+        "narration": "A nivel atómico, las estructuras cambian de fase por temperatura.",
+        "q": "glowing hot metal structure",
+        "fb": "hot metal glowing"
+      },
+      {
+        "narration": "Al enfriarse adopta una geometría, pero el calor la obliga a regresar.",
+        "q": "cooling metal glowing red",
+        "fb": "metal cooling down"
+      },
+      {
+        "narration": "La ingeniería moderna usa este fenómeno en medicina y aeroespacial.",
+        "q": "surgical stent medical device",
+        "fb": "advanced medical tech"
+      },
+      {
+        "narration": "Una transformación invisible que desafía nuestra lógica sobre los sólidos.",
+        "q": "futuristic metal engineering close up",
+        "fb": "modern engineering technology"
+      }
+    ]
   }
 ]
