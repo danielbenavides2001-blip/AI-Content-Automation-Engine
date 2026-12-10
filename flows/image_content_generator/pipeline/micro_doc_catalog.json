@@ -3254,5 +3254,53 @@
         "fb": "dark tunnel lights perspective"
       }
     ]
+  },
+  {
+    "id": "MD_73_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "La misteriosa zona abisal donde el agua no moja 🌊🌌",
+    "description": "Un lago de salmuera pura descansa en las profundidades del mar, creando una costa submarina imposible que mata al instante a cualquier pez. ¿Cómo es posible que existan lagos ocultos bajo el océano?\n\n#oceano #abismo #misterio #ciencia #geologia",
+    "beats": [
+      {
+        "narration": "En las profundidades del Golfo de México existe un lago submarino oculto.",
+        "q": "dark deep sea underwater trench",
+        "fb": "deep ocean underwater view"
+      },
+      {
+        "narration": "El agua de este sitio posee una salinidad extrema y mortal.",
+        "q": "underwater salt lake brine pool",
+        "fb": "underwater water current texture"
+      },
+      {
+        "narration": "Al ser tan densa, esta agua salada no se mezcla con el océano.",
+        "q": "dense liquid under water science",
+        "fb": "liquid mixing underwater close up"
+      },
+      {
+        "narration": "Forma una orilla perfecta con olas y playas dentro del abismo.",
+        "q": "underwater shoreline with waves",
+        "fb": "ocean floor sand ripple"
+      },
+      {
+        "narration": "Cualquier pez despistado que cruza esta frontera muere en pocos segundos.",
+        "q": "dead fish underwater deep sea",
+        "fb": "small fish swimming underwater"
+      },
+      {
+        "narration": "Las altas concentraciones de metano intoxican y paralizan a las criaturas marinas.",
+        "q": "methane gas bubbles underwater seabed",
+        "fb": "underwater bubbles rising dark"
+      },
+      {
+        "narration": "Solo bacterias extremófilas logran sobrevivir en las orillas de este líquido tóxico.",
+        "q": "deep sea hydrothermal vent bacteria",
+        "fb": "microscopic bacteria glowing science"
+      },
+      {
+        "narration": "Un verdadero mundo alienígena escondido en las entrañas de nuestro propio planeta.",
+        "q": "alien underwater landscape dark",
+        "fb": "mysterious deep sea abyss"
+      }
+    ]
   }
 ]
