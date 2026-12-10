@@ -3447,5 +3447,53 @@
         "fb": "science lab"
       }
     ]
+  },
+  {
+    "id": "MD_77_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "Este diminuto animal sobrevive congelado y soporta el espacio exterior 🐻✨",
+    "description": "El tardígrado es capaz de desecarse por completo, detener su metabolismo y resistir radiación letal durante décadas sin ningún problema. ¿Qué límite físico crees que le falta por superar? #Tardigrados #Biologia #Ciencia #Naturaleza #Curiosidades",
+    "beats": [
+      {
+        "narration": "Un microscópico oso de agua camina lentamente sobre un musgo húmedo.",
+        "q": "microscopic tardigrade walking moss",
+        "fb": "microscopic tardigrade water bear"
+      },
+      {
+        "narration": "Este resistente organismo soporta temperaturas extremas desde cero hasta el cero absoluto.",
+        "q": "extreme cold ice crystals close up",
+        "fb": "ice melting macro"
+      },
+      {
+        "narration": "Cuando el entorno se seca por completo, el animal expulsa toda su agua.",
+        "q": "dry moss desert close up",
+        "fb": "dry cracked earth"
+      },
+      {
+        "narration": "Su cuerpo se transforma en un pequeño tonel seco llamado criptobiosis total.",
+        "q": "spherical dried organism microscopic",
+        "fb": "microscopic cells dried"
+      },
+      {
+        "narration": "En este estado latente, su metabolismo interno se reduce a casi cero.",
+        "q": "stopped clock mechanism macro",
+        "fb": "still water surface"
+      },
+      {
+        "narration": "Los científicos lo han lanzado al vacío del espacio exterior y sobrevive intacto.",
+        "q": "earth view from space orbit",
+        "fb": "stars in deep space"
+      },
+      {
+        "narration": "Al recibir una sola gota de agua, revive y retoma su caminata.",
+        "q": "water drop falling on moss",
+        "fb": "water splash macro"
+      },
+      {
+        "narration": "Una prueba viviente de que la vida puede adaptarse a lo imposible.",
+        "q": "green moss macro cinematic",
+        "fb": "nature plant close up"
+      }
+    ]
   }
 ]
