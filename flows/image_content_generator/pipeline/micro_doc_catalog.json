@@ -3302,5 +3302,54 @@
         "fb": "mysterious deep sea abyss"
       }
     ]
+  },
+  {
+    "id": "MD_74_ingenieria_extrema",
+    "pillar": "ingenieria_extrema",
+    "title": "El tren bala magnético que flota sobre las vías 🚄💨",
+    "description": "Una maravilla de la ingeniería moderna que alcanza velocidades imposibles sin tocar los rieles gracias a la levitación magnética. ¿Cómo logra frenar de forma segura a más de quinientos kilómetros por hora sin desgaste mecánico? #IngenieriaExtrema #Maglev #Tecnologia #TrenBala #Innovacion",
+    "beats": [
+      {
+        "narration": "Este tren bala desafía las leyes de la física moderna flotando sobre las vías.",
+        "q": "maglev train moving fast blur",
+        "fb": "train speed motion"
+      },
+      {
+        "narration": "Potentes electroimanes en la base levantan el pesado vagón a pocos centímetros de altura.",
+        "q": "superconducting magnets levitation laboratory",
+        "alignment": "magnets floating",
+        "fb": "science magnet experiment"
+      },
+      {
+        "narration": "No existe contacto físico ni fricción mecánica entre el tren y el riel metálico.",
+        "q": "close up train tracks metal",
+        "fb": "train rail track"
+      },
+      {
+        "narration": "Un campo magnético alterno impulsa el convoy hacia adelante con una fuerza colosal.",
+        "q": "electric sparks futuristic machine",
+        "fb": "electricity energy glowing"
+      },
+      {
+        "narration": "La ausencia de fricción le permite alcanzar velocidades superiores a los quinientos kilómetros por hora.",
+        "q": "bullet train cockpit view speed",
+        "fb": "train window fast motion"
+      },
+      {
+        "narration": "Su diseño aerodinámico reduce al mínimo la resistencia del aire en cada trayecto.",
+        "q": "aerodynamic train nose design",
+        "fb": "futuristic train exterior"
+      },
+      {
+        "narration": "El sistema invierte la polaridad magnética para detener el tren con absoluta precisión.",
+        "q": "control room digital screens technology",
+        "fb": "technological control panel"
+      },
+      {
+        "narration": "Esta tecnología redefine por completo el transporte terrestre del futuro.",
+        "q": "modern railway station futuristic architecture",
+        "fb": "train station interior"
+      }
+    ]
   }
 ]
