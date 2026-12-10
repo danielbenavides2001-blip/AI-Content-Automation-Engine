@@ -3591,5 +3591,53 @@
         "fb": "modern engineering technology"
       }
     ]
+  },
+  {
+    "id": "MD_80_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "Cuando un rayo invisible atraviesa el aire con furia eléctrica ⚡🔥",
+    "description": "Una descarga eléctrica desata un plasma tan caliente que supera la temperatura de la superficie solar en milisegundos. ¿Cómo logra el aire convertirse en un conductor perfecto de energía pura? #fisica #ciencia #rayos #energia #fenomenos",
+    "beats": [
+      {
+        "narration": "El aire ordinario es un excelente aislante que bloquea cualquier flujo de corriente eléctrica.",
+        "q": "clear blue sky air clouds",
+        "fb": "sky atmosphere clouds"
+      },
+      {
+        "narration": "Las nubes acumulan cargas estáticas colosales hasta que la atmósfera cede ante tanta presión.",
+        "q": "dark storm clouds lightning forming",
+        "fb": "storm clouds dark"
+      },
+      {
+        "narration": "Un canal de plasma invisible desciende buscando la ruta más rápida hacia la tierra firme.",
+        "q": "electric arc discharge slow motion",
+        "fb": "electricity spark macro"
+      },
+      {
+        "narration": "El gas circundante se calienta instantáneamente superando la temperatura de la superficie solar.",
+        "q": "extreme heat fire glowing metal",
+        "fb": "fire flames close up"
+      },
+      {
+        "narration": "Ese brutal cambio térmico expande el aire circundante a una velocidad supersónica destructiva.",
+        "q": "sonic boom shock wave air",
+        "fb": "explosion shockwave air"
+      },
+      {
+        "narration": "La onda expansiva resultante sacude el suelo y se convierte en un trueno ensordecedor.",
+        "q": "powerful thunder lightning strike night",
+        "fb": "lightning storm night"
+      },
+      {
+        "narration": "Millones de amperios cruzan el cielo en apenas unas pocas milésimas de segundo.",
+        "q": "high voltage electricity arc flash",
+        "fb": "electric sparks macro"
+      },
+      {
+        "narration": "Toda esa furia invisible demuestra el poder extremo oculto en la atmósfera terrestre.",
+        "q": "massive lightning strike slow motion",
+        "fb": "lightning storm striking"
+      }
+    ]
   }
 ]
