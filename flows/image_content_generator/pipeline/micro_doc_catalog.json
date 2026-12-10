@@ -3351,5 +3351,53 @@
         "fb": "train station interior"
       }
     ]
+  },
+  {
+    "id": "MD_75_ingenieria_extrema",
+    "pillar": "ingenieria_extrema",
+    "title": "La gigantesca embarcación que entierra cables a gran profundidad 🚢🌊",
+    "description": "Este colossal buque utiliza arados submarinos gigantescos para enterrar cables de fibra óptica bajo el lecho marino con absoluta precisión. ¿Cómo logran operar estas máquinas a miles de metros de profundidad sin fallar?\n\n#IngenieríaExtrema #TecnologíaSubmarina #Megaconstrucciones #CablesSubmarinos #Innovación",
+    "beats": [
+      {
+        "narration": "Un colosal buque especializado avanza lentamente sobre las tranquilas aguas del océano abierto.",
+        "q": "large cable laying ship aerial",
+        "fb": "cargo ship ocean aerial"
+      },
+      {
+        "narration": "En su interior operan enormes tambores que almacenan miles de kilómetros de cable.",
+        "q": "huge cable spool on ship",
+        "fb": "industrial machinery spinning"
+      },
+      {
+        "narration": "Una gigantesca estructura metálica se prepara para descender hacia el abismo marino.",
+        "q": "heavy crane lowering machinery ocean",
+        "fb": "industrial crane lifting heavy"
+      },
+      {
+        "narration": "El pesado arado submarino toca el lecho marino a tres mil metros de profundidad.",
+        "q": "submarine plough deep sea seabed",
+        "fb": "underwater robot ocean floor"
+      },
+      {
+        "narration": "Potentes chorros de agua abren una profunda zanja directamente en la arena submarina.",
+        "q": "underwater water jet cutting sand",
+        "fb": "sand underwater movement"
+      },
+      {
+        "narration": "El cable de alta resistencia se desliza suavemente hacia el interior de la zanja.",
+        "q": "submarine cable being laid underwater",
+        "fb": "fiber optic cable close up"
+      },
+      {
+        "narration": "El sedimento natural recubre el canal automáticamente protegiendo la infraestructura contra anclas.",
+        "q": "seabed sand covering object",
+        "fb": "ocean floor texture"
+      },
+      {
+        "narration": "Esta proeza tecnológica conecta continentes enteros a través de las profundidades del océano.",
+        "q": "global network connection digital earth",
+        "fb": "ocean waves aerial view"
+      }
+    ]
   }
 ]
