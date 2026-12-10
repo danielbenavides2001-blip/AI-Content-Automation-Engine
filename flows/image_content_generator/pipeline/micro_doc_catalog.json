@@ -3495,5 +3495,53 @@
         "fb": "nature plant close up"
       }
     ]
+  },
+  {
+    "id": "MD_78_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "Este insecto camuflado es una hoja viviente perfecta 🍃🦗",
+    "description": "El extraordinario saltamontes hoja posee venas idénticas a las plantas para volverse completamente invisible ante los depredadores hambrientos. ¿Cómo logró la naturaleza diseñar un camuflaje tan perfecto en un ser vivo? #Biologia #Naturaleza #Curiosidades #Camuflaje #Insectos",
+    "beats": [
+      {
+        "narration": "Un diminuto insecto verde se confunde exactamente entre las ramas del bosque.",
+        "q": "green leaf insect branch macro",
+        "fb": "insect camouflage nature"
+      },
+      {
+        "narration": "Sus alas imitan con precisión milimétrica las nervaduras y manchas de una hoja seca.",
+        "q": "leaf insect wings closeup",
+        "fb": "leaf texture macro"
+      },
+      {
+        "narration": "Incluso simula imperfecciones y mordiscos para engañar por completo a las aves rapaces.",
+        "q": "insect camouflage mimicry leaves",
+        "fb": "bug on leaf"
+      },
+      {
+        "narration": "Sus patas se estiran adoptando la forma exacta del tallo donde descansa inmóvil.",
+        "q": "walking leaf insect legs",
+        "fb": "phasmid insect walking"
+      },
+      {
+        "narration": "Cuando sopla el viento, el animal se balancea lentamente para imitar una hoja real.",
+        "q": "leaf insect moving wind",
+        "fb": "insect on branch"
+      },
+      {
+        "narration": "Este disfraz biológico extremo oculta al pequeño herbívoro de cualquier mirada curiosa.",
+        "q": "leaf insect resting macro",
+        "fb": "green insect macro"
+      },
+      {
+        "narration": "Ningún depredador logra distinguir la frontera entre la planta viva y el animal.",
+        "q": "predator looking for insect camouflage",
+        "fb": "forest canopy macro"
+      },
+      {
+        "narration": "La evolución esculpió una obra maestra de invisibilidad absoluta en pleno ecosistema salvaje.",
+        "q": "leaf insect full body macro",
+        "fb": "exotic insect macro"
+      }
+    ]
   }
 ]
