@@ -3778,5 +3778,53 @@
         "fb": "ocean floor exploration"
       }
     ]
+  },
+  {
+    "id": "MD_84_tecnologia_mecanica",
+    "pillar": "tecnologia_industrial",
+    "title": "La colosal rueda que genera electricidad para millones de hogares ⚡💧",
+    "description": "Una gigantesca turbina hidráulica convierte la fuerza brutal de millones de litros de agua en energía pura para ciudades enteras. ¿Cómo soporta este coloso metálico una presión capaz de destruir el acero?\n\n#turbina #hidroelectrica #energia #ingenieria #industrial",
+    "beats": [
+      {
+        "narration": "Millones de litros de agua caen con furia sobre enormes álabes metálicos.",
+        "q": "water flowing massive dam turbines",
+        "fb": "hydroelectric dam water flow"
+      },
+      {
+        "narration": "Esta gigantesca rueda de acero pesa cientos de toneladas y gira sin descanso.",
+        "q": "huge industrial metal turbine spinning",
+        "fb": "large industrial turbine rotation"
+      },
+      {
+        "narration": "La presión del líquido genera una fuerza mecánica descomunal en cada segundo.",
+        "q": "heavy machinery pressure gauge working",
+        "fb": "industrial machine mechanics close up"
+      },
+      {
+        "narration": "Un eje gigante transmite toda esta potencia hacia el núcleo del generador.",
+        "q": "massive metal shaft rotating machinery",
+        "fb": "industrial steel shaft spinning"
+      },
+      {
+        "narration": "Los potentes electroimanes internos cortan el campo magnético a gran velocidad.",
+        "q": "copper coils electricity generator core",
+        "fb": "electrical wires generator machinery"
+      },
+      {
+        "narration": "El movimiento se transforma instantáneamente en corriente eléctrica de alto voltaje.",
+        "q": "high voltage power lines transmission",
+        "fb": "electrical substation glowing sparks"
+      },
+      {
+        "narration": "La energía viaja por cables kilométricos para iluminar millones de hogares.",
+        "q": "city skyline lights at night aerial",
+        "fb": "illuminated city night lights"
+      },
+      {
+        "narration": "Una obra maestra de la ingeniería que domina la fuerza del agua.",
+        "q": "huge hydroelectric dam aerial view",
+        "fb": "industrial power plant structure"
+      }
+    ]
   }
 ]
