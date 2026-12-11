@@ -3639,5 +3639,48 @@
         "fb": "lightning storm striking"
       }
     ]
+  },
+  {
+    "id": "MD_81_ingenieria_extrema",
+    "pillar": "ingenieria_extrema",
+    "title": "La bestia metálica que construye puentes gigantescos sola 🌉🏗️",
+    "description": "Una colossal máquina lanza dovelas de concreto suspendida en el aire mientras cruza profundos abismos sin tocar el suelo. ¿Cómo es posible que soporte semejante peso suspendido en el vacío?\n\n#ingenieria #megaconstrucciones #tecnologia #puentes #arquitectura",
+    "beats": [
+      {
+        "narration": "Esta descomunal máquina de acero camina sobre los pilares de un puente.",
+        "q": "large launcher gantry bridge construction",
+        "fb": "bridge construction machinery"
+      },
+      {
+        "narration": "Su estructura tubular se extiende kilómetros sobre los abismos más profundos.",
+        "q": "long steel bridge girder launcher",
+        "fb": "heavy construction crane"
+      },
+      {
+        "narration": "Un potente sistema hidráulico empuja enormes bloques de concreto hacia adelante.",
+        "q": "hydraulic press concrete segments",
+        "fb": "industrial hydraulic piston"
+      },
+      {
+        "narration": "Cada pieza encaja milimétricamente sin necesidad de andamios temporales abajo.",
+        "q": "bridge segments alignment construction",
+        "fb": "concrete structure assembly"
+      },
+      {
+        "narration": "Cables de acero internos tensan la estructura para soportar millones de toneladas.",
+        "q": "steel cables tensioning construction",
+        "fb": "industrial cables metal"
+      },
+      {
+        "narration": "Una vez asegurado el tramo, el gigante avanza hacia el siguiente pilar.",
+        "q": "gantry crane moving forward construction",
+        "fb": "heavy machinery moving"
+      },
+      {
+        "narration": "El monstruo metálico repite el proceso hasta unir dos montañas distantes.",
+        "q": "bridge construction over valley",
+        "fb": "highway bridge aerial"
+      }
+    ]
   }
 ]
