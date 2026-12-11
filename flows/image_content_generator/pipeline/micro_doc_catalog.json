@@ -3826,5 +3826,48 @@
         "fb": "industrial power plant structure"
       }
     ]
+  },
+  {
+    "id": "MD_85_tecnologia_mecanica",
+    "pillar": "Tecnología industrial fascinante",
+    "title": "La cuchilla de agua ultraprecisa que corta titanio puro 💧⚙️",
+    "description": "Un chorro microscópico a tres veces la velocidad del sonido atraviesa el metal sin calentarlo. ¿Cómo logra el agua pura tanta fuerza destructiva?\n\n#Tecnologia #Ingenieria #Manufactura #Innovacion #Ciencia",
+    "beats": [
+      {
+        "narration": "Un chorro microscópico de agua pura sale disparado a tres veces la velocidad del sonido.",
+        "q": "high pressure water jet cutting metal",
+        "fb": "water jet cutting machine"
+      },
+      {
+        "narration": "El líquido pasa por un orificio de diamante sintético más delgado que un cabello humano.",
+        "q": "industrial diamond nozzle cutting machine",
+        "fb": "laser cutting precision nozzle"
+      },
+      {
+        "narration": "Para cortar metales duros, el sistema mezcla arena de granate natural con el agua.",
+        "q": "abrasive waterjet cutting machine workshop",
+        "fb": "industrial abrasive material pouring"
+      },
+      {
+        "narration": "La alta velocidad de la mezcla erosiona el material sólido mediante impacto microscópico constante.",
+        "q": "waterjet cutting titanium close up",
+        "fb": "metal cutting sparks industrial"
+      },
+      {
+        "narration": "A diferencia del láser, este corte frío no genera zonas afectadas por calor ni deformaciones.",
+        "q": "clean metal cut edge industrial",
+        "fb": "precision steel manufacturing factory"
+      },
+      {
+        "narration": "La bomba multiplica la presión hidráulica hasta alcanzar cuatro mil bares de fuerza brutal.",
+        "q": "heavy industrial hydraulic pump machine",
+        "fb": "industrial machine gears working"
+      },
+      {
+        "narration": "El bloque de titanio sólido se divide en dos piezas con absoluta precisión milimétrica.",
+        "q": "titanium block being cut industrial",
+        "fb": "metal plate cutting machine"
+      }
+    ]
   }
 ]
