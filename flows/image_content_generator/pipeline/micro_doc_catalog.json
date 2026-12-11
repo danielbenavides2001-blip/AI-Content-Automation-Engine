@@ -3682,5 +3682,53 @@
         "fb": "highway bridge aerial"
       }
     ]
+  },
+  {
+    "id": "MD_82_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "Cuando el agua silenciosa golpea el metal y lo destruye 🌊⚙️",
+    "description": "Una burbuja microscópica genera una fuerza tan brutal que es capaz de perforar el acero más duro del mundo. ¿Cómo puede el simple líquido volverse más destructivo que una explosión?\n\n#fisica #ciencia #curiosidades #misterio #ingenieria",
+    "beats": [
+      {
+        "narration": "El agua fluye veloz dentro de esta tubería industrial de metal pesado.",
+        "q": "water flowing fast metal pipe",
+        "fb": "water pipe inside flow"
+      },
+      {
+        "narration": "Burbujas invisibles se forman por la repentina caída de presión extrema.",
+        "q": "bubbles forming underwater macro shot",
+        "fb": "water bubbles boiling close"
+      },
+      {
+        "narration": "Estas burbujas viajan hasta una zona donde la presión sube de golpe.",
+        "q": "water bubbles rising fast close",
+        "fb": "air bubbles water motion"
+      },
+      {
+        "narration": "En menos de un milisegundo, la burbuja colapsa sobre sí misma violentamente.",
+        "q": "water drop splash extreme closeup",
+        "fb": "water explosion micro burst"
+      },
+      {
+        "narration": "Se genera un micro chorro de agua que viaja a velocidad supersónica.",
+        "q": "water jet high pressure cut",
+        "fb": "water stream powerful close"
+      },
+      {
+        "narration": "Ese diminuto impacto alcanza una presión superior a mil atmósferas juntas.",
+        "q": "hydraulic press crushing metal object",
+        "fb": "heavy pressure metal stress"
+      },
+      {
+        "narration": "El acero sólido comienza a picarse y romperse como si fuera papel.",
+        "q": "metal surface corrosion damage macro",
+        "fb": "rusty metal texture close"
+      },
+      {
+        "narration": "Este fenómeno invisible destruye hélices de barcos y turbinas gigantescas diariamente.",
+        "q": "huge ship propeller underwater spinning",
+        "fb": "boat propeller underwater view"
+      }
+    ]
   }
 ]
