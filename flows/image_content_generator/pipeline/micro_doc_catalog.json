@@ -3730,5 +3730,53 @@
         "fb": "boat propeller underwater view"
       }
     ]
+  },
+  {
+    "id": "MD_83_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "El misterioso lago de sal bajo el mar que asesina al instante 🌊☠️",
+    "description": "Una piscina submarina letal de salmuera pura y alta toxicidad mata de inmediato a cualquier criatura que cruza su borde. ¿Cómo se formó este abismo venenoso en las profundidades del océano?\n\n#oceano #misterio #ciencia #biologia #abisal",
+    "beats": [
+      {
+        "narration": "A dos mil metros bajo el mar oscuro existe una piscina mortal de salmuera pura.",
+        "q": "dark deep sea underwater trench",
+        "fb": "deep ocean water abyss"
+      },
+      {
+        "narration": "El agua de este lago submarino es siete veces más salada que el océano circundante.",
+        "q": "salt crystal formation underwater macro",
+        "fb": "underwater salt lake"
+      },
+      {
+        "narration": "Debido a su alta densidad y química extrema, este líquido denso nunca se mezcla.",
+        "q": "oil and water mixing macro shot",
+        "fb": "liquid mixing abstract"
+      },
+      {
+        "narration": "Tiene su propia superficie visible, con olas diminutas y orillas perfectamente definidas bajo el agua.",
+        "q": "underwater waves fluid movement",
+        "fb": "fluid motion underwater"
+      },
+      {
+        "narration": "Cualquier pez distraído que cruza la frontera cae al fondo y muere envenenado al instante.",
+        "q": "dead fish underwater sinking",
+        "fb": "fish swimming deep sea"
+      },
+      {
+        "narration": "Las concentraciones letales de metano y sulfuro disuelto impiden cualquier forma de vida convencional.",
+        "q": "methane bubbles underwater extreme",
+        "fb": "underwater bubbles rising"
+      },
+      {
+        "narration": "Sin embargo, extrañas bacterias extremófilas logran prosperar en las orillas de este veneno puro.",
+        "q": "microscopic bacteria glowing close up",
+        "fb": "glowing deep sea bacteria"
+      },
+      {
+        "narration": "Este rincón extremo demuestra que los entornos más letales de la Tierra albergan secretos inimaginables.",
+        "q": "deep sea hydrothermal vent glowing",
+        "fb": "ocean floor exploration"
+      }
+    ]
   }
 ]
