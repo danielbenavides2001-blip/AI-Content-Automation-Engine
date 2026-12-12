@@ -4013,5 +4013,53 @@
         "fb": "high speed train aerial"
       }
     ]
+  },
+  {
+    "id": "MD_89_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "El misterio del metal líquido que baila con los imanes 🧲✨",
+    "description": "Una gota de ferrofluido crea formaciones puntiagudas al reaccionar ante un campo magnético invisible. ¿Cómo logra un líquido metálico adoptar estas formas geométricas perfectas? #CienciaFascinante #Física #Curiosidades #Imanes #Fenómenos",
+    "beats": [
+      {
+        "narration": "Un líquido negro y espeso descansa tranquilamente sobre una superficie plana.",
+        "q": "black liquid drop macro",
+        "fb": "dark liquid surface"
+      },
+      {
+        "narration": "Al acercar un imán poderoso debajo, el líquido comienza a transformarse.",
+        "q": "strong magnet under glass",
+        "fb": "magnet testing science"
+      },
+      {
+        "narration": "Surgen púas metálicas perfectas que desafían la gravedad y la lógica.",
+        "q": "ferrofluid spikes forming",
+        "fb": "magnetic liquid shapes"
+      },
+      {
+        "narration": "Millones de partículas de hierro microscópicas flotan suspendidas en el aceite.",
+        "q": "microscopic iron particles",
+        "fb": "metallic powder macro"
+      },
+      {
+        "narration": "Cada partícula se alinea exactamente con las líneas invisibles del campo magnético.",
+        "q": "magnetic field lines iron",
+        "fb": "science experiment magnets"
+      },
+      {
+        "narration": "Al mover el imán, las afiladas estructuras metálicas bailan siguiendo su trayectoria.",
+        "q": "moving magnet ferrofluid",
+        "fb": "ferrofluid motion"
+      },
+      {
+        "narration": "Este fenómeno demuestra cómo la física cuántica se manifiesta a simple vista.",
+        "q": "physics science experiment glowing",
+        "fb": "abstract physics animation"
+      },
+      {
+        "narration": "Un puente perfecto entre el magnetismo invisible y la materia líquida.",
+        "q": "ferrofluid spiky sculpture",
+        "fb": "magnetic sculpture"
+      }
+    ]
   }
 ]
