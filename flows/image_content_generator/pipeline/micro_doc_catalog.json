@@ -4109,5 +4109,53 @@
         "fb": "freshwater fish swimming river"
       }
     ]
+  },
+  {
+    "id": "MD_91_tecnologia_mecanica",
+    "pillar": "tecnologia_industrial",
+    "title": "El hilo de vidrio puro que transporta la luz a toda velocidad 🌐✨",
+    "description": "Una hebra de sílice más delgada que un cabello humano es capaz de enviar millones de datos cruzando océanos enteros a la velocidad de la luz mediante el fenómeno del rebote interno total. ¿Cómo logra la señal cruzar continentes sin perder potencia en el camino?\n#FibraOptica #Tecnologia #Ingenieria #Ciencia #Internet",
+    "beats": [
+      {
+        "narration": "Un diminuto filamento de vidrio puro es fabricado dentro de un horno a temperaturas extremas.",
+        "q": "glass fiber manufacturing factory furnace",
+        "fb": "glass factory glowing process"
+      },
+      {
+        "narration": "La luz láser entra con fuerza por un extremo del cable transparente.",
+        "q": "laser beam through glass rod",
+        "fb": "laser light glowing optics"
+      },
+      {
+        "narration": "Los haces luminosos rebotan continuamente contra las paredes interiores sin escapar jamás.",
+        "q": "total internal reflection light glass",
+        "fb": "light beam reflection physics"
+      },
+      {
+        "narration": "La cubierta protectora refleja toda la radiación hacia el núcleo central con absoluta precisión.",
+        "q": "fiber optic cable cross section",
+        "fb": "optical cable macro shot"
+      },
+      {
+        "narration": "Miles de mensajes digitales viajan simultáneamente atrapados dentro de esta diminuta guía de luz.",
+        "q": "data streams glowing digital network",
+        "fb": "digital communication fiber optics"
+      },
+      {
+        "narration": "Un enorme buque especial sumerge kilómetros de estos cables directamente en el lecho marino.",
+        "q": "submarine cable laying ship ocean",
+        "fb": "laying cable underwater ocean"
+      },
+      {
+        "narration": "La señal llega intacta al otro lado del planeta en una fracción imperceptible de segundo.",
+        "q": "global network connection earth map",
+        "fb": "internet data global digital"
+      },
+      {
+        "narration": "Esta silenciosa autopista transparente sostiene toda la infraestructura digital del mundo moderno.",
+        "q": "server room glowing fiber cables",
+        "fb": "datacenter cables blinking lights"
+      }
+    ]
   }
 ]
