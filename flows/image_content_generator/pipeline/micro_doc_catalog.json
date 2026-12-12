@@ -4061,5 +4061,53 @@
         "fb": "magnetic sculpture"
       }
     ]
+  },
+  {
+    "id": "MD_90_biologia_insolita",
+    "pillar": "biologia_insolita",
+    "title": "Este pez transparente deja ver todo su cerebro funcionando 🐟🧠",
+    "description": "Una especie única permite observar sus pensamientos en tiempo real gracias a su piel completamente translúcida. ¿Cómo evolucionó esta increíble ventana biológica?\n\n#Ciencia #Biologia #Naturaleza #Curiosidades #MundoAnimal",
+    "beats": [
+      {
+        "narration": "Este extraño pez posee un cuerpo completamente transparente que deja ver su interior.",
+        "q": "transparent fish swimming underwater closeup",
+        "fb": "clear fish aquarium ocean"
+      },
+      {
+        "narration": "Su cráneo actúa como una ventana exacta hacia su sistema nervioso central.",
+        "q": "fish brain glowing laboratory macro",
+        "fb": "transparent animal anatomy science"
+      },
+      {
+        "narration": "Podemos observar en tiempo real cómo las neuronas transmiten impulsos eléctricos.",
+        "q": "neurons firing microscopic animation science",
+        "fb": "brain cells glowing dark"
+      },
+      {
+        "narration": "Cada latido del corazón bombea sangre roja directamente bajo su cabeza descubierta.",
+        "q": "fish heartbeat closeup scientific view",
+        "fb": "fish gills breathing macro"
+      },
+      {
+        "narration": "Esta extraña adaptación evolutiva le ayuda a pasar inadvertido ante los depredadores.",
+        "q": "transparent deep sea creature swimming",
+        "fb": "invisible fish camouflage ocean"
+      },
+      {
+        "narration": "La luz atraviesa su piel sin reflejos que delaten su presencia en el agua.",
+        "q": "sunlight underwater ocean rays transparent",
+        "fb": "light shining through water"
+      },
+      {
+        "narration": "Los científicos utilizan esta especie para estudiar enfermedades neurológicas humanas complejas.",
+        "q": "scientist looking microscope laboratory lights",
+        "fb": "medical research laboratory science"
+      },
+      {
+        "narration": "La naturaleza construyó un laboratorio viviente nadando libremente en los ríos tropicales.",
+        "q": "small tropical fish river water",
+        "fb": "freshwater fish swimming river"
+      }
+    ]
   }
 ]
