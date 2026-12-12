@@ -3869,5 +3869,53 @@
         "fb": "metal plate cutting machine"
       }
     ]
+  },
+  {
+    "id": "MD_86_tecnologia_mecanica",
+    "pillar": "tecnologia_industrial",
+    "title": "La turbina que convierte la fuerza invisible del vapor en luz ⚡🌪️",
+    "description": "Una colosal obra de ingeniería gira a velocidades extremas impulsada por vapor a presión para iluminar ciudades enteras. ¿Cómo soporta el metal este esfuerzo brutal sin desintegrarse?\n\n#ingenieria #energia #tecnologia #turbina #industrial",
+    "beats": [
+      {
+        "narration": "Paletas gigantescas de acero forjado giran dentro de una coraza metálica masiva.",
+        "q": "huge industrial turbine spinning fast",
+        "fb": "turbine spinning metal"
+      },
+      {
+        "narration": "Vapor a ultra alta presion golpea cada aspa con una fuerza devastadora.",
+        "q": "steam pressure industrial pipe",
+        "fb": "steam pipe industrial"
+      },
+      {
+        "narration": "El rotor interior alcanza revoluciones extremas desafiando los límites físicos del material.",
+        "q": "metal rotor spinning fast close up",
+        "fb": "spinning machine part"
+      },
+      {
+        "narration": "Sensores láser miden la vibración microscópica para evitar fallas catastróficas fatales.",
+        "q": "laser sensor measuring metal part",
+        "fb": "industrial laser scanning"
+      },
+      {
+        "narration": "Canales de enfriamiento interno evitan que el núcleo alcance temperaturas de fundición.",
+        "q": "industrial cooling system water pipes",
+        "fb": "factory cooling pipes"
+      },
+      {
+        "narration": "Un eje gigantesco transmite toda esa energía cinética directo hacia el generador eléctrico.",
+        "q": "large metal shaft rotating machine",
+        "fb": "industrial shaft spinning"
+      },
+      {
+        "narration": "Cobre y campos magnéticos transforman el movimiento mecánico en electricidad pura instantánea.",
+        "q": "electric generator coils spinning",
+        "fb": "power generator interior"
+      },
+      {
+        "narration": "Millones de hogares encienden sus luces gracias a este titán de acero giratorio.",
+        "q": "city lights glowing at night aerial",
+        "fb": "city lights night"
+      }
+    ]
   }
 ]
