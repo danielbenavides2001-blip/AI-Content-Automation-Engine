@@ -3917,5 +3917,53 @@
         "fb": "city lights night"
       }
     ]
+  },
+  {
+    "id": "MD_87_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "El río submarino que fluye oculto en el fondo del mar 🌊🤯",
+    "description": "Una corriente de agua salada y densa forma un río completo con árboles y orillas bajo el océano. ¿Cómo es posible que exista agua corriendo dentro del mar?\n\n#oceano #misterio #geologia #ciencia #curiosidades",
+    "beats": [
+      {
+        "narration": "En las profundidades del mar Negro se esconde un río completamente real.",
+        "q": "deep ocean underwater abyss darkness",
+        "fb": "deep sea water dark"
+      },
+      {
+        "narration": "Tiene orillas de lodo, árboles sumergidos y hasta olas que chocan.",
+        "q": "underwater river current silt",
+        "fb": "underwater river flow"
+      },
+      {
+        "narration": "Posee un caudal superior al de cualquier río grande de la superficie.",
+        "q": "underwater dense brine river",
+        "fb": "underwater current ocean"
+      },
+      {
+        "narration": "Esta corriente fluye velozmente gracias a su extrema concentración de sal.",
+        "q": "salt water heavy flow underwater",
+        "fb": "water current underwater"
+      },
+      {
+        "narration": "El agua salada es mucho más pesada que el agua circundante.",
+        "q": "heavy saltwater sinking underwater",
+        "fb": "water mixing underwater"
+      },
+      {
+        "narration": "Por eso no se mezcla con el océano y mantiene su cauce definido.",
+        "q": "distinct water layer underwater",
+        "fb": "ocean current underwater"
+      },
+      {
+        "narration": "Si un submarino entra en este río, pierde el control de navegación.",
+        "q": "deep sea submarine underwater",
+        "fb": "submarine in ocean"
+      },
+      {
+        "narration": "Un paisaje líquido imposible donde la Tierra desafía sus propias leyes.",
+        "q": "mysterious deep ocean floor",
+        "fb": "deep sea mystery"
+      }
+    ]
   }
 ]
