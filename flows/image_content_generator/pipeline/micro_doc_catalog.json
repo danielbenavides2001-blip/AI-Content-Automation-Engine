@@ -3965,5 +3965,53 @@
         "fb": "deep sea mystery"
       }
     ]
+  },
+  {
+    "id": "MD_88_ingenieria_extrema",
+    "pillar": "ingenieria_extrema",
+    "title": "La colosal máquina que coloca rieles de alta velocidad sola 🚄⚙️",
+    "description": "Una impresionante mole de acero avanza devorando balasto viejo y colocando vías perfectas en segundos. ¿Cómo logra semejante precisión sobre el terreno irregular?\n\n#IngenieriaExtrema #Trenes #Megamaquinas #Tecnologia #Construccion",
+    "beats": [
+      {
+        "narration": "Una gigantesca mole metálica avanza lentamente sobre las vías del ferrocarril.",
+        "q": "giant track laying machine train",
+        "fb": "railway construction machinery"
+      },
+      {
+        "narration": "Sus enormes brazos mecánicos levantan los rieles viejos con fuerza descomunal.",
+        "q": "heavy machinery lifting steel rails",
+        "fb": "industrial crane lifting metal"
+      },
+      {
+        "narration": "Por debajo, potentes mordazas nivelan el balasto de piedra con absoluta precisión.",
+        "q": "ballast regulator machine tracks",
+        "fb": "railroad gravel tamper"
+      },
+      {
+        "narration": "Un sistema hidráulico complejo coloca traviesas nuevas de concreto de forma continua.",
+        "q": "concrete sleepers railway machine",
+        "fb": "automatic track laying system"
+      },
+      {
+        "narration": "Los rieles de acero largos se deslizan suavemente hacia su posición exacta.",
+        "q": "long steel rails being laid",
+        "fb": "railroad construction"
+      },
+      {
+        "narration": "Obreros especializados supervisan cada movimiento desde la cabina de control computerizada.",
+        "q": "engineers inside train control room",
+        "fb": "operator supervising industrial machine"
+      },
+      {
+        "narration": "Finalmente, la estructura compacta la piedra triturada para garantizar estabilidad total.",
+        "q": "railway track tamping machine working",
+        "fb": "heavy construction machine"
+      },
+      {
+        "narration": "Esta obra maestra reemplaza el trabajo manual de cientos de hombres en minutos.",
+        "q": "modern train moving fast tracks",
+        "fb": "high speed train aerial"
+      }
+    ]
   }
 ]
