@@ -4354,5 +4354,53 @@
         "fb": "industrial metal destruction"
       }
     ]
+  },
+  {
+    "id": "MD_96_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "El misterioso pulso magnético que deforma la Tierra cada luna llena 🌕🌊",
+    "description": "Una fuerza invisible de la Luna deforma la corteza terrestre y el océano dos veces al día. ¿Cómo soporta el planeta este constante estiramiento?\n#Geologia #Astronomia #Ciencia #Fisica #Tierra",
+    "beats": [
+      {
+        "narration": "La gravedad de la Luna no solo mueve el mar, también estira la Tierra.",
+        "q": "moon orbiting earth space view",
+        "fb": "planet earth from space"
+      },
+      {
+        "narration": "Cada doce horas, el suelo firme bajo tus pies se eleva treinta centímetros.",
+        "q": "aerial view rocky ground nature",
+        "fb": "landscape mountains aerial shot"
+      },
+      {
+        "narration": "Este fenómeno invisible de deformación constante ocurre en todo el continente americano.",
+        "q": "satellite earth rotation night lights",
+        "fb": "planet earth spinning space"
+      },
+      {
+        "narration": "La corteza terrestre reacciona como una gelatina gigante ante la atracción lunar.",
+        "q": "jelly oscillating motion close up",
+        "fb": "wobbling gelatin texture macro"
+      },
+      {
+        "narration": "Incluso la atmósfera superior sufre este mismo estiramiento vertical continuo y violento.",
+        "q": "clouds moving fast stratosphere view",
+        "fb": "atmosphere layer from space"
+      },
+      {
+        "narration": "Los científicos miden este pulso con láseres de alta precisión desde el espacio.",
+        "q": "laser beam shooting night sky",
+        "fb": "scientific laser equipment lab"
+      },
+      {
+        "narration": "Sin esta poderosa interacción gravitatoria, el núcleo terrestre perdería su estabilidad térmica.",
+        "q": "molten lava glowing flow texture",
+        "fb": "magma flowing extreme close"
+      },
+      {
+        "narration": "Nuestro planeta entero respira y se deforma al compás del cosmos cada día.",
+        "q": "earth glowing horizon sunrise space",
+        "fb": "earth planet glowing dark"
+      }
+    ]
   }
 ]
