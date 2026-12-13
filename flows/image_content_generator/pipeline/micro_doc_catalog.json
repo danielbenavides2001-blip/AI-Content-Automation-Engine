@@ -4205,5 +4205,58 @@
         "fb": "mysterious space object glowing"
       }
     ]
+  },
+  {
+    "id": "MD_93_ingenieria_extrema",
+    "pillar": "ingenieria_extrema",
+    "title": "El impresionante barco que despliega mil kilómetros de cables submarinos 🚢🌊",
+    "description": "Una maravilla de la ingeniería naval moderna transporta y desenreda redes de comunicación a miles de metros de profundidad. ¿Cómo resiste la estructura marina la inmensa presión del océano? #IngenieríaModerna #Tecnología #Megamaquinas #Océano #Innovación",
+    "beats": [
+      {
+        "narration": "Un colosal buque especializado avanza lentamente sobre las tranquilas aguas del océano abierto.",
+        "q": "large cable laying ship ocean",
+        "fb": "cargo ship ocean aerial"
+      },
+      {
+        "narration": "En su interior se acumula un gigantesco tambor metálico con miles de kilómetros de cable.",
+        "q": "giant industrial spool cable factory",
+        "fb": "heavy machinery turning"
+      },
+      {
+        "narration": "El cableado submarino conecta continentes enteros transportando datos a velocidad de la luz por fibra.",
+        "q": "fiber optic cable macro shot",
+        "fb": "underwater glowing data lines"
+      },
+      {
+        "narration": "Una robusta polea gigante guía el cable desde la cubierta principal hacia el fondo marino.",
+        "q": "heavy machinery crane operating deck",
+        "fb": "industrial metal pulley moving"
+      },
+      {
+        "narration": "El sistema de posicionamiento dinámico mantiene el barco exactamente fijo a pesar de las fuertes corrientes.",
+        "q": "ship propeller underwater thrust ocean",
+        "fb": "ocean waves aerial drone"
+      },
+      {
+        "narration": "Un vehículo submarino teledirigido vigila el descenso perfecto del cable sobre la oscura arena.",
+        "q": "rov underwater robot deep sea",
+        "fb": "submarine underwater lights dark"
+      },
+      {
+        "narration": "Una pesada cuchilla hidráulica abre una zanja en el lecho marino para enterrar y proteger el cable.",
+        "q": "excavator digging trench underwater mud",
+        "fb": "heavy machine working underwater"
+      },
+      {
+        "narration": "La alta presión del agua y la corrosión marina ponen a prueba la resistencia del acero.",
+        "q": "deep ocean dark water texture",
+        "fb": "underwater bubbles rising dark"
+      },
+      {
+        "narration": "Este titán flotante hace posible la red global de telecomunicaciones que une a todo el planeta.",
+        "q": "modern city illuminated night lights",
+        "fb": "earth globe lights from space"
+      }
+    ]
   }
 ]
