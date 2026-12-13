@@ -4493,5 +4493,53 @@
         "fb": "physics experiment laboratory"
       }
     ]
+  },
+  {
+    "id": "MD_99_tecnologia_mecanica",
+    "pillar": "tecnologia_industrial",
+    "title": "La membrana invisible que convierte el mar en agua potable 💧⚙️",
+    "description": "Una red molecular tan apretada que frena hasta la sal pura para salvar ciudades enteras de la sequía. ¿Cómo logra la industria este milagro microscópico?\n#OsmosisInversa #Ingenieria #AguaPotable #Tecnologia #Ciencia",
+    "beats": [
+      {
+        "narration": "Millones de litros de agua salada ingresan con fuerza brutal a cilindros gigantes de acero.",
+        "q": "industrial water treatment plant interior",
+        "fb": "factory pipes machinery"
+      },
+      {
+        "narration": "Bombas colosales generan una presión extrema para empujar el líquido contra todas las leyes naturales.",
+        "q": "high pressure industrial pump",
+        "fb": "industrial machine working"
+      },
+      {
+        "narration": "El agua choca contra membranas poliméricas enrolladas en espiral con poros milimétricos.",
+        "q": "spiral wound membrane filtration",
+        "fb": "filter cartridge close up"
+      },
+      {
+        "narration": "Los poros son tan increíblemente pequeños que bloquean por completo las sales disueltas.",
+        "q": "microscopic water molecules animation",
+        "fb": "abstract particles motion"
+      },
+      {
+        "narration": "Solo las moléculas de agua pura logran atravesar el filtro milímetro a milímetro.",
+        "q": "clean water flowing through pipe",
+        "fb": "water stream close up"
+      },
+      {
+        "narration": "Del otro lado emerge un caudal cristalino listo para abastecer a poblaciones enteras.",
+        "q": "fresh water pouring clear",
+        "fb": "clean water tap"
+      },
+      {
+        "narration": "Mientras tanto, un residuo hiper salino es devuelto al océano de manera controlada.",
+        "q": "ocean waves aerial drone",
+        "fb": "sea water surface"
+      },
+      {
+        "narration": "Esta tecnología sostiene la vida humana en los desiertos más áridos del planeta.",
+        "q": "modern desalination plant exterior",
+        "fb": "industrial facility aerial"
+      }
+    ]
   }
 ]
