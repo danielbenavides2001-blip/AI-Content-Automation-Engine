@@ -4402,5 +4402,48 @@
         "fb": "earth planet glowing dark"
       }
     ]
+  },
+  {
+    "id": "MD_97_ingenieria_extrema",
+    "pillar": "ingenieria_extrema",
+    "title": "La gigantesca compuerta flotante que frena al mar enfurecido 🌊🚧",
+    "description": "Una imponente estructura de acero emerge del fondo marino para bloquear olas gigantescas y salvar ciudades enteras de la inundación. ¿Cómo logra una sola muralla móvil resistir la furia de un océano desatado?\n#IngenieríaExtrema #Megaconstrucciones #Tecnología #Oceano #Innovación",
+    "beats": [
+      {
+        "narration": "Una masiva muralla de acero descansa sumergida en el fondo del oscuro océano.",
+        "q": "huge steel wall underwater aerial",
+        "fb": "underwater metal structure ocean"
+      },
+      {
+        "narration": "Motores hidráulicos colosales bomban aire comprimido para vaciar su interior rápidamente.",
+        "q": "industrial hydraulic pistons working close",
+        "fb": "heavy machinery pistons moving"
+      },
+      {
+        "narration": "La enorme estructura comienza a girar lentamente sobre su propio eje inferior.",
+        "q": "massive metal gate rotating slow",
+        "fb": "large steel mechanism turning"
+      },
+      {
+        "narration": "Toneladas de metal emergen a la superficie bloqueando el paso del agua marina.",
+        "q": "giant metal wall rising water",
+        "fb": "huge barrier blocking waves"
+      },
+      {
+        "narration": "La fuerza brutal de las olas gigantescas choca contra esta barrera impenetrable.",
+        "q": "huge ocean waves hitting wall",
+        "fb": "powerful waves crashing barrier"
+      },
+      {
+        "narration": "Anclajes de titanio soportan la presión extrema de millones de litros de agua.",
+        "q": "strong metal anchors under pressure",
+        "fb": "industrial steel cables taut"
+      },
+      {
+        "narration": "La ciudad entera queda completamente protegida detrás de este escudo flotante de acero.",
+        "q": "coastal city safe behind barrier",
+        "fb": "city skyline ocean view"
+      }
+    ]
   }
 ]
