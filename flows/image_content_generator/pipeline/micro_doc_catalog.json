@@ -4157,5 +4157,53 @@
         "fb": "datacenter cables blinking lights"
       }
     ]
+  },
+  {
+    "id": "MD_92_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "La misteriosa estrella rota que brilla con furia cósmica 🌟💥",
+    "description": "Una supernova ilumina el espacio al explotar con la fuerza de mil millones de soles. ¿Qué queda exactamente en el centro tras semejante catástrofe estelar?\n\n#astronomia #espacio #ciencia #universo #estrellas",
+    "beats": [
+      {
+        "narration": "Una gigantesca estrella masiva colapsa sobre su propio peso en el espacio profundo.",
+        "q": "collapsing star supernova space animation",
+        "fb": "supernova explosion space nebula"
+      },
+      {
+        "narration": "El núcleo estelar se comprime con una violencia indescriptible en pocos segundos.",
+        "q": "star core collapse animation",
+        "fb": "glowing core space simulation"
+      },
+      {
+        "narration": "La onda expansiva destruye capas enteras de gas y polvo incandescente.",
+        "q": "shockwave explosion space nebula",
+        "fb": "stellar explosion dust cloud"
+      },
+      {
+        "narration": "El brillo resultante supera temporalmente la luz de galaxias enteras.",
+        "q": "bright supernova explosion universe",
+        "fb": "galaxy bright light flash"
+      },
+      {
+        "narration": "En el centro queda una diminuta y densa estrella de neutrones girando.",
+        "q": "neutron star rotating space",
+        "fb": "pulsar spinning animation"
+      },
+      {
+        "narration": "Su campo gravitacional distorsiona por completo el espacio a su alrededor.",
+        "q": "gravitational lensing space animation",
+        "fb": "black hole distortion space"
+      },
+      {
+        "narration": "Sus polos emiten haces letales de radiación electromagnética hacia el cosmos.",
+        "q": "pulsar beam radiation space",
+        "fb": "energy beam space glowing"
+      },
+      {
+        "narration": "Este remanente ultra denso concentra más masa que el Sol en una ciudad.",
+        "q": "dense neutron star surface",
+        "fb": "mysterious space object glowing"
+      }
+    ]
   }
 ]
