@@ -4445,5 +4445,53 @@
         "fb": "city skyline ocean view"
       }
     ]
+  },
+  {
+    "id": "MD_98_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "El misterioso fenómeno donde el agua hierve con hielo 🧊🔥",
+    "description": "Cuando la presión disminuye drásticamente, el líquido se transforma en vapor de forma instantánea sin necesidad de fuego. ¿Cómo es posible que el frío extremo genere este violento cambio de fase? #Física #Ciencia #Termodinámica #Curiosidades #Educación",
+    "beats": [
+      {
+        "narration": "Un chorro de agua fría desciende velozmente dentro de un recipiente transparente hermético.",
+        "q": "water flowing in glass tube",
+        "fb": "water pouring glass"
+      },
+      {
+        "narration": "Una bomba de vacío extrae con fuerza todo el aire del contenedor cerrado.",
+        "q": "vacuum pump extracting air laboratory",
+        "fb": "scientific laboratory equipment"
+      },
+      {
+        "narration": "La presión interna disminuye tanto que el líquido comienza a agitarse con violencia.",
+        "q": "water boiling in vacuum chamber",
+        "fb": "boiling water bubbles"
+      },
+      {
+        "narration": "Miles de burbujas de vapor emergen frenéticas desde el fondo sin recibir calor.",
+        "q": "bubbles rising in boiling water",
+        "fb": "boiling bubbles close up"
+      },
+      {
+        "narration": "El termómetro marca temperatura ambiente mientras el agua hierve de forma agresiva.",
+        "q": "thermometer reading cold temperature",
+        "fb": "digital thermometer display"
+      },
+      {
+        "narration": "Las moléculas rompen su tensión superficial al desaparecer la presión atmosférica circundante.",
+        "q": "water molecule scientific animation",
+        "fb": "physics simulation graphics"
+      },
+      {
+        "narration": "El vapor generado ocupa todo el espacio disponible dentro del recipiente vacío.",
+        "q": "steam filling glass container",
+        "fb": "vapor rising slow motion"
+      },
+      {
+        "narration": "La presión dicta las reglas de la materia desafiando nuestra intuición térmica.",
+        "q": "scientific experiment boiling water",
+        "fb": "physics experiment laboratory"
+      }
+    ]
   }
 ]
