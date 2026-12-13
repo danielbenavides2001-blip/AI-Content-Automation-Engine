@@ -4306,5 +4306,53 @@
         "fb": "northern lights night sky"
       }
     ]
+  },
+  {
+    "id": "MD_95_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "El brutal fenómeno acústico que puede romper metal con burbujas 🌊💥",
+    "description": "Una fuerza invisible implosiona con la temperatura del sol bajo el agua. ¿Cómo puede una simple onda de sonido destruir el acero más resistente? #Física #Ciencia #Curiosidades #Ingeniería #Fascinante",
+    "beats": [
+      {
+        "narration": "Microscópicas burbujas colapsan violentamente dentro de un líquido sometido a ondas acústicas.",
+        "q": "microscopic bubbles collapsing underwater",
+        "fb": "bubbles underwater close up"
+      },
+      {
+        "narration": "El agua se aparta tan rápido que genera un vacío parcial instantáneo.",
+        "q": "fast flowing water swirl",
+        "fb": "water vortex motion"
+      },
+      {
+        "narration": "Al cerrarse la cavidad, la presión se dispara de forma absolutamente extrema.",
+        "q": "extreme hydraulic pressure test",
+        "fb": "high pressure water"
+      },
+      {
+        "narration": "La temperatura interior alcanza picos similares a los de la superficie solar.",
+        "q": "intense bright heat spark",
+        "fb": "fire heat flare"
+      },
+      {
+        "narration": "Se producen micro chorros de agua viajando a velocidades supersónicas increíbles.",
+        "q": "fast water jet cutting",
+        "fb": "water stream fast"
+      },
+      {
+        "narration": "Este impacto constante golpea las paredes metálicas de las hélices marinas.",
+        "q": "propeller boat underwater spinning",
+        "fb": "ship propeller spinning"
+      },
+      {
+        "narration": "El metal más duro comienza a erosionarse y picarse como si fuera mantequilla.",
+        "q": "metal surface corrosion rust",
+        "fb": "damaged metal texture"
+      },
+      {
+        "narration": "Una fuerza sonora invisible capaz de destrozar toneladas de acero en silencio.",
+        "q": "destroyed heavy metal machinery",
+        "fb": "industrial metal destruction"
+      }
+    ]
   }
 ]
