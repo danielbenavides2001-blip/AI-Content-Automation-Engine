@@ -4258,5 +4258,53 @@
         "fb": "earth globe lights from space"
       }
     ]
+  },
+  {
+    "id": "MD_94_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "La colosal tormenta invisible que arranca la atmósfera de los planetas 🌌🌪️",
+    "description": "El viento solar azota sin piedad los mundos cercanos y destruye su aire vital. ¿Podrá algún campo magnético detener esta furia cósmica?\n\n#Ciencia #Astronomia #Espacio #Universo #Fisica",
+    "beats": [
+      {
+        "narration": "El sol expulsa millones de toneladas de partículas cargadas hacia todo el sistema solar.",
+        "q": "solar flare space eruption realistic",
+        "fb": "sun surface space explosion"
+      },
+      {
+        "narration": "Este viento estelar viaja a velocidades descomunales cruzando el vacio del cosmos frio.",
+        "q": "solar wind particles streaming animation",
+        "fb": "particles glowing in space"
+      },
+      {
+        "narration": "Cuando choca contra un planeta sin escudo magnetico empieza la destruccion silenciosa.",
+        "q": "planet hit by solar radiation",
+        "fb": "planet in solar system"
+      },
+      {
+        "narration": "La energia invisible arranca moleculas enteras de la atmosfera superior hacia el vacio.",
+        "q": "aurora borealis space view earth",
+        "fb": "atmosphere glowing from space"
+      },
+      {
+        "narration": "Marte sufrio este destino hace millones de anos convirtiendose en un desierto.",
+        "q": "mars surface red desert landscape",
+        "fb": "barren planet surface"
+      },
+      {
+        "narration": "Su campo protector desaparecio y el aire vital escapo por completo al espacio.",
+        "q": "rusty desert landscape aerial drone",
+        "fb": "empty rocky landscape"
+      },
+      {
+        "narration": "La Tierra sobrevive gracias a un potente nucleo de hierro fundido generando proteccion.",
+        "q": "molten iron liquid glowing metal",
+        "fb": "liquid metal spinning"
+      },
+      {
+        "narration": "Este escudo desvia la radiacion letal creando auroras boreales en los polos terrestres.",
+        "q": "green aurora borealis night sky",
+        "fb": "northern lights night sky"
+      }
+    ]
   }
 ]
