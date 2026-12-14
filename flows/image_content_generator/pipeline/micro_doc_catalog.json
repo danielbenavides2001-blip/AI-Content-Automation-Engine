@@ -4637,5 +4637,53 @@
         "fb": "hot metal glowing"
       }
     ]
+  },
+  {
+    "id": "MD_102_ingenieria_extrema",
+    "pillar": "ingenieria_extrema",
+    "title": "La titánica presa que frena el río más caudaloso 🌊⚡",
+    "description": "Un muro de hormigón armado diseñado para resistir la furia de miles de millones de litros de agua y gobernar la energía de todo un continente. ¿Cómo logra una sola estructura artificial soportar semejante presión hidrostática sin ceder jamás? #IngenieríaExtrema #Megaestructuras #PresasGigantes #CienciaYTecnología #ArquitecturaModerna",
+    "beats": [
+      {
+        "narration": "Un muro colosal de hormigón armado se interpone firmemente contra la corriente.",
+        "q": "massive concrete dam wall aerial",
+        "fb": "huge dam wall water"
+      },
+      {
+        "narration": "Millones de litros de agua empujan constantemente esta gigantesca estructura cada segundo.",
+        "q": "water rushing massive dam spillway",
+        "fb": "water pressure dam"
+      },
+      {
+        "narration": "La forma curva distribuye toda la brutal presión hacia las rocas laterales.",
+        "q": "curved dam engineering structure architecture",
+        "fb": "concrete dam structure"
+      },
+      {
+        "narration": "En su interior, turbinas gigantescas giran sin descanso transformando la fuerza líquida.",
+        "q": "huge hydroelectric turbine spinning inside",
+        "fb": "power plant turbine"
+      },
+      {
+        "narration": "El agua atraviesa conductos subterráneos masivos a velocidades verdaderamente aterradoras.",
+        "q": "massive water tunnel underground engineering",
+        "fb": "underground water pipe"
+      },
+      {
+        "narration": "Generadores colosales producen suficiente electricidad para iluminar millones de hogares lejanos.",
+        "q": "huge electric generator in power plant",
+        "fb": "electricity generator spinning"
+      },
+      {
+        "narration": "Válvulas de alivio descomprimen la furia liberando nubes gigantescas de vapor acuoso.",
+        "q": "dam water release spray mist",
+        "fb": "dam overflow waterfall"
+      },
+      {
+        "narration": "Una obra maestra de la ingeniería moderna que domina el poder bruto de la naturaleza.",
+        "q": "huge hydroelectric dam panoramic aerial",
+        "fb": "massive dam overview"
+      }
+    ]
   }
 ]
