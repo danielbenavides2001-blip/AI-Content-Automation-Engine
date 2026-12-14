@@ -4766,5 +4766,48 @@
         "fb": "ocean abyss view"
       }
     ]
+  },
+  {
+    "id": "MD_105_tecnologia_mecanica",
+    "pillar": "Tecnología industrial fascinante",
+    "title": "El milagro industrial que teje microcircuitos con luz invisible 🔬✨",
+    "description": "Una máquina proyecta patrones ultravioleta sobre obleas de silicio para grabar miles de millones de transistores microscópicos. ¿Cómo logra la industria imprimir chips tan complejos sin tocarlos jamás?\n#Tecnología #Ingeniería #Microchips #Ciencia #Innovación",
+    "beats": [
+      {
+        "narration": "Un brazo robótico extrae una oblea de silicio perfectamente pulida.",
+        "q": "robotic arm silicon wafer manufacturing",
+        "fb": "robotic arm factory machine"
+      },
+      {
+        "narration": "La superficie recibe una capa química extremadamente delgada y uniforme.",
+        "q": "spinning silicon wafer coating machine",
+        "fb": "laboratory liquid coating machine"
+      },
+      {
+        "narration": "Un potente haz ultravioleta atraviesa una fotomascara con circuitos diminutos.",
+        "q": "laser beam optics industrial manufacturing",
+        "fb": "laser light precision machine"
+      },
+      {
+        "narration": "La luz proyectada dibuja patrones invisibles sobre la capa fotosensible.",
+        "q": "ultraviolet light laser microchip processing",
+        "fb": "laser light beam technology"
+      },
+      {
+        "narration": "Un líquido químico disuelve exactamente las zonas expuestas al haz.",
+        "q": "chemical etching silicon wafer process",
+        "fb": "chemical laboratory liquid reaction"
+      },
+      {
+        "narration": "El microscopio electrónico revela canales más delgados que un cabello humano.",
+        "q": "electron microscope laboratory high tech",
+        "fb": "scientific microscope close up"
+      },
+      {
+        "narration": "Miles de millones de transistores quedan listos en un espacio diminuto.",
+        "q": "microchip silicon wafer extreme close up",
+        "fb": "computer processor chip detail"
+      }
+    ]
   }
 ]
