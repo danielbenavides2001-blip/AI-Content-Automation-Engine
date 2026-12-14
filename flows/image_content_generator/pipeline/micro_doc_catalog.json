@@ -4541,5 +4541,53 @@
         "fb": "industrial facility aerial"
       }
     ]
+  },
+  {
+    "id": "MD_100_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "El misterioso lago submarino que fulmina la vida al instante 🌊☠️",
+    "description": "Una bolsa de agua hipermandina oculta en el fondo del océano destruye todo ser vivo que se atreve a cruzarla. ¿Cómo es posible que existan estas piscinas letales bajo las olas? #ciencia #oceano #misterio #biologia #geologia",
+    "beats": [
+      {
+        "narration": "En las profundidades del mar Caribe se esconde un lago submarino mortal.",
+        "q": "deep ocean floor dark water",
+        "fb": "deep sea underwater dark"
+      },
+      {
+        "narration": "El agua de esta piscina oculta posee una salinidad extrema y letal.",
+        "q": "clear salt water underwater current",
+        "fb": "underwater salt dissolution close"
+      },
+      {
+        "narration": "Al ser más densa y pesada, no se mezcla con el océano circundante.",
+        "q": "oil water separation close up",
+        "fb": "liquid layer separation physics"
+      },
+      {
+        "narration": "Sus bordes forman una costa perfecta bajo las oscuras y frías aguas.",
+        "q": "underwater ocean trench floor",
+        "fb": "dark sea floor wide"
+      },
+      {
+        "narration": "Cualquier pez despistado que cruza su superficie muere asfixiado al instante.",
+        "q": "dead fish underwater sinking",
+        "fb": "small fish underwater swimming"
+      },
+      {
+        "narration": "Concentraciones letales de metano y sales tóxicas envenenan todo a su paso.",
+        "q": "underwater bubbles rising gas",
+        "fb": "bubbles underwater dark background"
+      },
+      {
+        "narration": "Solo bacterias extremófilas logran sobrevivir en este ambiente tan hostil y extraño.",
+        "q": "microscopic bacteria floating dark",
+        "fb": "microscopic cells floating background"
+      },
+      {
+        "narration": "Un paisaje alienígena oculto en nuestro propio planeta que desafía toda lógica.",
+        "q": "deep sea hydrothermal vent dark",
+        "fb": "deep ocean exploration abyss"
+      }
+    ]
   }
 ]
