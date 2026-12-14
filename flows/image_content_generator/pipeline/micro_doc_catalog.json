@@ -4685,5 +4685,43 @@
         "fb": "massive dam overview"
       }
     ]
+  },
+  {
+    "id": "MD_103_tecnologia_mecanica",
+    "pillar": "tecnologia_mecanica",
+    "title": "La máquina que imprime piezas metálicas con un láser mortal ⚙️🔥",
+    "description": "Un láser de alta potencia funde polvo de metal capa por capa para crear estructuras imposibles para la fundición tradicional. ¿Qué otro componente industrial crees que se fabrica así?\n#TecnologiaIndustrial #Manufactura #Ingenieria #Impresion3D #Innovacion",
+    "beats": [
+      {
+        "narration": "Un potente láser de fibra destruye polvo metálico con precisión milimétrica dentro de una cámara sellada.",
+        "q": "industrial laser sintering metal powder",
+        "fb": "laser cutting metal sparks"
+      },
+      {
+        "narration": "El haz de luz alcanza temperaturas extremas para fundir instantáneamente cada partícula microscópica de acero.",
+        "q": "high power laser welding metal",
+        "fb": "molten metal glowing sparks"
+      },
+      {
+        "narration": "Una plataforma milimétrica desciende lentamente mientras se acumulan cientos de capas de material sólido.",
+        "q": "industrial 3d printer working metal",
+        "fb": "machine manufacturing metal parts"
+      },
+      {
+        "narration": "El proceso construye geometrías internas imposibles de fabricar con los métodos tradicionales de mecanizado.",
+        "q": "complex metal structure manufacturing",
+        "fb": "factory robot arm working"
+      },
+      {
+        "narration": "Un cepillo mecánico retira el exceso de polvo gris que no fue fundido por el láser.",
+        "q": "worker cleaning metal part factory",
+        "fb": "industrial manufacturing process"
+      },
+      {
+        "narration": "La pieza final queda totalmente integrada y lista para soportar fuerzas extremas en motores aeroespaciales.",
+        "q": "titanium metal part engine",
+        "fb": "machined metal turbine part"
+      }
+    ]
   }
 ]
