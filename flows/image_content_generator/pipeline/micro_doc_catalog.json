@@ -4723,5 +4723,48 @@
         "fb": "machined metal turbine part"
       }
     ]
+  },
+  {
+    "id": "MD_104_oceanos_cosmos",
+    "pillar": "oceanos_cosmos",
+    "title": "La misteriosa presión que aplasta submarinos en la oscuridad 🌊🦑",
+    "description": "A diez mil metros de profundidad, la presión del agua es tan brutal que convertiría el acero en papel arrugado. ¿Cómo logran sobrevivir criaturas extrañas en este abismo sin fin?\n\n#FosaDeLasMarianas #OcéanoProfundo #Ciencia #Abismo #Curiosidades",
+    "beats": [
+      {
+        "narration": "A diez mil metros de profundidad, el océano oculta un infierno oscuro y silencioso.",
+        "q": "dark deep ocean abyss underwater",
+        "fb": "deep sea darkness"
+      },
+      {
+        "narration": "Aquí abajo, cada centímetro cuadrado soporta el peso aplastante de toneladas de agua.",
+        "q": "underwater pressure deep sea dark",
+        "fb": "ocean water pressure"
+      },
+      {
+        "narration": "Una sola atmósfera de presión destruye cualquier estructura metálica diseñada sin refuerzos especiales.",
+        "q": "metal crushing underwater pressure test",
+        "fb": "crushing pressure underwater"
+      },
+      {
+        "narration": "Sin embargo, en este ambiente hostil habitan extrañas criaturas gelatinosas sin huesos duros.",
+        "q": "transparent deep sea fish swimming",
+        "fb": "deep sea creatures"
+      },
+      {
+        "narration": "Sus cuerpos están formados casi por completo por agua para igualar la presión exterior.",
+        "q": "jellyfish swimming dark deep ocean",
+        "fb": "jellyfish glowing deep sea"
+      },
+      {
+        "narration": "Gracias a esta perfecta adaptación celular, resisten fuerzas que harían añicos un submarino moderno.",
+        "q": "submarine deep ocean dark water",
+        "fb": "deep ocean exploration"
+      },
+      {
+        "narration": "Es uno de los rincones más extremos y desconocidos de todo nuestro planeta Tierra.",
+        "q": "deep ocean trench aerial view",
+        "fb": "ocean abyss view"
+      }
+    ]
   }
 ]
