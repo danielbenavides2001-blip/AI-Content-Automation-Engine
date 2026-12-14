@@ -4589,5 +4589,53 @@
         "fb": "deep ocean exploration abyss"
       }
     ]
+  },
+  {
+    "id": "MD_101_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "El misterio del metal que estalla al tocar el agua fría 💥🌊",
+    "description": "Una violenta reacción térmica pulveriza el metal en milisegundos al entrar en contacto con el agua. ¿Cómo puede un cambio de temperatura generar semejante explosión interna sin fuego?\n\n#fisica #ciencia #curiosidades #quimica #fenomenos",
+    "beats": [
+      {
+        "narration": "Un metal líquido extremadamente caliente cae directo dentro de un recipiente con agua fría.",
+        "q": "molten metal pouring into water",
+        "fb": "liquid metal pouring"
+      },
+      {
+        "narration": "Al instante se produce una violenta explosión que destruye por completo el contenedor de vidrio.",
+        "q": "underwater explosion glass breaking",
+        "fb": "violent explosion shockwave"
+      },
+      {
+        "narration": "Este fenómeno extremo se conoce como interacción térmica explosiva entre líquidos y vapores.",
+        "q": "steam explosion boiling water macro",
+        "fb": "boiling water bubbles"
+      },
+      {
+        "narration": "El calor extremo vaporiza el agua de forma instantánea creando una barrera invisible de gas.",
+        "q": "hot steam rising macro",
+        "fb": "boiling water steam"
+      },
+      {
+        "narration": "La presión acumulada colapsa esa capa de vapor en fracciones diminutas de segundo.",
+        "q": "pressure wave underwater shock",
+        "fb": "water ripple abstract"
+      },
+      {
+        "narration": "El choque térmico fragmenta el metal en millones de partículas microscópicas simultáneamente.",
+        "q": "metal shattering into pieces",
+        "fb": "metal breaking sparks"
+      },
+      {
+        "narration": "La energía liberada supera con creces la de una simple reacción química convencional.",
+        "q": "extreme energy release flash",
+        "fb": "electric arc sparks"
+      },
+      {
+        "narration": "Una sola gota puede desatar una fuerza destructiva capaz de perforar acero sólido.",
+        "q": "molten metal drops burning",
+        "fb": "hot metal glowing"
+      }
+    ]
   }
 ]
