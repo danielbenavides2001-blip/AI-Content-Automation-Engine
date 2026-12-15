@@ -4809,5 +4809,48 @@
         "fb": "computer processor chip detail"
       }
     ]
+  },
+  {
+    "id": "MD_106_tecnologia_mecanica",
+    "pillar": "tecnologia_industrial",
+    "title": "El milagro industrial que teje cables invisibles bajo el mar 🚢🌊",
+    "description": "Una colosal máquina gigante descansa en alta mar mientras deposita kilómetros de fibra submarina para conectar continentes enteros. ¿Cómo logra resistir la enorme presión del fondo marino sin fallar jamás? #FibraOptica #IngenieriaModerna #Tecnologia #CablesSubmarinos #Innovacion",
+    "beats": [
+      {
+        "narration": "Un gigantesco barco especializado avanza lentamente sobre las tranquilas aguas del océano.",
+        "q": "large cable laying ship aerial",
+        "fb": "ship ocean aerial"
+      },
+      {
+        "narration": "En su interior, miles de kilómetros de fibra óptica se desenrollan sin pausa.",
+        "q": "fiber optic spool factory",
+        "fb": "cable reel spinning"
+      },
+      {
+        "narration": "Una robusta armadura de acero protege cada delicado filamento contra la presión extrema.",
+        "q": "steel wire braiding machine",
+        "fb": "metal cable manufacturing"
+      },
+      {
+        "narration": "El cable blindado desciende hacia las profundidades abisales mediante una rampa articulada.",
+        "q": "cable plunging into ocean",
+        "fb": "marine cable deployment"
+      },
+      {
+        "narration": "En el lecho marino, un pesado arado entierra el cable para evitar anclas destructivas.",
+        "q": "underwater plough trenching seabed",
+        "fb": "ocean floor robot"
+      },
+      {
+        "narration": "Señales de luz viajan por su interior cruzando continentes enteros a velocidad increíble.",
+        "q": "fiber optic light pulse",
+        "fb": "glowing fiber optics"
+      },
+      {
+        "narration": "Este titánico proceso une al mundo digital a través de la oscuridad oceánica.",
+        "q": "global network digital globe",
+        "fb": "earth night lights"
+      }
+    ]
   }
 ]
