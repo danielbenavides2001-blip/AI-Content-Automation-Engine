@@ -4991,5 +4991,53 @@
         "fb": "microscopic liquid flow abstract"
       }
     ]
+  },
+  {
+    "id": "MD_110_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "El misterioso truco físico que calienta tu comida sin fuego 🔥🍽️",
+    "description": "Las ondas electromagnéticas invisibles agitan las moléculas de agua de los alimentos haciéndolas chocar a millones de veces por segundo. ¿Cómo logra una caja metálica calentar un plato frío mientras el vaso de vidrio permanece totalmente a temperatura ambiente?",
+    "beats": [
+      {
+        "narration": "Un plato de comida fría gira lentamente dentro de la pequeña cámara cerrada",
+        "q": "microwave plate spinning food",
+        "fb": "microwave oven close up"
+      },
+      {
+        "narration": "El magnetrón oculto genera radiación electromagnética invisible a gran frecuencia",
+        "q": "electronic circuit board sparks",
+        "fb": "electricity tech background"
+      },
+      {
+        "narration": "Estas ondas invisibles atraviesan el aire sin perder energía ni calor",
+        "q": "invisible waves abstract motion",
+        "fb": "light waves science"
+      },
+      {
+        "narration": "Al chocar con la comida, buscan directamente las moléculas de agua ocultas",
+        "q": "water drops macro shot",
+        "fb": "water molecules animation"
+      },
+      {
+        "narration": "Cada molécula rota dos mil quinientos millones de veces cada segundo",
+        "q": "fast spinning water drops",
+        "fb": "vibrating water surface"
+      },
+      {
+        "narration": "Esta brutal fricción molecular genera calor instantáneo desde el interior mismo",
+        "q": "steam rising from hot food",
+        "fb": "hot food vapor"
+      },
+      {
+        "narration": "Por eso el plato se calienta pero el recipiente de vidrio sigue frío",
+        "q": "glass cup on table",
+        "fb": "glassware science lab"
+      },
+      {
+        "narration": "La energía se transforma en calor mediante puro movimiento invisible",
+        "q": "heat wave glowing abstract",
+        "fb": "thermal energy glow"
+      }
+    ]
   }
 ]
