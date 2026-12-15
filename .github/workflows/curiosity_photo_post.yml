@@ -2,12 +2,8 @@ name: Publish Curiosity Photo Post (Feed Images)
 
 on:
   schedule:
-    # 5 Publicaciones al día en el Feed distribuidas cada ~4-5 horas iniciando a las 02:00 AM (Colombia/México GMT-5)
-    - cron: '0 7 * * *'   # 02:00 AM GMT-5 (07:00 UTC) - Post 1
-    - cron: '0 12 * * *'  # 07:00 AM GMT-5 (12:00 UTC) - Post 2
-    - cron: '0 17 * * *'  # 12:00 PM GMT-5 (17:00 UTC) - Post 3
-    - cron: '0 22 * * *'  # 05:00 PM GMT-5 (22:00 UTC) - Post 4
-    - cron: '0 2 * * *'   # 09:00 PM GMT-5 (02:00 UTC) - Post 5
+    # 1 Publicación gráfica Prime al día en el Feed (4:00 PM GMT-5)
+    - cron: '0 21 * * *'   # 04:00 PM GMT-5 (21:00 UTC) - Post Diario Prime
   workflow_dispatch:
 
 jobs:
@@ -62,5 +58,11 @@ jobs:
           git config --local user.name "GitHub Action"
           git add -f flows/curiosity_image_generator/curiosity_history.csv
           git commit -m "chore: update tracking and history [skip ci]" || echo "No changes to commit"
-          git pull --rebase --autostash origin main || { git rebase --abort 2>/dev/null; echo "Rebase failed (conflict). Skipping push."; exit 0; }
-          git push origin main || echo "No changes to push"
+          for attempt in 1 2 3; do
+            git pull -X theirs --no-edit origin main || git pull --rebase --autostash origin main || { git rebase --abort 2>/dev/null || true; }
+            if git push origin main; then
+              break
+            fi
+            echo "Push retry $attempt/3..."
+            sleep 3
+          done

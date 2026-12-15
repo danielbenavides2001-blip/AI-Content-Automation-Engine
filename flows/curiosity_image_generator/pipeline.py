@@ -323,6 +323,12 @@ class CuriosityPipeline:
         
         # 1. Ultra-diverse Focus Areas for Global Curiosities (60+ Distinct Domains)
         focus_areas = [
+            # NICHOS DE ALTO CPM (TECNOLOGÍA CRÍTICA, MEGAPROYECTOS, ENERGÍA E INFRAESTRUCTURA)
+            "MEGAPROYECTOS MULTIMILLONARIOS EN EE. UU., MÉXICO Y ESPAÑA: Obras colosales de ingeniería civil, túneles submarinos, puentes récord y ciudades futuristas con cifras reales de inversión en miles de millones de dólares.",
+            "SEMICONDUCTORES, LÁSERES EUV E IA FÍSICA: Máquinas industriales de litografía ultravioleta extrema, centros de datos submarinos, chips fotónicos y robótica de precisión que sostienen la economía mundial.",
+            "INGENIERÍA AEROESPACIAL Y ENERGÍA NUCLEAR DE NUEVA GENERACIÓN: Reactores modulares avanzados, motores de cohetes reutilizables, escudos térmicos hipersónicos y plantas de fusión experimental.",
+            "INFRAESTRUCTURA CRÍTICA GLOBAL Y LOGÍSTICA EXTREMA: Buques cableros transoceánicos, plantas desalinizadoras gigantes, subestaciones eléctricas de ultra alta tensión y esclusas monumentales.",
+
             # REINO ANIMAL Y BIOLOGÍA EXTRAÑA
             "ADAPTACIONES DEPREDADORAS INSÓLITAS: Estrategias de caza asombrosas y poco conocidas (hormigas mandíbula trampa, peces arquero disparando agua, avispa joya zombificadora).",
             "CRIATURAS EXTREMÓFILAS Y RESISTENCIA IMPOSIBLE: Organismos que viven en condiciones extremas de radiación, frío polar, acidez o presión en fuentes termales (Deinococcus radiodurans, gusanos pompeya).",
@@ -565,23 +571,6 @@ Tu misión es generar una publicación gráfica y viral de altísimo impacto sob
                     caption=post_data.caption
                 )
                 Messenger.success(f"🎉 Success! Photo post published to Facebook. ID: {photo_id}")
-                
-                # 5. Auto-comment to boost early engagement (algorithm signal)
-                if photo_id:
-                    try:
-                        Messenger.info("💬 Generating auto-engagement comment...")
-                        comment_prompt = (
-                            f'Eres el creador de "EnigmaIQ". Acabas de publicar una imagen sobre: "{post_data.title}".\n'
-                            f'Escribe un comentario corto (1 sola línea) en español como una pregunta intrigante '
-                            f'que invite a los seguidores a debatir o comentar si ya conocían este misterio, lugar o descubrimiento.\n'
-                            f'El tono debe ser curioso, amigable y natural, sin hashtags ni preguntas sobre animales.\n'
-                            f'Ejemplo: "¿Sabías de la existencia de este lugar? ¿Te atreverías a visitarlo? 🏛️ Dejen su opinión abajo 👇"'
-                        )
-                        comment_text = self.text_gen.generate(comment_prompt).strip()
-                        self.fb_tool.add_comment(photo_id, comment_text)
-                        Messenger.success(f"✅ Auto-comment posted to drive engagement.")
-                    except Exception as comment_e:
-                        Messenger.warning(f"⚠️ Auto-comment failed (non-fatal): {comment_e}")
                         
             except Exception as e:
                 Messenger.error(f"❌ Failed to publish photo post: {str(e)}")

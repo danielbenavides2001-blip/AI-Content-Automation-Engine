@@ -1,6 +1,5 @@
 import asyncio
 import datetime
-import hashlib
 import json
 import os
 import random
@@ -8,6 +7,7 @@ import re
 import shutil
 import subprocess
 import sys
+import textwrap
 import threading
 import time
 import wave
@@ -27,12 +27,14 @@ from dotenv import load_dotenv
 load_dotenv(BASE_DIR / ".env")
 
 from tools.common.messenger import Messenger
+from tools.common.topic_validator import TopicValidator
 from tools.social_media.facebook import FacebookTool
 from tools.video_generation.ai_image_master import AIImageMaster
 from tools.video_generation.nasa import NASATool
 
 FONTS_DIR = BASE_DIR / "flows" / "curiosity_image_generator" / "resources" / "fonts"
 FONT_PATH = FONTS_DIR / "Montserrat-Bold.ttf"
+BG_MUSIC_DIR = BASE_DIR / "flows" / "image_content_generator" / "resources" / "bg_music"
 CATALOG_FILE = BASE_DIR / "flows" / "image_content_generator" / "pipeline" / "micro_doc_catalog.json"
 HISTORY_FILE = BASE_DIR / "flows" / "image_content_generator" / "out_short" / "automated_posts_history.csv"
 QUEUE_FILE = BASE_DIR / "flows" / "image_content_generator" / "out_short" / "next_queued_action.json"
@@ -47,39 +49,104 @@ else:
     OUT_DIR = Path(r"C:\Users\Vanes\Downloads\Videos_MicroDoc_V2")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
+# Pilares orientados a audiencias adultas (25-54) en EE. UU. Hispano, México y España para maximizar RPM
 PILLARS = [
-    ("ingenieria_extrema", "Ingeniería extrema, tuneladoras, puentes lanzadores, megaestructuras, presas, cables submarinos o trenes"),
-    ("fisica_oculta", "Física sorprendente en objetos cotidianos o fenómenos extremos (electroquímica, cavitación, acústica, aeronáutica, rayos)"),
-    ("biologia_insolita", "Biología animal asombrosa o camuflaje extremo, defensa química, récords de velocidad o adaptaciones raras"),
-    ("tecnologia_mecanica", "Tecnología industrial fascinante (fibra óptica, ósmosis inversa, turbinas, manufactura de precisión, satélites)"),
-    ("oceanos_cosmos", "Fenómenos reales del océano profundo, geología extrema o astronomía espacial verificable"),
+    ("megaproyectos_millonarios", "Megaproyectos de infraestructura en EE. UU., México, España o globales con cifras reales en miles de millones de dólares, túneles, presas y energía"),
+    ("tecnologia_critica_ia", "Industria de semiconductores, litografía EUV, centros de datos submarinos, cables de fibra transoceánicos y hardware de IA"),
+    ("ingenieria_aeroespacial_energia", "Cohetes reutilizables, reactores nucleares modulares, aviación comercial extrema, escudos térmicos y turbinas de generación eléctrica"),
+    ("geologia_economia_norteamerica", "Fenómenos geológicos o anomalías físicas verificables en Norteamérica, España o el océano profundo con impacto económico y tecnológico"),
 ]
 
 
+def _clean_title(title: str) -> str:
+    t = re.sub(r"\[[^\]]*\]", "", title or "")
+    return re.sub(r"\s+", " ", t).strip()
+
+
 def _norm_title(title: str) -> str:
-    return re.sub(r"[^a-zA-Z0-9]", "", title.lower())
+    return re.sub(r"[^a-zA-Z0-9]", "", _clean_title(title).lower())
 
 
-def load_posted_history() -> tuple[dict[str, int], dict[str, int]]:
+def load_posted_history() -> tuple[dict[str, int], dict[str, int], list[str]]:
     counts: dict[str, int] = {}
     last_idx: dict[str, int] = {}
+    raw_titles: list[str] = []
     if HISTORY_FILE.exists():
         try:
             lines = HISTORY_FILE.read_text(encoding="utf-8", errors="ignore").splitlines()[1:]
             for idx, line in enumerate(lines):
                 parts = line.strip().split(",")
                 if len(parts) >= 3:
-                    norm = _norm_title(parts[2])
+                    t_clean = _clean_title(",".join(parts[2:]))
+                    norm = _norm_title(t_clean)
                     if norm:
                         counts[norm] = counts.get(norm, 0) + 1
                         last_idx[norm] = idx
+                        raw_titles.append(t_clean)
         except Exception:
             pass
-    return counts, last_idx
+    return counts, last_idx, raw_titles
 
 
-def generate_micro_doc_episode(catalog: list, posted_norm_titles: set[str], pillar_hint: str = "") -> Optional[dict]:
-    """Generates a single-topic 26-36s viral science micro-documentary via Gemini."""
+def fetch_live_fb_guard(page_id: str, access_token: str, force: bool = False) -> tuple[bool, list[str]]:
+    """
+    Consults Meta Graph API in real time before generating/uploading:
+    - Blocks spam runs if >=2 videos posted in last 18h or last video <4h old (unless --force).
+    - Returns live Facebook video titles so duplicates are never re-uploaded even if git push failed.
+    """
+    if not page_id or not access_token:
+        return True, []
+
+    live_titles: list[str] = []
+    try:
+        r = requests.get(
+            f"https://graph.facebook.com/v21.0/{page_id}/videos",
+            params={"limit": 80, "fields": "id,title,created_time", "access_token": access_token},
+            timeout=20,
+        )
+        if not r.ok:
+            Messenger.warning(f"⚠️ Live FB guard HTTP {r.status_code}; continuando con historial local.")
+            return True, []
+
+        vids = r.json().get("data", [])
+        now = datetime.datetime.now(datetime.timezone.utc)
+        cutoff_18h = now - datetime.timedelta(hours=18)
+        recent_18h = 0
+        latest_age_hours: Optional[float] = None
+
+        for v in vids:
+            t = _clean_title(v.get("title", ""))
+            if t:
+                live_titles.append(t)
+            ct_str = v.get("created_time", "")
+            if ct_str:
+                try:
+                    ct = datetime.datetime.strptime(ct_str, "%Y-%m-%dT%H:%M:%S%z")
+                    age_h = (now - ct).total_seconds() / 3600.0
+                    if latest_age_hours is None or age_h < latest_age_hours:
+                        latest_age_hours = age_h
+                    if ct >= cutoff_18h:
+                        recent_18h += 1
+                except Exception:
+                    pass
+
+        Messenger.info(f"🛡️ [Live FB Guard] {len(live_titles)} títulos en vivo | últimos 18h: {recent_18h} | último hace {latest_age_hours:.1f}h" if latest_age_hours is not None else f"🛡️ [Live FB Guard] {len(live_titles)} títulos en vivo")
+
+        if not force:
+            if recent_18h >= 2:
+                Messenger.warning("🛑 [Live FB Guard] Ya se publicaron 2+ videos en las últimas 18h. Abortando para proteger alcance y RPM.")
+                return False, live_titles
+            if latest_age_hours is not None and latest_age_hours < 4.0:
+                Messenger.warning(f"🛑 [Live FB Guard] Último video publicado hace {latest_age_hours:.1f}h (<4h). Esperando ventana óptima.")
+                return False, live_titles
+    except Exception as e:
+        Messenger.warning(f"⚠️ Live FB guard error ({e}); continuando con historial local.")
+
+    return True, live_titles
+
+
+def generate_micro_doc_episode(catalog: list, past_titles: list[str], pillar_hint: str = "") -> Optional[dict]:
+    """Generates a single-topic 48-57.5s High-RPM viral science/engineering micro-documentary via Gemini."""
     api_keys = [k.strip() for k in (os.getenv("GEMINI_API_KEY", ""), os.getenv("GEMINI_API_KEY_2", "")) if k.strip()]
     if not api_keys:
         return None
@@ -94,70 +161,86 @@ def generate_micro_doc_episode(catalog: list, posted_norm_titles: set[str], pill
     if pillar_hint:
         pillar_desc = pillar_hint
 
-    recent_titles = "\n".join(f"- {v['title']}" for v in catalog[-30:])
+    clean_past = TopicValidator.clean_past_titles(past_titles + [v.get("title", "") for v in catalog])
+    recent_titles = "\n".join(f"- {t}" for t in clean_past[-60:])
     next_idx = len(catalog) + 1
-    ep_id = f"MD_{next_idx:02d}_{pillar_code}"
+    ep_id = f"MD_V3_{next_idx:03d}_{pillar_code}"
 
-    prompt = f"""Eres el guionista principal de una página viral de ciencia, ingeniería y curiosidades estilo "Enséñame de Ciencia" (7.5M seguidores).
-Debes crear UN (1) micro-documental de **UN SOLO TEMA FASCINANTE** (NO listas de 5 cosas, NO saludos, NO "en este video").
+    for key in api_keys:
+        for model_name in ("gemini-2.5-flash", "gemini-2.5-flash-lite"):
+            rejection_note = ""
+            for attempt in range(1, 4):
+                prompt = f"""Eres el guionista principal de una página documental de ALTO RPM en Facebook orientada a audiencia adulta (25-54 años) en EE. UU. Hispano, México y España.
+Debes crear UN (1) micro-documental de **UN SOLO TEMA VERIFICABLE** (NO listas de 5 cosas, NO saludos, NO "en este video", NO corchetes como [Hook B]).
 
-Pilar asignado hoy: {pillar_desc}
-NO repitas ninguno de estos temas ya usados:
+Pilar temático de hoy: {pillar_desc}
+
+PROHIBIDO repetir o parecerse a cualquiera de estos temas ya publicados:
 {recent_titles}
+{rejection_note}
 
 Devuelve ÚNICAMENTE un JSON válido (sin markdown ni texto extra) con esta estructura exacta:
 {{
   "id": "{ep_id}",
   "pillar": "{pillar_code}",
-  "title": "Titular atrapante y directo al grano (máximo 72 caracteres, 2 emojis al final)",
-  "description": "Explicación fascinante de 2 líneas + pregunta orgánica abierta (SIN pedir likes/comenta/comparte) + 5 hashtags relevantes",
+  "hook_banner": "TITULAR CORTO EN MAYÚSCULAS CON CIFRA O PARADOJA (4 A 6 PALABRAS)",
+  "title": "Titular atrapante y directo al grano (máximo 72 caracteres, 2 emojis al final, sin corchetes)",
+  "description": "Explicación fascinante de 2 líneas + pregunta orgánica que genere debate técnico/económico + 5 hashtags relevantes",
   "beats": [
     {{
       "narration": "Frase directa al grano (10-14 palabras)...",
-      "q": "concrete visual English query for real stock video (4-6 words)",
-      "fb": "broader fallback English stock video query (3-5 words)"
+      "q": "concrete visual English query for real stock video or scene (4-6 words)",
+      "fb": "broader fallback English visual query (3-5 words)"
     }}
   ]
 }}
 
-REGLAS ESTRICTAS DE RETENCIÓN VIRAL Y MONETIZACIÓN:
-1. Exactamente **8 o 9 beats cortos** (total **80 a 102 palabras**, duración resultante **27 a 35 segundos**, ~2.8-3.8s por plano).
-2. Regla de oro **"lo que se narra se muestra"**: cada beat DEBE describir UN solo objeto o acción visual concreta (8-12 palabras), y su `q` debe buscar exactamente ese objeto/acción en el video.
-3. Beat 1 (0-3.5s) DEBE arrancar en frío describiendo exactamente lo que ocurre en pantalla (prohibido saludar o decir "en este video").
-4. El último beat cierra con el remate o consecuencia impactante (NO digas "dale like", "comenta amén", "no lo ignores", ni "sígueme").
-5. `q` y `fb` SIEMPRE deben describir objetos o acciones físicas reales filmables en Pexels/Pixabay (ej: "cargo ship ocean aerial", "metal welding sparks", "jellyfish deep sea glowing"). Nunca conceptos abstractos.
-6. Español natural limpio sin abreviaturas raras ni números con símbolos (escribe "doscientos cincuenta" o "noventa y siete por ciento" en texto claro para voz neural).
+REGLAS ESTRICTAS DE RETENCIÓN Y ALTO RPM:
+1. Exactamente **11 a 13 beats** (total **130 a 155 palabras**, duración resultante **46 a 56 segundos**, NUNCA más de 58s).
+2. Estructura en 4 actos obligatoria:
+   - Beat 1 (0-3.5s): Paradoja o cifra económica/técnica brutal en frío describiendo lo que se ve en pantalla.
+   - Beats 2-5: Cómo funciona la tecnología o fenómeno paso a paso.
+   - Beats 6-10: Giro o problema crítico a mitad del video (Open Loop) que mantenga al espectador pasado el segundo 30.
+   - Beats 11-13/14: Resolución impactante y consecuencia real + pregunta natural que invite a opinar (prohibido pedir likes, comentarios o suscripciones).
+3. Regla **"lo que se narra se muestra"**: cada beat describe UN solo objeto o acción física concreta; `q` y `fb` deben ser términos visuales reales filmables en inglés.
+4. Ortografía impecable en español neutro: PROHIBIDO inventar palabras técnicas ni traducciones literales erróneas. Escribe las cifras en texto claro para voz neural (ej. "trescientos ochenta millones de dólares").
 """
+                try:
+                    client = genai.Client(api_key=key)
+                    resp = client.models.generate_content(
+                        model=model_name,
+                        contents=prompt,
+                        config=types.GenerateContentConfig(
+                            response_mime_type="application/json",
+                            temperature=0.82,
+                        ),
+                    )
+                    raw = (resp.text or "").strip()
+                    if raw.startswith("```"):
+                        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.S)
+                    ep = json.loads(raw)
+                    ep["title"] = _clean_title(ep.get("title", ""))
+                    ep["hook_banner"] = _clean_title(ep.get("hook_banner", "")).upper()
+                    beats = ep.get("beats") or []
+                    if not (
+                        isinstance(ep, dict)
+                        and ep.get("title")
+                        and isinstance(beats, list)
+                        and 10 <= len(beats) <= 15
+                        and all(b.get("narration") and b.get("q") for b in beats)
+                    ):
+                        continue
 
-    for key in api_keys:
-        for model_name in ("gemini-2.5-flash", "gemini-2.5-flash-lite"):
-            try:
-                client = genai.Client(api_key=key)
-                resp = client.models.generate_content(
-                    model=model_name,
-                    contents=prompt,
-                    config=types.GenerateContentConfig(
-                        response_mime_type="application/json",
-                        temperature=0.85,
-                    ),
-                )
-                raw = (resp.text or "").strip()
-                if raw.startswith("```"):
-                    raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.S)
-                ep = json.loads(raw)
-                beats = ep.get("beats") or []
-                if (
-                    isinstance(ep, dict)
-                    and ep.get("title")
-                    and isinstance(beats, list)
-                    and 5 <= len(beats) <= 10
-                    and all(b.get("narration") and b.get("q") for b in beats)
-                    and _norm_title(ep["title"]) not in posted_norm_titles
-                ):
+                    is_dup, matched, reason = TopicValidator.is_duplicate(ep["title"], clean_past)
+                    if is_dup:
+                        Messenger.warning(f"⚠️ Tema rechazado por similitud con '{matched}': {reason}")
+                        rejection_note = f"\nERROR CRÍTICO: '{ep['title']}' es demasiado similar a '{matched}' ({reason}). Elige una tecnología, obra o fenómeno completamente diferente."
+                        continue
+
                     ep["id"] = ep_id
                     return ep
-            except Exception as e:
-                Messenger.warning(f"⚠️ Gemini ({model_name}) falló: {e}")
+                except Exception as e:
+                    Messenger.warning(f"⚠️ Gemini ({model_name} intento {attempt}) falló: {e}")
     return None
 
 
@@ -169,14 +252,14 @@ def _probe_duration(path: Path) -> float:
     return float(res.stdout.strip())
 
 
-async def _edge_tts_save(text: str, out_mp3: Path, rate: str = "+14%"):
+async def _edge_tts_save(text: str, out_mp3: Path, voice: str = "es-US-AlonsoNeural", rate: str = "+6%", pitch: str = "-2Hz"):
     import edge_tts
-    comm = edge_tts.Communicate(text, "es-MX-JorgeNeural", rate=rate, pitch="+0Hz")
+    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
     await comm.save(str(out_mp3))
 
 
 def synthesize_beats_voice(beats: list[dict], work_dir: Path) -> tuple[Path, list[float], float]:
-    """Synthesizes each beat with tight cadence (~3 words/sec), trims dead air, and returns exact beat durations."""
+    """Synthesizes each beat with authoritative documentary cadence, trims dead air, and returns exact durations."""
     clean_wavs: list[Path] = []
     beat_durs: list[float] = []
 
@@ -184,20 +267,33 @@ def synthesize_beats_voice(beats: list[dict], work_dir: Path) -> tuple[Path, lis
         raw_mp3 = work_dir / f"beat_{idx+1:02d}_raw.mp3"
         clean_wav = work_dir / f"beat_{idx+1:02d}_clean.wav"
         text = b["narration"].strip()
-        for attempt in range(3):
-            try:
-                asyncio.run(_edge_tts_save(text, raw_mp3, rate="+14%"))
-                if raw_mp3.exists() and raw_mp3.stat().st_size > 1000:
-                    break
-            except Exception as e:
-                Messenger.warning(f"Edge-TTS reintento {attempt+1}: {e}")
-                time.sleep(1.5)
+        ok_tts = False
+        for voice, rate, pitch in (
+            ("es-US-AlonsoNeural", "+10%", "-2Hz"),
+            ("es-MX-JorgeNeural", "+10%", "-2Hz"),
+        ):
+            for attempt in range(2):
+                try:
+                    asyncio.run(_edge_tts_save(text, raw_mp3, voice=voice, rate=rate, pitch=pitch))
+                    if raw_mp3.exists() and raw_mp3.stat().st_size > 1000:
+                        ok_tts = True
+                        break
+                except Exception as e:
+                    Messenger.warning(f"Edge-TTS ({voice}) reintento {attempt+1}: {e}")
+                    time.sleep(1.0)
+            if ok_tts:
+                break
 
         pad = 0.14 if idx < len(beats) - 1 else 0.35
+        af_voice = (
+            f"equalizer=f=130:width_type=o:width=2:g=2.0,"
+            f"silenceremove=start_periods=1:start_duration=0.02:start_threshold=-42dB:stop_periods=-1:stop_duration=0.18:stop_threshold=-42dB,"
+            f"afade=t=in:st=0:d=0.01,apad=pad_dur={pad:.2f}"
+        )
         try:
             subprocess.run([
                 "ffmpeg", "-y", "-i", str(raw_mp3),
-                "-af", f"silenceremove=start_periods=1:start_duration=0.02:start_threshold=-42dB:stop_periods=-1:stop_duration=0.18:stop_threshold=-42dB,afade=t=in:st=0:d=0.01,apad=pad_dur={pad:.2f}",
+                "-af", af_voice,
                 "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(clean_wav),
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             dur = _probe_duration(clean_wav)
@@ -228,54 +324,33 @@ def synthesize_beats_voice(beats: list[dict], work_dir: Path) -> tuple[Path, lis
 
 
 def build_doc_soundbed(total_dur: float, beat_durs: list[float], out_wav: Path):
-    """Synthesizes a 100% copyright-free energetic science documentary pulse & transition whooshes."""
+    """Uses real copyright-free cinematic documentary MP3 music tracks if available, with NumPy fallback."""
+    tracks = list(BG_MUSIC_DIR.glob("*.mp3")) if BG_MUSIC_DIR.exists() else []
+    if tracks:
+        chosen = random.choice(tracks)
+        try:
+            fo_start = max(0.0, total_dur - 0.8)
+            subprocess.run([
+                "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(chosen),
+                "-t", f"{total_dur:.3f}",
+                "-af", f"afade=t=in:st=0:d=0.4,afade=t=out:st={fo_start:.3f}:d=0.8",
+                "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(out_wav),
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if out_wav.exists() and out_wav.stat().st_size > 10_000:
+                Messenger.info(f"  🎵 Música documental real aplicada: {chosen.name}")
+                return
+        except Exception as e:
+            Messenger.warning(f"  ⚠️ Fallback de cama sonora ({e})")
+
+    # Fallback: subtle low documentary pad without high-frequency tick
     sr = 48000
     n = int(round(total_dur * sr))
     t = np.arange(n, dtype=np.float32) / sr
-
-    # Deep rhythmic documentary bass pulse (~116 BPM -> beat every 0.517s)
-    beat_period = 0.517
-    phase_mod = 0.55 + 0.45 * np.exp(-((t % beat_period) * 6.5))
-    bed = (
-        0.048 * np.sin(2 * np.pi * 55.0 * t)
-        + 0.028 * np.sin(2 * np.pi * 110.0 * t + 0.6)
-        + 0.015 * np.sin(2 * np.pi * 164.81 * t + 1.2)
-    ) * phase_mod
-
-    # Soft muted percussive clock/tick on offbeats
-    tick_t = 0.0
-    rng = np.random.default_rng(7)
-    idx = 0
-    while tick_t < total_dur - 0.15:
-        i0 = int(tick_t * sr)
-        m = min(int(0.04 * sr), n - i0)
-        if m > 20:
-            lt = np.arange(m, dtype=np.float32) / sr
-            freq = 1550.0 if idx % 2 == 0 else 1180.0
-            amp = 0.042 if idx % 2 == 0 else 0.024
-            bed[i0:i0 + m] += amp * np.exp(-lt * 120.0) * np.sin(2 * np.pi * freq * lt)
-        tick_t += beat_period * 0.5
-        idx += 1
-
-    # Soft transition whoosh at every visual scene cut
-    cursor = 0.0
-    for d in beat_durs[:-1]:
-        cursor += d
-        d_len = 0.28
-        i0 = int((cursor - d_len * 0.5) * sr)
-        m = int(d_len * sr)
-        if 0 <= i0 and i0 + m < n:
-            lt = np.arange(m, dtype=np.float32) / sr
-            env = np.sin(np.pi * lt / d_len) ** 2
-            noise = rng.normal(0, 1, m).astype(np.float32)
-            smooth = np.convolve(noise, np.ones(35, dtype=np.float32) / 35.0, mode="same")
-            bed[i0:i0 + m] += smooth * env * 0.11
-
-    fi = min(int(0.2 * sr), n)
-    fo = min(int(0.6 * sr), n)
+    bed = (0.035 * np.sin(2 * np.pi * 55.0 * t) + 0.02 * np.sin(2 * np.pi * 110.0 * t + 0.6))
+    fi = min(int(0.3 * sr), n)
+    fo = min(int(0.8 * sr), n)
     bed[:fi] *= np.linspace(0.0, 1.0, fi, dtype=np.float32)
     bed[-fo:] *= np.linspace(1.0, 0.0, fo, dtype=np.float32)
-
     pcm = np.clip(bed * 32767.0, -32767, 32767).astype(np.int16)
     stereo = np.column_stack([pcm, pcm]).ravel()
     with wave.open(str(out_wav), "wb") as wf:
@@ -320,7 +395,7 @@ def _release_id(vid: str, used_ids: set[str], used_lock: Optional[threading.Lock
 
 
 def _relevance_score(query: str, text_blob: str) -> int:
-    q_tokens = {t for t in re.findall(r"[a-z]{3,}", query.lower()) if t not in {"the", "and", "with", "for", "from"}}
+    q_tokens = {t for t in re.findall(r"[a-z]{3,}", query.lower()) if t not in {"the", "and", "with", "for", "from", "shot", "view", "real"}}
     blob = text_blob.lower()
     return sum(1 for tok in q_tokens if tok in blob)
 
@@ -336,11 +411,11 @@ def _transcode_video_safe(raw_mp4: Path, norm_mp4: Path, dur: float) -> bool:
             loop_txt = raw_mp4.with_suffix(".concat.txt")
             loop_txt.write_text("\n".join(f"file '{raw_mp4.resolve().as_posix()}'" for _ in range(reps)) + "\n", encoding="utf-8")
             src_args = ["-f", "concat", "-safe", "0", "-i", str(loop_txt)]
-        vf = "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd,crop=1080:1920,setsar=1,cas=strength=0.60,eq=contrast=1.10:saturation=1.16:brightness=-0.01,fps=30"
+        vf = "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd,crop=1080:1920,setsar=1,cas=strength=0.68,eq=contrast=1.12:saturation=1.20:brightness=-0.01,fps=30"
         subprocess.run([
             "ffmpeg", "-y", *src_args,
             "-t", f"{dur:.3f}", "-vf", vf,
-            "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
+            "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
             str(norm_mp4),
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return norm_mp4.exists() and norm_mp4.stat().st_size > 20_000
@@ -358,12 +433,10 @@ def _search_pexels_unused(query: str, used_ids: set[str], out_raw: Path, norm_mp
     variants = [query.strip()]
     if len(words) >= 3:
         variants.append(" ".join(words[:3]))
-    if len(words) >= 2:
-        variants.append(" ".join(words[:2]))
 
     for qv in dict.fromkeys(variants):
         for orient in ("portrait", None):
-            params = {"query": qv, "per_page": 12}
+            params = {"query": qv, "per_page": 15}
             if orient:
                 params["orientation"] = orient
             try:
@@ -371,9 +444,10 @@ def _search_pexels_unused(query: str, used_ids: set[str], out_raw: Path, norm_mp
                 if r.status_code != 200:
                     continue
                 vids = r.json().get("videos", [])
-                # Rank by literal keyword overlap with Pexels slug/URL so visuals match spoken narration
-                vids.sort(key=lambda item: _relevance_score(query, str(item.get("url", ""))), reverse=True)
-                for v in vids:
+                scored = [(v, _relevance_score(query, str(v.get("url", "")))) for v in vids]
+                scored = [pair for pair in scored if pair[1] >= 2]
+                scored.sort(key=lambda pair: pair[1], reverse=True)
+                for v, _ in scored:
                     vid = f"pexels_{v['id']}"
                     if not _claim_id(vid, used_ids, used_lock):
                         continue
@@ -385,7 +459,7 @@ def _search_pexels_unused(query: str, used_ids: set[str], out_raw: Path, norm_mp
                         continue
                     files.sort(key=lambda f: abs(min(f.get("width", 0), f.get("height", 0)) - 1080))
                     if _download_stream(files[0]["link"], out_raw) and _transcode_video_safe(out_raw, norm_mp4, dur):
-                        Messenger.info(f"  📹 Pexels clip único [{vid}] para '{qv}'")
+                        Messenger.info(f"  📹 Pexels clip coherente [{vid}] para '{qv}'")
                         return True
                     _release_id(vid, used_ids, used_lock)
             except Exception:
@@ -398,22 +472,24 @@ def _search_pixabay_unused(query: str, used_ids: set[str], out_raw: Path, norm_m
     if not pxkey:
         return False
     words = query.strip().split()
-    variants = [query.strip(), " ".join(words[:2])] if len(words) >= 2 else [query.strip()]
+    variants = [query.strip(), " ".join(words[:3])] if len(words) >= 3 else [query.strip()]
     for qv in dict.fromkeys(variants):
         try:
-            r = requests.get("https://pixabay.com/api/videos/", params={"key": pxkey, "q": qv, "per_page": 12}, timeout=12)
+            r = requests.get("https://pixabay.com/api/videos/", params={"key": pxkey, "q": qv, "per_page": 15}, timeout=12)
             if r.status_code != 200:
                 continue
             hits = r.json().get("hits", [])
-            hits.sort(key=lambda item: _relevance_score(query, str(item.get("tags", ""))), reverse=True)
-            for h in hits:
+            scored = [(h, _relevance_score(query, str(h.get("tags", "")))) for h in hits]
+            scored = [pair for pair in scored if pair[1] >= 2]
+            scored.sort(key=lambda pair: pair[1], reverse=True)
+            for h, _ in scored:
                 vid = f"pixabay_{h['id']}"
                 if not _claim_id(vid, used_ids, used_lock):
                     continue
                 v_info = h.get("videos", {}).get("large") or h.get("videos", {}).get("medium") or {}
                 url = v_info.get("url")
                 if url and _download_stream(url, out_raw) and _transcode_video_safe(out_raw, norm_mp4, dur):
-                    Messenger.info(f"  📹 Pixabay clip único [{vid}] para '{qv}'")
+                    Messenger.info(f"  📹 Pixabay clip coherente [{vid}] para '{qv}'")
                     return True
                 _release_id(vid, used_ids, used_lock)
         except Exception:
@@ -422,7 +498,7 @@ def _search_pixabay_unused(query: str, used_ids: set[str], out_raw: Path, norm_m
 
 
 def _create_emergency_motion_clip(norm_mp4: Path, dur: float, idx: int) -> Path:
-    """Zero-network animated visual fallback so pipeline never crashes even if all APIs fail."""
+    """Zero-network animated visual fallback so pipeline never produces static frames."""
     img_path = norm_mp4.with_suffix(".bg.jpg")
     palettes = [((18, 36, 68), (52, 118, 175)), ((42, 22, 62), (140, 62, 130)), ((16, 52, 54), (44, 148, 136))]
     c1, c2 = palettes[idx % len(palettes)]
@@ -457,29 +533,21 @@ def fetch_and_master_scene(idx: int, beat: dict, dur: float, work_dir: Path, use
         return norm_mp4
     if _search_pixabay_unused(q, used_ids, raw_mp4, norm_mp4, dur, used_lock):
         return norm_mp4
-    if fb != q:
-        if _search_pexels_unused(fb, used_ids, raw_mp4, norm_mp4, dur, used_lock):
-            return norm_mp4
-        if _search_pixabay_unused(fb, used_ids, raw_mp4, norm_mp4, dur, used_lock):
-            return norm_mp4
 
-    # Fallback: real stock photo + dynamic Ken Burns (never static or black!)
-    photo = work_dir / f"photo_{idx+1:02d}.jpg"
+    # High-coherence AI visual + continuous Ken Burns motion when stock has <2 keyword matches
     try:
-        if ai_master.fetch_stock_photo(q, photo) or ai_master.fetch_stock_photo(fb, photo):
-            if ai_master.create_ken_burns_clip(photo, norm_mp4, duration=dur, motion_style=idx):
-                return norm_mp4
-    except Exception:
-        pass
-
-    # Secondary fallback: AI visual + Ken Burns
-    try:
-        vp = f"Cinematic vertical 9:16 documentary shot of {q}, realistic lighting, sharp detail, 8k"
+        vp = f"Cinematic vertical 9:16 documentary shot of {q}, photorealistic lighting, National Geographic aesthetic, ultra sharp 8k, no text"
         if ai_master.generate_ken_burns_scene(vp, norm_mp4, duration=dur, motion_style=idx, work_dir=work_dir, query=q, fallback_query=fb):
             if norm_mp4.exists() and norm_mp4.stat().st_size > 20_000:
                 return norm_mp4
     except Exception:
         pass
+
+    if fb != q:
+        if _search_pexels_unused(fb, used_ids, raw_mp4, norm_mp4, dur, used_lock):
+            return norm_mp4
+        if _search_pixabay_unused(fb, used_ids, raw_mp4, norm_mp4, dur, used_lock):
+            return norm_mp4
 
     Messenger.warning(f"  🛡️ Activando fondo animado de emergencia para escena {idx+1}")
     return _create_emergency_motion_clip(norm_mp4, dur, idx)
@@ -504,7 +572,6 @@ def _align_script_to_whisper(tokens: list[str], w_words: list[tuple[float, float
             {"word": tok, "start": cursor + max(0.0, ws), "end": cursor + min(dur - 0.03, max(ws + 0.08, we))}
             for tok, (ws, we) in zip(tokens, w_words)
         ]
-    # Speech span from Whisper (or full beat minus end pad) distributed by word weight
     span_start = max(0.0, w_words[0][0]) if w_words else 0.0
     span_end = min(dur - 0.04, w_words[-1][1]) if w_words else max(0.25, dur - 0.14)
     if span_end <= span_start + 0.15:
@@ -521,7 +588,7 @@ def _align_script_to_whisper(tokens: list[str], w_words: list[tuple[float, float
 
 
 def make_viral_pop_subtitles(audio_wav: Path, out_ass: Path, beats: Optional[list[dict]] = None, beat_durs: Optional[list[float]] = None, work_dir: Optional[Path] = None):
-    """Generates giant 1-2 word pop-in subtitles per beat with exact Spanish script spelling + Whisper voice timing."""
+    """Generates 2-4 word karaoke subtitles in Master Style (White #FFFFFF + Pastel Pink #EA8DF0 active word, heavy black outline)."""
     words: list[dict] = []
     try:
         import torch
@@ -562,7 +629,7 @@ def make_viral_pop_subtitles(audio_wav: Path, out_ass: Path, beats: Optional[lis
             words.extend(_align_script_to_whisper(tokens, [], cursor, d))
             cursor += d
 
-    # Group into 1-2 ultra-punchy words (single big word if length >= 5 or natural pause)
+    # Master Style: White (#FFFFFF -> &H00FFFFFF), Pastel Pink active (#EA8DF0 -> BGR &H00F08DEA), Outline=6, Shadow=4, MarginV=320
     lines = [
         "[Script Info]",
         "ScriptType: v4.00+",
@@ -571,56 +638,78 @@ def make_viral_pop_subtitles(audio_wav: Path, out_ass: Path, beats: Optional[lis
         "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        # Bold white, heavy black outline (9), 3D drop shadow (4), bottom-center focal zone MarginV=520
-        "Style: Pop,Montserrat,96,&H00FFFFFF,&H000000FF,&H00000000,&H90000000,-1,0,0,0,100,100,1,0,1,9,4,2,70,70,520,1",
+        "Style: Master,Montserrat,74,&H00FFFFFF,&H00F08DEA,&H00000000,&H90000000,-1,0,0,0,100,100,1,0,1,6,4,2,60,60,320,1",
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
 
+    # Group into readable 2-4 word phrases (max ~22 chars per line)
     i = 0
     while i < len(words):
-        cur = words[i]
-        nxt = words[i + 1] if i + 1 < len(words) else None
-        # Pair short 1-4 char words with next word if gap is small
-        if nxt and len(cur["word"]) <= 4 and len(nxt["word"]) <= 7 and (nxt["start"] - cur["end"]) < 0.14:
-            pair_words = [cur, nxt]
-            i += 2
-        else:
-            pair_words = [cur]
+        chunk = [words[i]]
+        char_len = len(words[i]["word"])
+        i += 1
+        while i < len(words) and len(chunk) < 4:
+            nxt = words[i]
+            if (nxt["start"] - chunk[-1]["end"]) > 0.28:
+                break
+            if char_len + 1 + len(nxt["word"]) > 22 and len(chunk) >= 2:
+                break
+            chunk.append(nxt)
+            char_len += 1 + len(nxt["word"])
             i += 1
 
-        seg_start = pair_words[0]["start"]
-        next_start = words[i]["start"] if i < len(words) else pair_words[-1]["end"] + 0.35
-        seg_end = min(next_start, max(pair_words[-1]["end"] + 0.12, seg_start + 0.25))
+        seg_start = chunk[0]["start"]
+        next_start = words[i]["start"] if i < len(words) else chunk[-1]["end"] + 0.35
+        seg_end = min(next_start, max(chunk[-1]["end"] + 0.14, seg_start + 0.30))
 
-        if len(pair_words) == 1:
-            txt = f"{{\\fscx108\\fscy108\\t(0,80,\\fscx100\\fscy100)}}{pair_words[0]['word']}"
-            lines.append(f"Dialogue: 0,{_fmt_ass(seg_start)},{_fmt_ass(seg_end)},Pop,,0,0,0,,{txt}")
-        else:
-            # Active word 1 -> active word 2 highlight in warm gold (#FFD43B -> BGR &H003BD4FF)
-            mid = pair_words[1]["start"]
-            if mid <= seg_start:
-                mid = (seg_start + seg_end) * 0.5
-            w1, w2 = pair_words[0]["word"], pair_words[1]["word"]
-            t1 = f"{{\\c&H003BD4FF&}}{w1}{{\\c&H00FFFFFF&}} {w2}"
-            t2 = f"{w1} {{\\c&H003BD4FF&}}{w2}{{\\c&H00FFFFFF&}}"
-            lines.append(f"Dialogue: 0,{_fmt_ass(seg_start)},{_fmt_ass(mid)},Pop,,0,0,0,,{t1}")
-            lines.append(f"Dialogue: 0,{_fmt_ass(mid)},{_fmt_ass(seg_end)},Pop,,0,0,0,,{t2}")
+        for k in range(len(chunk)):
+            w_start = seg_start if k == 0 else max(seg_start, chunk[k]["start"])
+            w_end = seg_end if k == len(chunk) - 1 else max(w_start + 0.04, min(seg_end, chunk[k + 1]["start"]))
+            if w_end <= w_start:
+                continue
+            rendered = []
+            for j, item in enumerate(chunk):
+                if j == k:
+                    rendered.append(f"{{\\c&H00F08DEA&}}{item['word']}{{\\c&H00FFFFFF&}}")
+                else:
+                    rendered.append(item["word"])
+            lines.append(f"Dialogue: 0,{_fmt_ass(w_start)},{_fmt_ass(w_end)},Master,,0,0,0,,{' '.join(rendered)}")
 
     out_ass.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    Messenger.info(f"  ⚡ Subtítulos Pop-In generados ({len(words)} palabras)")
+    Messenger.info(f"  ⚡ Subtítulos Karaoke Maestro generados ({len(words)} palabras)")
 
 
-def make_subtle_watermark_badge(out_png: Path, label: str = "CURIOSIDADES DEL MUNDO"):
-    """Small translucent badge top-left (never blocks the hook or video)."""
+def make_subtle_watermark_badge(out_png: Path, label: str = "ENIGMAIQ • CIENCIA & TECNOLOGÍA"):
+    """Small translucent pill badge top-left."""
     img = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     font = ImageFont.truetype(str(FONT_PATH), 22)
     bbox = draw.textbbox((0, 0), label, font=font)
     tw = bbox[2] - bbox[0]
-    draw.rounded_rectangle([(48, 58), (88 + tw, 102)], radius=20, fill=(10, 15, 25, 165), outline=(255, 255, 255, 90), width=2)
-    draw.text((68, 68), label, font=font, fill=(255, 255, 255, 230))
+    draw.rounded_rectangle([(48, 56), (92 + tw, 102)], radius=22, fill=(10, 15, 25, 175), outline=(234, 141, 240, 140), width=2)
+    draw.text((70, 67), label, font=font, fill=(255, 255, 255, 240))
+    img.save(out_png)
+
+
+def make_floating_hook_card(out_png: Path, hook_text: str):
+    """Compact floating white Hook Card (y=145) visible from 0.000s to 4.200s without covering the whole frame."""
+    img = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    font = ImageFont.truetype(str(FONT_PATH), 42)
+    wrapped = textwrap.wrap(hook_text.strip().upper(), width=24)[:2]
+    lines_txt = "\n".join(wrapped) if wrapped else "CIENCIA EXTREMA"
+    bbox = draw.multiline_textbbox((0, 0), lines_txt, font=font, spacing=10, align="center")
+    tw = bbox[2] - bbox[0]
+    th = bbox[3] - bbox[1]
+    pad_x, pad_y = 44, 24
+    box_w = min(960, tw + pad_x * 2)
+    box_h = th + pad_y * 2
+    x0 = (1080 - box_w) // 2
+    y0 = 148
+    draw.rounded_rectangle([(x0, y0), (x0 + box_w, y0 + box_h)], radius=30, fill=(255, 255, 255, 245), outline=(20, 20, 20, 40), width=3)
+    draw.multiline_text((1080 // 2, y0 + pad_y - 4), lines_txt, font=font, fill=(17, 17, 17, 255), spacing=10, align="center", anchor="ma")
     img.save(out_png)
 
 
@@ -632,17 +721,14 @@ def produce_micro_doc(ep: dict, force: bool = False) -> Path:
         shutil.rmtree(work_dir, ignore_errors=True)
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    Messenger.info(f"\n🎬 [MICRO-DOC V2] Produciendo: {ep['id']} — {ep['title']}")
+    Messenger.info(f"\n🎬 [MICRO-DOC V3] Produciendo: {ep['id']} — {ep['title']}")
 
-    # 1. Voice synthesis per beat (exact visual sync!)
     voice_wav, beat_durs, total_dur = synthesize_beats_voice(ep["beats"], work_dir)
-    Messenger.success(f"🎙️ Voz dinámica lista: {total_dur:.2f}s ({len(ep['beats'])} golpes visuales)")
+    Messenger.success(f"🎙️ Voz documental lista: {total_dur:.2f}s ({len(ep['beats'])} escenas)")
 
-    # 2. Custom copyright-free soundbed + transition whooshes
     bed_wav = work_dir / "soundbed.wav"
     build_doc_soundbed(total_dur, beat_durs, bed_wav)
 
-    # 3. Subtitles + unique real stock video scenes
     ass_path = work_dir / "subtitles.ass"
     make_viral_pop_subtitles(voice_wav, ass_path, beats=ep["beats"], beat_durs=beat_durs, work_dir=work_dir)
 
@@ -663,6 +749,10 @@ def produce_micro_doc(ep: dict, force: bool = False) -> Path:
     badge_png = work_dir / "badge.png"
     make_subtle_watermark_badge(badge_png)
 
+    hook_png = work_dir / "hook_card.png"
+    hook_text = ep.get("hook_banner") or ep["title"][:42]
+    make_floating_hook_card(hook_png, hook_text)
+
     try:
         rel_fonts = FONTS_DIR.relative_to(BASE_DIR).as_posix()
         rel_ass = ass_path.relative_to(BASE_DIR).as_posix()
@@ -672,42 +762,63 @@ def produce_micro_doc(ep: dict, force: bool = False) -> Path:
 
     filter_complex = (
         f"[0:v][1:v]overlay=0:0:shortest=1[v_b];"
-        f"[v_b]ass='{rel_ass}':fontsdir='{rel_fonts}'[v_out];"
-        f"[2:a]volume=1.0[va];"
-        f"[3:a]volume=0.28[ba];"
+        f"[v_b][2:v]overlay=0:0:enable='between(t,0,4.2)':shortest=1[v_h];"
+        f"[v_h]ass='{rel_ass}':fontsdir='{rel_fonts}'[v_out];"
+        f"[3:a]volume=1.0[va];"
+        f"[4:a]volume=0.13[ba];"
         f"[va][ba]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.92[a_out]"
     )
 
     is_ci = os.getenv("GITHUB_ACTIONS") == "true" or os.getenv("CI") == "true"
-    v_codec = ["-c:v", "libx264", "-preset", "veryfast" if is_ci else "fast", "-crf", "19"]
+    v_codec = ["-c:v", "libx264", "-preset", "veryfast" if is_ci else "fast", "-crf", "18"]
 
     subprocess.run([
         "ffmpeg", "-y",
         "-f", "concat", "-safe", "0", "-i", str(concat_txt),
         "-loop", "1", "-framerate", "30", "-i", str(badge_png),
+        "-loop", "1", "-framerate", "30", "-i", str(hook_png),
         "-i", str(voice_wav),
         "-i", str(bed_wav),
         "-filter_complex", filter_complex,
         "-map", "[v_out]", "-map", "[a_out]",
         "-t", f"{total_dur:.3f}", "-shortest",
         *v_codec, "-pix_fmt", "yuv420p", "-r", "30",
-        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+        "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
         str(out_mp4),
     ], check=True, cwd=str(BASE_DIR), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     sz = out_mp4.stat().st_size / (1024 * 1024)
-    Messenger.success(f"🎉 MICRO-DOC V2 LISTO: {out_mp4.name} ({sz:.1f} MB, {total_dur:.2f}s) en {time.time()-t0:.1f}s")
+    Messenger.success(f"🎉 MICRO-DOC V3 LISTO: {out_mp4.name} ({sz:.1f} MB, {total_dur:.2f}s) en {time.time()-t0:.1f}s")
     return out_mp4
+
+
+def _extract_thumbnail(mp4_path: Path, out_jpg: Path) -> bool:
+    try:
+        subprocess.run([
+            "ffmpeg", "-y", "-ss", "0.6", "-i", str(mp4_path),
+            "-frames:v", "1", "-q:v", "2", str(out_jpg),
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return out_jpg.exists() and out_jpg.stat().st_size > 10_000
+    except Exception:
+        return False
 
 
 def main():
     import argparse
-    parser = argparse.ArgumentParser(description="Viral Micro-Documentary Engine V2 (100% Free & Cloud Automated)")
+    parser = argparse.ArgumentParser(description="Viral Micro-Documentary Engine V3 (High-RPM & Live Anti-Spam)")
     parser.add_argument("--single", action="store_true", help="Generate & optionally upload 1 fresh micro-documentary")
     parser.add_argument("--upload", action="store_true", help="Publish to Facebook Reels")
     parser.add_argument("--episode-id", type=str, default="", help="Force specific episode ID from catalog")
-    parser.add_argument("--force", action="store_true", help="Force re-render")
+    parser.add_argument("--force", action="store_true", help="Force re-render and bypass cadence guard")
     args = parser.parse_args()
+
+    page_id = os.getenv("FACEBOOK_PAGE_ID", "").strip()
+    fb_token = os.getenv("FACEBOOK_PAGE_ACCESS_TOKEN", "").strip()
+
+    # 0. Live Facebook API Guard (prevents duplicates & spam bursts)
+    can_proceed, live_fb_titles = fetch_live_fb_guard(page_id, fb_token, force=args.force)
+    if args.upload and not can_proceed:
+        sys.exit(0)
 
     # 1. Check priority pre-rendered override (for FilmCraft/manual queued reels)
     if args.single and not args.episode_id and QUEUE_FILE.exists():
@@ -717,12 +828,16 @@ def main():
             if isinstance(pre_item, dict) and pre_item.get("file_path"):
                 pre_path = BASE_DIR / pre_item["file_path"]
                 if pre_path.exists():
-                    pre_title = pre_item.get("title", "").strip()
+                    pre_title = _clean_title(pre_item.get("title", ""))
                     pre_desc = pre_item.get("description", "").strip()
                     Messenger.info(f"🎯 [QUEUE PRIORITY] Video pre-renderizado encontrado: {pre_path.name}")
                     if args.upload:
-                        fb = FacebookTool(page_id=os.getenv("FACEBOOK_PAGE_ID", ""), access_token=os.getenv("FACEBOOK_PAGE_ACCESS_TOKEN", ""))
+                        fb = FacebookTool(page_id=page_id, access_token=fb_token)
                         res_id = fb.upload_reel(file_path=pre_path, title=pre_title, description=pre_desc)
+                        thumb_jpg = pre_path.with_suffix(".thumb.jpg")
+                        if _extract_thumbnail(pre_path, thumb_jpg):
+                            fb.set_video_thumbnail(res_id, thumb_jpg)
+                            thumb_jpg.unlink(missing_ok=True)
                         Messenger.success(f"🎉 Video prioritario publicado! Video ID: {res_id}")
                         today = datetime.date.today().isoformat()
                         with open(HISTORY_FILE, "a", encoding="utf-8") as hf:
@@ -737,49 +852,57 @@ def main():
             sys.exit(1)
 
     catalog = json.loads(CATALOG_FILE.read_text(encoding="utf-8")) if CATALOG_FILE.exists() else []
-    counts, last_idx = load_posted_history()
+    counts, _, local_titles = load_posted_history()
+
+    # Merge local CSV titles and live FB API titles
+    all_past_titles = list(dict.fromkeys(local_titles + live_fb_titles))
+    clean_past = TopicValidator.clean_past_titles(all_past_titles)
+    for t in all_past_titles:
+        nt = _norm_title(t)
+        if nt:
+            counts[nt] = counts.get(nt, 0) + 1
 
     target_ep = None
     if args.episode_id:
         target_ep = next((e for e in catalog if e["id"] == args.episode_id), None)
 
     if not target_ep:
-        # 1st priority: unused curated episode in micro_doc_catalog.json
         for ep in catalog:
-            if counts.get(_norm_title(ep["title"]), 0) == 0:
-                target_ep = ep
-                break
+            ep_title = _clean_title(ep.get("title", ""))
+            if counts.get(_norm_title(ep_title), 0) == 0:
+                is_dup, _, _ = TopicValidator.is_duplicate(ep_title, clean_past)
+                if not is_dup and len(ep.get("beats", [])) >= 10:
+                    ep["title"] = ep_title
+                    target_ep = ep
+                    break
 
     if not target_ep:
-        # 2nd priority: generate 100% original topic via Gemini
-        Messenger.info("✨ Catálogo base cubierto. Generando nuevo guión Micro-Documental con Gemini...")
-        fresh = generate_micro_doc_episode(catalog, set(counts.keys()))
+        Messenger.info("✨ Generando nuevo guión High-RPM (48-57s) con Gemini...")
+        fresh = generate_micro_doc_episode(catalog, all_past_titles)
         if fresh:
             catalog.append(fresh)
             CATALOG_FILE.write_text(json.dumps(catalog, indent=2, ensure_ascii=False), encoding="utf-8")
             target_ep = fresh
             Messenger.success(f"🆕 Nuevo guión generado: {fresh['id']} — {fresh['title']}")
 
-    if not target_ep and catalog:
-        # 3rd priority: least-recently-posted fallback
-        target_ep = min(
-            enumerate(catalog),
-            key=lambda pair: (counts.get(_norm_title(pair[1]["title"]), 0), last_idx.get(_norm_title(pair[1]["title"]), -1), pair[0]),
-        )[1]
-
     if not target_ep:
-        Messenger.error("❌ No se pudo seleccionar ni generar ningún episodio.")
+        Messenger.error("❌ No se pudo generar ningún episodio nuevo único (se prohíbe re-subir duplicados).")
         sys.exit(1)
 
     master_mp4 = produce_micro_doc(target_ep, force=args.force)
 
     if args.upload and master_mp4.exists():
-        fb = FacebookTool(page_id=os.getenv("FACEBOOK_PAGE_ID", ""), access_token=os.getenv("FACEBOOK_PAGE_ACCESS_TOKEN", ""))
-        res_id = fb.upload_reel(file_path=master_mp4, title=target_ep["title"], description=target_ep.get("description", ""))
-        Messenger.success(f"🎉 Reel V2 publicado en Facebook! Video ID: {res_id}")
+        fb = FacebookTool(page_id=page_id, access_token=fb_token)
+        clean_t = _clean_title(target_ep["title"])
+        res_id = fb.upload_reel(file_path=master_mp4, title=clean_t, description=target_ep.get("description", ""))
+        thumb_jpg = master_mp4.with_suffix(".thumb.jpg")
+        if _extract_thumbnail(master_mp4, thumb_jpg):
+            fb.set_video_thumbnail(res_id, thumb_jpg)
+            thumb_jpg.unlink(missing_ok=True)
+        Messenger.success(f"🎉 Reel V3 publicado en Facebook! Video ID: {res_id}")
         today = datetime.date.today().isoformat()
         with open(HISTORY_FILE, "a", encoding="utf-8") as hf:
-            hf.write(f"{today},video,{target_ep['title'].replace(',', ' - ')}\n")
+            hf.write(f"{today},video,{clean_t.replace(',', ' - ')}\n")
 
 
 if __name__ == "__main__":

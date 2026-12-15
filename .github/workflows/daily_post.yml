@@ -1,12 +1,17 @@
-name: Daily Content Automation (3 Reels + 3 Images)
+name: Daily Content Automation (High-RPM Reels)
 
 on:
   schedule:
-    # 2 Reels diarios automáticos en horarios pico (Colombia/México GMT-5)
-    - cron: '0 18 * * *'  # 01:00 PM GMT-5 (18:00 UTC) - Reel Mediodía
-    - cron: '0 0 * * *'   # 07:00 PM GMT-5 (00:00 UTC) - Reel Noche Prime
+    # 2 Reels diarios automáticos en horarios Prime (EE. UU. Hispano / México / Colombia / España)
+    - cron: '30 17 * * *'  # 12:30 PM GMT-5 (6:30 PM España) - Reel Mediodía Prime
+    - cron: '30 0 * * *'   # 07:30 PM GMT-5 (6:30 PM México) - Reel Noche Prime
   workflow_dispatch:
     inputs:
+      manual_override:
+        description: 'Confirmar ejecución manual inmediata (bloquea pings externos automáticos)'
+        required: false
+        type: boolean
+        default: false
       force_topic:
         description: 'Tema específico (ej: Curiosidad extrema de Colombia, Colombia vs Ecuador, o dejar vacío para selección 100% autónoma por Gemini)'
         required: false
@@ -115,6 +120,11 @@ jobs:
           USE_VERTEX_AI_AUDIO: "false"
           COQUI_TOS_AGREED: "1"
         run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ github.event.inputs.manual_override }}" != "true" && -z "${{ github.event.inputs.force_topic }}" ]]; then
+            echo "⏭️ Bloqueando ping automático externo (workflow_dispatch sin manual_override). Saliendo limpiamente."
+            exit 0
+          fi
+
           # Solo videos por defecto, imágenes desactivadas
           RUN_VIDEO=true
           RUN_IMAGE=false
@@ -151,5 +161,11 @@ jobs:
           git config --local user.name "GitHub Action"
           git add -f flows/image_content_generator/out_short/automated_posts_history.csv flows/image_content_generator/out_short/ideas_tracking.csv flows/image_content_generator/out_short/next_queued_action.json flows/image_content_generator/pipeline/vox_paper_catalog.json flows/image_content_generator/pipeline/micro_doc_catalog.json flows/image_content_generator/pipeline/curiosities_30_catalog.json
           git commit -m "chore: update tracking and history [skip ci]" || echo "No changes to commit"
-          git pull --rebase --autostash origin main || { git rebase --abort 2>/dev/null; echo "Rebase failed (conflict). Skipping push."; exit 0; }
-          git push origin main || echo "No changes to push"
+          for attempt in 1 2 3; do
+            git pull -X theirs --no-edit origin main || git pull --rebase --autostash origin main || { git rebase --abort 2>/dev/null || true; }
+            if git push origin main; then
+              break
+            fi
+            echo "Push retry $attempt/3..."
+            sleep 3
+          done
