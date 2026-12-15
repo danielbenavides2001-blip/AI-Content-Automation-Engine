@@ -4852,5 +4852,53 @@
         "fb": "earth night lights"
       }
     ]
+  },
+  {
+    "id": "MD_107_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "El misterioso truco físico que congela el agua al instante 🧊✨",
+    "description": "Una botella de agua purificada puede mantenerse completamente líquida por debajo de cero grados centígrados desafiando las leyes de la termodinámica. Al recibir un ligero golpe, las moléculas se alinean y forman hielo sólido en milisegundos. ¿Qué fuerza invisible desata este cambio tan rápido en el líquido? #Termodinamica #CienciaCuriosa #FisicaAsombrosa #Experimentos #Agua",
+    "beats": [
+      {
+        "narration": "El agua ultrapura dentro de esta botella desafía por completo las leyes de la congelación común.",
+        "q": "clear plastic water bottle cold",
+        "fb": "bottle of water"
+      },
+      {
+        "narration": "Aunque el termómetro marca varios grados bajo cero, el líquido permanece totalmente transparente y sin hielo.",
+        "q": "thermometer showing sub zero temperature",
+        "fb": "cold thermometer"
+      },
+      {
+        "narration": "Este fenómeno se llama sobreenfriamiento y ocurre porque el líquido no encuentra una impureza donde iniciar cristales.",
+        "q": "clear liquid in glass beaker",
+        "fb": "water laboratory"
+      },
+      {
+        "narration": "Las moléculas de agua flotan ordenadas pero atrapadas en un delicado equilibrio inestable.",
+        "q": "water molecules microscopic animation",
+        "fb": "abstract particles"
+      },
+      {
+        "narration": "Basta un pequeño golpe seco contra una superficie dura para alterar toda la estructura interna.",
+        "q": "tapping glass bottle hand",
+        "fb": "hitting glass"
+      },
+      {
+        "narration": "Ese impacto mecánico funciona como la chispa que las moléculas necesitaban para unirse.",
+        "q": "mechanical impact shockwave graphic",
+        "fb": "impact ripple"
+      },
+      {
+        "narration": "En cuestión de milisegundos, una red de cristales sólidos recorre el recipiente hacia arriba.",
+        "q": "water freezing rapidly close up",
+        "fb": "ice forming fast"
+      },
+      {
+        "narration": "Todo el contenido se convierte en hielo firme liberando calor latente de forma completamente instantánea.",
+        "q": "frozen water bottle winter",
+        "fb": "ice block"
+      }
+    ]
   }
 ]
