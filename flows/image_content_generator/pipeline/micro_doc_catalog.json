@@ -4943,5 +4943,53 @@
         "fb": "dark tunnel interior"
       }
     ]
+  },
+  {
+    "id": "MD_109_fisica_oculta",
+    "pillar": "fisica_oculta",
+    "title": "El misterio de la tinta que desafía la gravedad en tus manos 🖋️✨",
+    "description": "Una gota invisible cambia de dirección y sube por un tubo diminuto desafiando las leyes físicas conocidas. ¿Cómo logra el líquido escalar contra su propio peso sin ayuda mecánica?\n#Ciencia #Fisica #Curiosidades #Ingenieria #Asombroso",
+    "beats": [
+      {
+        "narration": "Un tubo delgado de vidrio toca una superficie con líquido oscuro.",
+        "q": "glass capillary tube dipping liquid",
+        "fb": "capillary action science experiment"
+      },
+      {
+        "narration": "El líquido comienza a subir por dentro del tubo de forma espontánea.",
+        "q": "liquid rising inside glass tube",
+        "fb": "water rising capillary action"
+      },
+      {
+        "narration": "Ninguna bomba empuja el fluido hacia arriba en este experimento.",
+        "q": "empty glass tube close up",
+        "fb": "scientific glass tube macro"
+      },
+      {
+        "narration": "Las moléculas de agua se adhieren fuertemente a las paredes internas.",
+        "q": "water molecules animation close up",
+        "fb": "microscopic water droplet surface"
+      },
+      {
+        "narration": "La tensión superficial actúa como una fuerza elástica invisible y tensa.",
+        "q": "water surface tension extreme close",
+        "fb": "liquid surface macro shot"
+      },
+      {
+        "narration": "Ambas fuerzas combinadas vencen la gravedad tirando del líquido hacia arriba.",
+        "q": "liquid climbing up surface macro",
+        "fb": "water droplet pulling upward"
+      },
+      {
+        "narration": "Este mismo fenómeno permite que los árboles gigantes beban agua desde el suelo.",
+        "q": "tall green forest trees sunlight",
+        "fb": "forest canopy looking up"
+      },
+      {
+        "narration": "La física oculta mueve océanos enteros a través de fibras microscópicas.",
+        "q": "water flowing through plant roots",
+        "fb": "microscopic liquid flow abstract"
+      }
+    ]
   }
 ]
