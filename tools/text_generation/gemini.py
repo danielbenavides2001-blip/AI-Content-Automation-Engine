@@ -11,12 +11,11 @@ T = TypeVar("T", bound=BaseModel)
 from google.genai import types
 
 class GeminiTextGenerator(GeminiBase):
-    text_model: str = "gemini-2.5-flash"
+    text_model: str = "gemini-3-flash-preview"
     fallback_models: list[str] = [
-        "gemini-2.5-flash",
         "gemini-3-flash-preview",
-        "gemini-3.1-flash-lite",
-        "gemini-3.5-flash",
+        "gemini-3.1-flash-lite-preview",
+        "gemini-2.5-flash",
     ]
 
     def __init__(self, **kwargs: Any):

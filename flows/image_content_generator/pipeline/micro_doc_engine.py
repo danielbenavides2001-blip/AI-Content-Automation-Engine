@@ -147,7 +147,7 @@ def fetch_live_fb_guard(page_id: str, access_token: str, force: bool = False) ->
 
 def generate_micro_doc_episode(catalog: list, past_titles: list[str], pillar_hint: str = "") -> Optional[dict]:
     """Generates a single-topic 48-57.5s High-RPM viral science/engineering micro-documentary via Gemini."""
-    api_keys = [k.strip() for k in (os.getenv("GEMINI_API_KEY", ""), os.getenv("GEMINI_API_KEY_2", "")) if k.strip()]
+    api_keys = [k.strip() for k in (os.getenv("GEMINI_API_KEY", ""), os.getenv("GEMINI_API_KEY_2", ""), os.getenv("GEMINI_API_KEY_3", "")) if k.strip()]
     if not api_keys:
         return None
     try:
@@ -167,7 +167,7 @@ def generate_micro_doc_episode(catalog: list, past_titles: list[str], pillar_hin
     ep_id = f"MD_V3_{next_idx:03d}_{pillar_code}"
 
     for key in api_keys:
-        for model_name in ("gemini-2.5-flash", "gemini-2.5-flash-lite"):
+        for model_name in ("gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemini-2.5-flash", "gemini-2.5-flash-lite"):
             rejection_note = ""
             for attempt in range(1, 4):
                 prompt = f"""Eres el guionista principal de una página documental de ALTO RPM en Facebook orientada a audiencia adulta (25-54 años) en EE. UU. Hispano, México y España.
