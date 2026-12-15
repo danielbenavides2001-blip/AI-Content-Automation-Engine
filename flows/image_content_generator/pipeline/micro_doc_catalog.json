@@ -4900,5 +4900,48 @@
         "fb": "ice block"
       }
     ]
+  },
+  {
+    "id": "MD_108_ingenieria_extrema",
+    "pillar": "ingenieria_extrema",
+    "title": "La colosal máquina que come roca para abrir montañas 🚇⚙️",
+    "description": "Una gigantesca rueda de corte subterránea devora piedra sólida mientras avanza abriendo túneles kilométricos para trenes modernos. ¿Cómo soporta la presión extrema de toneladas de tierra sobre su estructura metálica sin colapsar?\n\n#IngenieríaExtrema #Tuneladora #Megaestructuras #Tecnología #Innovación",
+    "beats": [
+      {
+        "narration": "Una gigantesca rueda de acero gira lentamente devorando roca sólida en la oscuridad.",
+        "q": "tunnel boring machine cutter head",
+        "fb": "large metal machine underground"
+      },
+      {
+        "narration": "Cientos de rodillos dentados aplastan la piedra mientras la tuneladora avanza sin detenerse.",
+        "q": "heavy machinery crushing rocks underground",
+        "fb": "industrial machine working"
+      },
+      {
+        "narration": "Potentes pistones hidráulicos empujan la estructura completa apoyándose contra las paredes recién formadas.",
+        "q": "hydraulic pistons pushing metal structure",
+        "fb": "heavy industrial hydraulic press"
+      },
+      {
+        "narration": "Un flujo continuo de lodo absorbe los escombros triturados hacia la parte trasera.",
+        "q": "mud slurry pipeline industrial system",
+        "fb": "water flowing through pipe"
+      },
+      {
+        "narration": "Anillos de concreto prefabricado son colocados automáticamente para sellar el túnel herméticamente.",
+        "q": "concrete tunnel segments installation machine",
+        "fb": "construction site concrete rings"
+      },
+      {
+        "narration": "Sensores láser milimétricos guían el enorme cilindro metálico con precisión milimétrica bajo la montaña.",
+        "q": "laser scanner engineering measurement tunnel",
+        "fb": "modern technology lasers"
+      },
+      {
+        "narration": "Esta mole subterránea conecta continentes enteros atravesando cordilleras imposibles en tiempo récord.",
+        "q": "long dark train tunnel underground",
+        "fb": "dark tunnel interior"
+      }
+    ]
   }
 ]
