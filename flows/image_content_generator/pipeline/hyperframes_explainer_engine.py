@@ -758,7 +758,7 @@ def _build_captions_html(words: list[dict], total_dur: float) -> str:
 """
 
 
-def build_hyperframes_project(ep: dict, scene_durs: list[float], total_dur: float, word_events: list[dict], voice_wav: Path, fps: int = 30) -> Path:
+def build_hyperframes_project(ep: dict, scene_durs: list[float], total_dur: float, word_events: list[dict], voice_wav: Path, fps: int = 30, include_bgm: bool = False) -> Path:
     comp_dir = HF_PROJECT_DIR / "compositions"
     audio_dir = HF_PROJECT_DIR / "assets" / "audio"
     images_dir = HF_PROJECT_DIR / "assets" / "images"
@@ -782,7 +782,7 @@ def build_hyperframes_project(ep: dict, scene_durs: list[float], total_dur: floa
 
     shutil.copy2(voice_wav, audio_dir / "voice.wav")
 
-    bgm_tracks = list(BG_MUSIC_DIR.glob("*.mp3")) if BG_MUSIC_DIR.exists() else []
+    bgm_tracks = list(BG_MUSIC_DIR.glob("*.mp3")) if (include_bgm and BG_MUSIC_DIR.exists()) else []
     has_bgm = False
     if bgm_tracks:
         shutil.copy2(random.choice(bgm_tracks), audio_dir / "bgm.mp3")
@@ -910,7 +910,7 @@ def build_hyperframes_project(ep: dict, scene_durs: list[float], total_dur: floa
     return HF_PROJECT_DIR
 
 
-def produce_hyperframes_explainer(ep: dict, fps: int = 30, quality: str = "looks") -> Path:
+def produce_hyperframes_explainer(ep: dict, fps: int = 30, quality: str = "looks", include_bgm: bool = False) -> Path:
     t0 = time.time()
     work_dir = BASE_DIR / "scratch" / "hf_explainer" / ep["id"]
     if work_dir.exists():
@@ -922,7 +922,7 @@ def produce_hyperframes_explainer(ep: dict, fps: int = 30, quality: str = "looks
     scene_durs, total_dur, word_events = synthesize_explainer_audio(ep["scenes"], work_dir, voice_wav)
     Messenger.success(f"🎙️ Audio listo: {total_dur:.2f}s ({len(ep['scenes'])} escenas SVG, {len(word_events)} palabras)")
 
-    proj_dir = build_hyperframes_project(ep, scene_durs, total_dur, word_events, voice_wav, fps=fps)
+    proj_dir = build_hyperframes_project(ep, scene_durs, total_dur, word_events, voice_wav, fps=fps, include_bgm=include_bgm)
     hf_cmd = _resolve_hyperframes_cmd()
 
     Messenger.info("🔍 Ejecutando `hyperframes check --json`...")
@@ -960,6 +960,7 @@ def main():
     parser.add_argument("--episode-id", type=str, default="", help="Re-renderizar un episodio del catálogo")
     parser.add_argument("--fps", type=int, default=30, help="Frame rate (default 30, optional 60)")
     parser.add_argument("--quality", type=str, default="looks", help="HyperFrames quality: draft|looks|delivery")
+    parser.add_argument("--with-bgm", action="store_true", help="Incluir música de fondo (desactivada por defecto)")
     parser.add_argument("--upload", action="store_true", help="Publicar en Facebook Reels")
     args = parser.parse_args()
 
@@ -980,7 +981,7 @@ def main():
         catalog.append(ep)
         CATALOG_FILE.write_text(json.dumps(catalog, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    out_mp4 = produce_hyperframes_explainer(ep, fps=args.fps, quality=args.quality)
+    out_mp4 = produce_hyperframes_explainer(ep, fps=args.fps, quality=args.quality, include_bgm=args.with_bgm)
 
     if args.upload and out_mp4.exists():
         fb = FacebookTool(
