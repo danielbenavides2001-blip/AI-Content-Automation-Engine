@@ -1,0 +1,834 @@
+import asyncio
+import datetime
+import html
+import json
+import os
+import random
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+from typing import Optional
+
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parents[3]
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+load_dotenv(BASE_DIR / ".env")
+
+from tools.common.messenger import Messenger
+from tools.common.topic_validator import TopicValidator
+from tools.social_media.facebook import FacebookTool
+
+HF_PROJECT_DIR = BASE_DIR / "flows" / "image_content_generator" / "hyperframes_project"
+CATALOG_FILE = BASE_DIR / "flows" / "image_content_generator" / "pipeline" / "hyperframes_explainer_catalog.json"
+HISTORY_FILE = BASE_DIR / "flows" / "image_content_generator" / "out_short" / "automated_posts_history.csv"
+BG_MUSIC_DIR = BASE_DIR / "flows" / "image_content_generator" / "resources" / "bg_music"
+SFX_SWOOSH = BASE_DIR / "flows" / "image_content_generator" / "resources" / "sfx" / "swoosh.mp3"
+FONTS_DIR = BASE_DIR / "flows" / "curiosity_image_generator" / "resources" / "fonts"
+
+if os.getenv("GITHUB_ACTIONS") == "true" or os.getenv("CI") == "true":
+    OUT_DIR = BASE_DIR / "flows" / "image_content_generator" / "out_short" / "pre_rendered"
+else:
+    OUT_DIR = Path(r"C:\Users\Vanes\Downloads\Videos_Explainer_HyperFrames")
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+MOOD_PALETTES = {
+    "sleep_night": ("#1b1d36", "#373256", "#8b93f8"),
+    "cold_blue": ("#0d2842", "#1c547e", "#67d4ff"),
+    "skin_warm": ("#4a2f24", "#9e6b52", "#f6c19e"),
+    "medical_red": ("#40151d", "#872a3a", "#ff6b81"),
+    "sun_gold": ("#0f3868", "#d48b35", "#ffd166"),
+    "tech_navy": ("#0b162c", "#1c315e", "#38bdf8"),
+    "science_teal": ("#0e2d33", "#1b6b6e", "#5eead4"),
+    "finance_emerald": ("#0d291e", "#1b5e42", "#4ade80"),
+}
+
+EXPLAINER_PILLARS = [
+    ("cuerpo_salud_cotidiana", "Biología y salud cotidiana explicada visualmente (sueño, piel, ojos, café, dolores comunes, metabolismo, postura)"),
+    ("ingenieria_cotidiana", "Cómo funcionan por dentro máquinas y objetos cotidianos (microondas, frenos ABS, pantallas táctiles, aire acondicionado, baterías)"),
+    ("psicologia_cerebro", "Por qué tu cerebro actúa así en situaciones cotidianas (olvidar a qué entraste a un cuarto, déjà vu, percepción del tiempo, estrés)"),
+    ("fisica_naturaleza", "Fenómenos físicos cotidianos sorprendentes (por qué flota el hielo, cómo viaja el sonido, rayos, gravedad, luz solar)"),
+]
+
+
+def _resolve_hyperframes_cmd() -> list[str]:
+    plugin_cli = Path(r"C:\Users\Vanes\.gemini\config\skills\hyperframes\scripts\plugin-cli.mjs")
+    if plugin_cli.exists():
+        return ["node", str(plugin_cli)]
+    hf_bin = shutil.which("hyperframes.cmd") or shutil.which("hyperframes")
+    if hf_bin:
+        return [hf_bin]
+    return ["npx", "--yes", "hyperframes@0.10.46"]
+
+
+def _probe_duration(path: Path) -> float:
+    res = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+        capture_output=True, text=True, check=True,
+    )
+    return float(res.stdout.strip())
+
+
+def _clean_title(title: str) -> str:
+    t = re.sub(r"\[[^\]]*\]", "", title or "")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _sanitize_svg_fragment(frag: str) -> str:
+    if not frag or not isinstance(frag, str):
+        return ""
+    s = frag.strip()
+    # Strip markdown fences or outer <svg> wrappers if Gemini emitted them
+    s = re.sub(r"^```(?:svg|xml|html)?\s*|\s*```$", "", s, flags=re.S)
+    s = re.sub(r"</?svg[^>]*>", "", s, flags=re.I)
+    # Remove unsafe tags, SMIL animations, or inline event handlers
+    s = re.sub(r"<(script|foreignObject|iframe|object|embed|animate|animateTransform|set)[^>]*>.*?</\1>", "", s, flags=re.I | re.S)
+    s = re.sub(r"<(animate|animateTransform|set)[^>]*/?>", "", s, flags=re.I)
+    s = re.sub(r"\son[a-z]+\s*=\s*(['\"]).*?\1", "", s, flags=re.I | re.S)
+    s = re.sub(r"https?://[^\s'\")>]+", "", s, flags=re.I)
+    return s.strip()
+
+
+def _fallback_rich_svg(title_hint: str, accent: str) -> tuple[str, str, str, str]:
+    """Clean procedural fallback only if an SVG fragment fails validation."""
+    bg = f'<circle cx="450" cy="450" r="320" fill="{accent}" opacity="0.10"/><circle cx="450" cy="450" r="220" fill="none" stroke="{accent}" stroke-width="2" stroke-dasharray="10 14" opacity="0.35"/>'
+    hero = (
+        f'<defs><radialGradient id="fbGlow" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="55%" stop-color="{accent}" stop-opacity="0.95"/><stop offset="100%" stop-color="#0f172a" stop-opacity="0.95"/></radialGradient></defs>'
+        f'<ellipse cx="450" cy="690" rx="180" ry="28" fill="#000000" opacity="0.32"/>'
+        f'<circle cx="450" cy="440" r="190" fill="url(#fbGlow)" stroke="#ffffff" stroke-opacity="0.35" stroke-width="6"/>'
+        f'<ellipse cx="385" cy="370" rx="52" ry="26" transform="rotate(-25 385 370)" fill="#ffffff" opacity="0.38"/>'
+    )
+    d1 = f'<path d="M 320 440 Q 450 350 580 440 Q 450 530 320 440 Z" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.85"/>'
+    d2 = f'<circle cx="450" cy="440" r="34" fill="#ffffff" opacity="0.92"/>'
+    return bg, hero, d1, d2
+
+
+def _build_svg_batch(scenes: list[dict], ep_title: str, api_keys: list[str]) -> bool:
+    """Dedicated 2nd-pass Senior Vector Illustrator prompt so every scene gets rich curved SVG paths, gradients & specular shading."""
+    from google import genai
+    from google.genai import types
+    from concurrent.futures import ThreadPoolExecutor
+
+    def _illustrate_chunk(chunk_items: list[tuple[int, dict]]) -> dict[int, dict]:
+        brief_lines = []
+        for idx, sc in chunk_items:
+            brief_lines.append(
+                f'Scene {idx}: narration="{sc["narration"]}" | mood="{sc.get("mood","science_teal")}" | '
+                f'visual_concept="{sc.get("visual_brief", sc["narration"])}" | label="{sc.get("label","")}"'
+            )
+        chunk_prompt = f"""Eres un ilustrador vectorial 2D de élite (estilo Kurzgesagt / Vox / animación médica vertical).
+Dibuja ilustraciones SVG RICAS, DETALLADAS Y RECONOCIBLES dentro de `viewBox="0 0 900 900"` para cada escena de: "{ep_title}".
+
+REFERENCIA DE CALIDAD ESPERADA (NUNCA dibujes solo 2 rectángulos o círculos planos):
+- Para un ojo: párpados con curvas Bézier `<path d="M180,450 C310,300 590,300 720,450 ..."/>`, iris radial con `<radialGradient>`, líneas finas de textura radial en el iris, brillo blanco especular, ceja y pestañas individuales en `<path>`.
+- Para un cerebro / neurona / moléculas: lóbulos con pliegues `<path>`, receptores en forma de copa/llave encajando, gradientes cálidos/fríos y sombreado suave.
+- Para una taza / frasco / botella: cuerpo con `<linearGradient>` cilíndrico (luz lateral + sombra), reflejo vertical translúcido, elipse de sombra debajo en el piso, vapor con curvas suaves `<path>`.
+
+REGLAS TÉCNICAS ESTRICTAS DEL SVG:
+1. Cada escena DEBE usar prefijo único `s{{idx}}_` en todos los `<linearGradient id="s{{idx}}_...">` y `<radialGradient id="s{{idx}}_...">` para que no colisionen.
+2. En `svg_bg`: PROHIBIDO poner un `<rect>` opaco que corte el fondo como una caja cuadrada. Usa solo halos translúcidos, arcos orgánicos, cortes anatómicos curvos que salgan suavemente, o líneas sutiles (`opacity <= 0.35`).
+3. En `svg_hero`: mínimo **10 a 22 elementos SVG detallados** (`<path>`, `<ellipse>`, `<circle>`, `<rect rx="...">`) con gradientes, reflejos especulares, trazos redondeados (`stroke-linecap="round"`) y sombra suave debajo del objeto principal, bien centrado en `(450, 450)` ocupando aprox. `x=150..750, y=150..750`.
+4. En `svg_detail_1` y `svg_detail_2`: elementos dinámicos que ilustran la acción descrita (moléculas encajando, rayos, flechas curvas elegantes, ondas, vapor, reloj marcando horas), nunca cuadros genéricos.
+5. Cero `<script>`, cero URLs externas, cero texto largo dentro del SVG (máximo etiquetas breves de 1 palabra en envases como `CAFÉ` o `FPS 50` si aplica).
+
+Escenas a ilustrar:
+{chr(10).join(brief_lines)}
+
+Devuelve ÚNICAMENTE un JSON válido con formato:
+{{
+  "art": [
+    {{
+      "scene_index": 0,
+      "svg_bg": "<g>...</g>",
+      "svg_hero": "<defs>...</defs><g>...</g>",
+      "svg_detail_1": "<g>...</g>",
+      "svg_detail_2": "<g>...</g>"
+    }}
+  ]
+}}"""
+        for key in api_keys:
+            for model_name in ("gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemini-2.5-flash"):
+                try:
+                    client = genai.Client(api_key=key)
+                    resp = client.models.generate_content(
+                        model=model_name,
+                        contents=chunk_prompt,
+                        config=types.GenerateContentConfig(
+                            response_mime_type="application/json",
+                            temperature=0.72,
+                        ),
+                    )
+                    raw = (resp.text or "").strip()
+                    if raw.startswith("```"):
+                        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.S)
+                    parsed = json.loads(raw)
+                    out: dict[int, dict] = {}
+                    for item in parsed.get("art", []):
+                        si = int(item.get("scene_index", -1))
+                        if si >= 0 and _sanitize_svg_fragment(item.get("svg_hero", "")):
+                            out[si] = item
+                    if len(out) == len(chunk_items):
+                        return out
+                except Exception as e:
+                    Messenger.warning(f"SVG illustrator ({model_name}) reintento: {e}")
+        return {}
+
+    indexed = list(enumerate(scenes))
+    chunks = [indexed[i:i+3] for i in range(0, len(indexed), 3)]
+    merged: dict[int, dict] = {}
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for res in pool.map(_illustrate_chunk, chunks):
+            merged.update(res)
+
+    for idx, sc in enumerate(scenes):
+        art = merged.get(idx)
+        if art:
+            sc["svg_bg"] = art.get("svg_bg", "")
+            sc["svg_hero"] = art.get("svg_hero", "")
+            sc["svg_detail_1"] = art.get("svg_detail_1", "")
+            sc["svg_detail_2"] = art.get("svg_detail_2", "")
+    return len(merged) >= max(1, len(scenes) // 2)
+
+
+def generate_explainer_episode(past_titles: list[str], topic_hint: str = "") -> Optional[dict]:
+    """2-stage Gemini pipeline: (1) High-retention script & literal visual storyboard -> (2) Detailed 2D SVG vector art per scene."""
+    api_keys = [k.strip() for k in (os.getenv("GEMINI_API_KEY", ""), os.getenv("GEMINI_API_KEY_2", ""), os.getenv("GEMINI_API_KEY_3", "")) if k.strip()]
+    if not api_keys:
+        return None
+    try:
+        from google import genai
+        from google.genai import types
+    except Exception as e:
+        Messenger.warning(f"google-genai no disponible: {e}")
+        return None
+
+    pillar_code, pillar_desc = random.choice(EXPLAINER_PILLARS)
+    clean_past = TopicValidator.clean_past_titles(past_titles)
+    recent_str = "\n".join(f"- {t}" for t in clean_past[-50:]) or "- Ninguno"
+    topic_directive = f"TEMA OBLIGATORIO SOLICITADO: {topic_hint}" if topic_hint else f"Pilar temático de hoy: {pillar_desc}"
+
+    prompt = f"""Eres el guionista y director visual de una cuenta viral educativa en español (estilo Zach D. Films / Kurzgesagt / Vox vertical 9:16).
+Tu especialidad: **LO QUE SE NARRA SE MUESTRA** de forma literal, clara y sorprendente.
+
+{topic_directive}
+
+PROHIBIDO repetir o parecerse a estos temas recientes:
+{recent_str}
+
+Devuelve ÚNICAMENTE un JSON válido con esta estructura exacta:
+{{
+  "title": "Pregunta o gancho viral directo (máximo 70 caracteres, 1-2 emojis al final)",
+  "description": "Explicación breve en 2 líneas + pregunta directa para debate en comentarios + 5 hashtags",
+  "hook_badge": "PALABRA CLAVE CORTA (2-3 PALABRAS)",
+  "scenes": [
+    {{
+      "narration": "Frase hablada natural en español neutro (11 a 16 palabras). Escena 1 abre con paradoja/pregunta directa; última cierra con pregunta al espectador.",
+      "mood": "sleep_night | cold_blue | skin_warm | medical_red | sun_gold | tech_navy | science_teal | finance_emerald",
+      "label": "ETIQUETA CORTA EN MAYÚSCULAS (0 a 3 palabras, ej: '2 HORAS', 'ADENOSINA', o '')",
+      "particles_style": "bubbles | sparks | waves | dots | rings",
+      "visual_brief": "Descripción detallada en 2 líneas de la ilustración 2D literal que debe dibujarse: objeto principal, partes anatómicas/mecánicas concretas, colores y qué aparece en la segunda mitad."
+    }}
+  ]
+}}
+
+REGLAS ESTRICTAS:
+1. Exactamente **8 a 10 escenas** (~115 a 140 palabras totales -> ~45 a 55 segundos, NUNCA >58s).
+2. Regla de oro: cada `visual_brief` debe describir objetos/mecanismos concretos y coherentes visualmente con `narration` (ej. si habla de cafeína bloqueando receptores del cerebro, describe una neurona/receptor en forma de cerradura donde encaja una molécula dorada de cafeína bloqueando bolitas azules de adenosina).
+3. Escribe los números en palabras en `narration` (ej. "dos horas", "cincuenta") para pronunciación neural natural.
+"""
+
+    for key in api_keys:
+        for model_name in ("gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemini-2.5-flash"):
+            for attempt in range(1, 3):
+                try:
+                    client = genai.Client(api_key=key)
+                    resp = client.models.generate_content(
+                        model=model_name,
+                        contents=prompt,
+                        config=types.GenerateContentConfig(
+                            response_mime_type="application/json",
+                            temperature=0.82,
+                        ),
+                    )
+                    raw = (resp.text or "").strip()
+                    if raw.startswith("```"):
+                        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.S)
+                    data = json.loads(raw)
+                    scenes = data.get("scenes") or []
+                    if not (isinstance(data, dict) and data.get("title") and 7 <= len(scenes) <= 12):
+                        continue
+                    data["title"] = _clean_title(data["title"])
+                    data["pillar"] = pillar_code
+                    data["id"] = f"HF_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}_{pillar_code[:8]}"
+                    Messenger.info("🎨 Fase 2: generando ilustraciones SVG detalladas por escena...")
+                    _build_svg_batch(scenes, data["title"], api_keys)
+                    return data
+                except Exception as e:
+                    Messenger.warning(f"Gemini ({model_name} intento {attempt}) falló: {e}")
+    return None
+
+
+async def _edge_tts_words(text: str, out_mp3: Path, voice: str = "es-US-AlonsoNeural", rate: str = "+10%", pitch: str = "-2Hz") -> list[dict]:
+    import edge_tts
+    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
+    words: list[dict] = []
+    with open(out_mp3, "wb") as f:
+        async for chunk in comm.stream():
+            if chunk.get("type") == "audio":
+                f.write(chunk["data"])
+            elif chunk.get("type") == "WordBoundary":
+                tok = str(chunk.get("text", "")).strip(".,;:!?¿¡\"'()—-")
+                if tok:
+                    ws = float(chunk["offset"]) / 1e7
+                    wd = float(chunk["duration"]) / 1e7
+                    words.append({"word": tok, "start": ws, "end": ws + max(0.06, wd)})
+    return words
+
+
+def synthesize_explainer_audio(scenes: list[dict], work_dir: Path, out_voice_wav: Path) -> tuple[list[float], float, list[dict]]:
+    """Synthesizes each scene narration via Edge-TTS, trims dead air, and returns scene durations + exact word timings."""
+    clean_wavs: list[Path] = []
+    scene_durs: list[float] = []
+    all_words: list[dict] = []
+    cursor = 0.0
+
+    for idx, sc in enumerate(scenes):
+        raw_mp3 = work_dir / f"sc_{idx+1:02d}_raw.mp3"
+        clean_wav = work_dir / f"sc_{idx+1:02d}_clean.wav"
+        text = sc["narration"].strip()
+        raw_words: list[dict] = []
+        ok = False
+        for voice in ("es-US-AlonsoNeural", "es-MX-JorgeNeural"):
+            for _ in range(2):
+                try:
+                    raw_words = asyncio.run(_edge_tts_words(text, raw_mp3, voice=voice, rate="+10%", pitch="-2Hz"))
+                    if raw_mp3.exists() and raw_mp3.stat().st_size > 1000:
+                        ok = True
+                        break
+                except Exception:
+                    time.sleep(0.8)
+            if ok:
+                break
+
+        pad = 0.16 if idx < len(scenes) - 1 else 0.40
+        trim_start = max(0.0, raw_words[0]["start"] - 0.02) if raw_words else 0.0
+        trim_end = (raw_words[-1]["end"] + 0.04) if raw_words else None
+        atrim = f"atrim=start={trim_start:.3f}:end={trim_end:.3f}," if trim_end else f"atrim=start={trim_start:.3f},"
+        af = f"{atrim}asetpts=PTS-STARTPTS,equalizer=f=130:width_type=o:width=2:g=2.0,afade=t=in:st=0:d=0.01,apad=pad_dur={pad:.2f}"
+        try:
+            subprocess.run([
+                "ffmpeg", "-y", "-i", str(raw_mp3), "-af", af,
+                "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(clean_wav),
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            dur = _probe_duration(clean_wav)
+        except Exception:
+            trim_start = 0.0
+            subprocess.run([
+                "ffmpeg", "-y", "-i", str(raw_mp3), "-af", f"apad=pad_dur={pad:.2f}",
+                "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(clean_wav),
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            dur = _probe_duration(clean_wav)
+
+        if raw_words:
+            for rw in raw_words:
+                ws = max(0.0, rw["start"] - trim_start)
+                we = min(dur - 0.03, max(ws + 0.06, rw["end"] - trim_start))
+                all_words.append({"word": rw["word"], "start": cursor + ws, "end": cursor + we})
+        else:
+            toks = [t.strip(".,;:!?¿¡") for t in text.split() if t.strip(".,;:!?¿¡")]
+            span = max(0.3, dur - pad)
+            step = span / max(1, len(toks))
+            for k, tok in enumerate(toks):
+                all_words.append({"word": tok, "start": cursor + k * step, "end": cursor + (k + 1) * step})
+
+        scene_durs.append(dur)
+        clean_wavs.append(clean_wav)
+        cursor += dur
+
+    concat_txt = work_dir / "voice_concat.txt"
+    concat_txt.write_text("\n".join(f"file '{w.resolve().as_posix()}'" for w in clean_wavs) + "\n", encoding="utf-8")
+    raw_voice = work_dir / "voice_raw.wav"
+    subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c:a", "pcm_s16le", str(raw_voice)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run(["ffmpeg", "-y", "-i", str(raw_voice), "-af", "loudnorm=I=-14:TP=-1.5:LRA=8", "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(out_voice_wav)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    total_dur = _probe_duration(out_voice_wav)
+    return scene_durs, total_dur, all_words
+
+
+def _particles_svg(style: str, accent: str, idx: int) -> str:
+    rng = random.Random(1000 + idx)
+    elems: list[str] = []
+    for k in range(10):
+        cx = rng.randint(80, 820)
+        cy = rng.randint(100, 820)
+        r = rng.randint(6, 22)
+        op = round(rng.uniform(0.18, 0.45), 2)
+        if style == "waves":
+            elems.append(f'<circle class="p-item" cx="{cx}" cy="{cy}" r="{r*2}" fill="none" stroke="{accent}" stroke-width="3" opacity="{op}"/>')
+        elif style == "sparks":
+            elems.append(f'<polygon class="p-item" points="{cx},{cy-r} {cx+r//2},{cy} {cx},{cy+r} {cx-r//2},{cy}" fill="{accent}" opacity="{op}"/>')
+        else:
+            elems.append(f'<circle class="p-item" cx="{cx}" cy="{cy}" r="{r}" fill="{accent}" opacity="{op}"/>')
+    return "\n        ".join(elems)
+
+
+def _build_scene_html(sc_id: str, sc: dict, dur: float, idx: int, is_first: bool, hook_badge: str) -> str:
+    c_dark, c_mid, c_accent = MOOD_PALETTES.get(sc.get("mood", "science_teal"), MOOD_PALETTES["science_teal"])
+    svg_bg = _sanitize_svg_fragment(sc.get("svg_bg", ""))
+    svg_hero = _sanitize_svg_fragment(sc.get("svg_hero", ""))
+    if not svg_hero:
+        svg_bg, svg_hero, svg_d1, svg_d2 = _fallback_rich_svg("", c_accent)
+    svg_d1 = _sanitize_svg_fragment(sc.get("svg_detail_1", ""))
+    svg_d2 = _sanitize_svg_fragment(sc.get("svg_detail_2", ""))
+    particles = _particles_svg(sc.get("particles_style", "bubbles"), c_accent, idx)
+    label_txt = html.escape(str(sc.get("label") or "").strip().upper())
+
+    t_d1 = round(min(dur * 0.28, max(0.35, dur - 0.8)), 3)
+    t_d2 = round(min(dur * 0.56, max(0.65, dur - 0.5)), 3)
+    t_end = round(max(0.2, dur - 0.05), 3)
+
+    badge_html = ""
+    if is_first and hook_badge:
+        badge_html = f'<div class="hook-pill"><span class="hook-dot"></span>{html.escape(hook_badge.upper())}</div>'
+
+    label_html = ""
+    if label_txt:
+        label_html = f'<div class="diag-label">{label_txt}</div>'
+
+    return f"""<template>
+  <style>
+    #root {{
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 56%, {c_mid} 0%, {c_dark} 74%, #080b14 100%);
+      font-family: 'Montserrat', sans-serif;
+    }}
+    .{sc_id}-ambient {{
+      position: absolute;
+      inset: -120px;
+      background: radial-gradient(circle at 50% 55%, {c_accent}33 0%, transparent 58%);
+      pointer-events: none;
+    }}
+    .{sc_id}-stage {{
+      position: absolute;
+      left: 90px;
+      top: 520px;
+      width: 900px;
+      height: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }}
+    .{sc_id}-svg {{
+      width: 900px;
+      height: 900px;
+      overflow: visible;
+      filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.45));
+    }}
+    .hook-pill {{
+      position: absolute;
+      left: 50%;
+      top: 120px;
+      margin-left: -240px;
+      width: 480px;
+      text-align: center;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: rgba(15, 20, 35, 0.78);
+      border: 2px solid {c_accent};
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }}
+    .hook-dot {{
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: {c_accent};
+    }}
+    .diag-label {{
+      position: absolute;
+      left: 50%;
+      top: 1480px;
+      margin-left: -260px;
+      width: 520px;
+      text-align: center;
+      padding: 18px 34px;
+      border-radius: 26px;
+      background: rgba(12, 16, 28, 0.86);
+      border: 3px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    }}
+  </style>
+  <div id="root" data-composition-id="{sc_id}" data-width="1080" data-height="1920">
+    <div id="{sc_id}-ambient" class="{sc_id}-ambient"></div>
+    {badge_html}
+    <div id="{sc_id}-stage" class="{sc_id}-stage" data-layout-allow-overflow>
+      <svg class="{sc_id}-svg" viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg">
+        <g id="{sc_id}-bg">{svg_bg}</g>
+        <g id="{sc_id}-particles">{particles}</g>
+        <g id="{sc_id}-hero">{svg_hero}</g>
+        <g id="{sc_id}-d1">{svg_d1}</g>
+        <g id="{sc_id}-d2">{svg_d2}</g>
+      </svg>
+    </div>
+    {label_html}
+  </div>
+  <script>
+    const tl = gsap.timeline({{ paused: true }});
+    tl.fromTo("#{sc_id}-ambient", {{ scale: 0.92, opacity: 0.65 }}, {{ scale: 1.12, opacity: 1.0, duration: {t_end}, ease: "sine.inOut" }}, 0);
+    tl.fromTo("#{sc_id}-hero", {{ scale: 0.88, y: 24, opacity: 0, transformOrigin: "450px 450px" }}, {{ scale: 1.0, y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }}, 0);
+    tl.fromTo("#{sc_id}-stage", {{ scale: 0.98, y: 8 }}, {{ scale: 1.03, y: -10, duration: {t_end}, ease: "none" }}, 0);
+    tl.fromTo("#{sc_id}-particles .p-item", {{ y: 18, scale: 0.85, transformOrigin: "center center" }}, {{ y: -26, scale: 1.15, duration: {t_end}, ease: "sine.inOut", stagger: 0.04 }}, 0);
+    tl.fromTo("#{sc_id}-d1", {{ opacity: 0, scale: 0.82, transformOrigin: "450px 450px" }}, {{ opacity: 1, scale: 1.0, duration: 0.32, ease: "power3.out" }}, {t_d1});
+    tl.fromTo("#{sc_id}-d2", {{ opacity: 0, y: 22, scale: 0.88, transformOrigin: "450px 450px" }}, {{ opacity: 1, y: 0, scale: 1.0, duration: 0.32, ease: "back.out(1.3)" }}, {t_d2});
+    {"tl.fromTo('.diag-label', { opacity: 0, y: 20, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: 'back.out(1.4)' }, 0.12);" if label_txt else ""}
+    {"tl.fromTo('.hook-pill', { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power3.out' }, 0);" if badge_html else ""}
+    window.__timelines["{sc_id}"] = tl;
+    tl.seek(0);
+  </script>
+</template>
+"""
+
+
+def _group_words_into_phrases(words: list[dict], total_dur: float) -> list[dict]:
+    phrases: list[dict] = []
+    i = 0
+    while i < len(words):
+        chunk = [words[i]]
+        char_len = len(words[i]["word"])
+        i += 1
+        while i < len(words) and len(chunk) < 4:
+            nxt = words[i]
+            if (nxt["start"] - chunk[-1]["end"]) > 0.28:
+                break
+            if char_len + 1 + len(nxt["word"]) > 23 and len(chunk) >= 2:
+                break
+            chunk.append(nxt)
+            char_len += 1 + len(nxt["word"])
+            i += 1
+        p_start = chunk[0]["start"]
+        next_start = words[i]["start"] if i < len(words) else min(total_dur, chunk[-1]["end"] + 0.30)
+        p_end = min(total_dur, min(next_start, max(chunk[-1]["end"] + 0.14, p_start + 0.32)))
+        if p_end > p_start + 0.05:
+            phrases.append({"start": p_start, "end": p_end, "words": chunk})
+    return phrases
+
+
+def _build_captions_html(words: list[dict], total_dur: float) -> str:
+    phrases = _group_words_into_phrases(words, total_dur)
+    clips_html: list[str] = []
+    tweens_js: list[str] = []
+
+    for p_idx, ph in enumerate(phrases):
+        p_start = round(ph["start"], 3)
+        p_dur = round(max(0.12, ph["end"] - ph["start"]), 3)
+        cid = f"cap-{p_idx+1:03d}"
+        spans: list[str] = []
+        for w_idx, w in enumerate(ph["words"]):
+            wid = f"cw-{p_idx+1:03d}-{w_idx+1:02d}"
+            spans.append(f'<span id="{wid}" class="cw">{html.escape(w["word"])}</span>')
+            ws = round(max(p_start, w["start"]), 3)
+            wd = round(max(0.06, min(ph["end"], w["end"]) - ws), 3)
+            tweens_js.append(
+                f'tl.fromTo("#{wid}", {{ color: "rgba(255,255,255,0.62)", scale: 1.0 }}, '
+                f'{{ color: "#FFFFFF", scale: 1.03, textShadow: "0 0 22px rgba(234,141,240,0.85), 0 4px 14px rgba(0,0,0,0.7)", duration: 0.06, ease: "power2.out" }}, {ws});'
+            )
+            tweens_js.append(
+                f'tl.to("#{wid}", {{ color: "#FFFFFF", scale: 1.0, textShadow: "0 4px 12px rgba(0,0,0,0.55)", duration: 0.06 }}, {round(ws + wd, 3)});'
+            )
+        clips_html.append(
+            f'<div id="{cid}" class="clip cap-box" data-start="{p_start}" data-duration="{p_dur}" data-track-index="0">'
+            f'<div class="cap-inner">{" ".join(spans)}</div></div>'
+        )
+        tweens_js.append(
+            f'tl.fromTo("#{cid} .cap-inner", {{ y: 10, opacity: 0.85 }}, {{ y: 0, opacity: 1, duration: 0.12, ease: "power3.out" }}, {p_start});'
+        )
+
+    return f"""<template>
+  <style>
+    #root {{
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: 'Montserrat', sans-serif;
+    }}
+    .cap-box {{
+      position: absolute;
+      left: 110px;
+      top: 235px;
+      width: 860px;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }}
+    .cap-inner {{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px 22px;
+      line-height: 1.18;
+    }}
+    .cw {{
+      display: inline-block;
+      font-size: 56px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.60);
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+      letter-spacing: -0.01em;
+    }}
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    {"".join(clips_html)}
+  </div>
+  <script>
+    const tl = gsap.timeline({{ paused: true }});
+    {chr(10).join("    " + ln for ln in tweens_js)}
+    window.__timelines["captions"] = tl;
+    tl.seek(0);
+  </script>
+</template>
+"""
+
+
+def build_hyperframes_project(ep: dict, scene_durs: list[float], total_dur: float, word_events: list[dict], voice_wav: Path, fps: int = 30) -> Path:
+    comp_dir = HF_PROJECT_DIR / "compositions"
+    audio_dir = HF_PROJECT_DIR / "assets" / "audio"
+    fonts_dir = HF_PROJECT_DIR / "assets" / "fonts"
+    if comp_dir.exists():
+        shutil.rmtree(comp_dir)
+    if audio_dir.exists():
+        shutil.rmtree(audio_dir)
+    comp_dir.mkdir(parents=True, exist_ok=True)
+    audio_dir.mkdir(parents=True, exist_ok=True)
+    fonts_dir.mkdir(parents=True, exist_ok=True)
+
+    # Copy local Montserrat fonts so offline/cloud builds never depend on network
+    for fname in ("Montserrat-Bold.ttf", "Montserrat-Medium.ttf"):
+        src_f = FONTS_DIR / fname
+        if src_f.exists():
+            shutil.copy2(src_f, fonts_dir / fname)
+
+    shutil.copy2(voice_wav, audio_dir / "voice.wav")
+
+    bgm_tracks = list(BG_MUSIC_DIR.glob("*.mp3")) if BG_MUSIC_DIR.exists() else []
+    has_bgm = False
+    if bgm_tracks:
+        shutil.copy2(random.choice(bgm_tracks), audio_dir / "bgm.mp3")
+        has_bgm = True
+
+    has_sfx = False
+    if SFX_SWOOSH.exists():
+        shutil.copy2(SFX_SWOOSH, audio_dir / "swoosh.mp3")
+        has_sfx = True
+
+    hosts_html: list[str] = []
+    sfx_html: list[str] = []
+    cursor = 0.0
+    hook_badge = ep.get("hook_badge") or "CIENCIA VISUAL"
+
+    for idx, (sc, dur) in enumerate(zip(ep["scenes"], scene_durs)):
+        sc_id = f"scene-{idx+1:02d}"
+        sc_start = round(cursor, 3)
+        sc_dur = round(dur, 3)
+        (comp_dir / f"{sc_id}.html").write_text(
+            _build_scene_html(sc_id, sc, dur, idx, idx == 0, hook_badge),
+            encoding="utf-8",
+        )
+        hosts_html.append(
+            f'      <div id="{sc_id}" data-composition-id="{sc_id}" data-composition-src="compositions/{sc_id}.html" '
+            f'data-start="{sc_start}" data-duration="{sc_dur}" data-track-index="0" data-track-kind="graphics" '
+            f'data-width="1080" data-height="1920"></div>'
+        )
+        if has_sfx and idx in (0, len(ep["scenes"]) // 2):
+            sfx_html.append(
+                f'      <audio id="sfx-{idx+1:02d}" src="assets/audio/swoosh.mp3" class="clip" '
+                f'data-start="{sc_start}" data-duration="0.48" data-volume="0.24" data-track-index="3"></audio>'
+            )
+        cursor += dur
+
+    (comp_dir / "captions.html").write_text(
+        _build_captions_html(word_events, total_dur),
+        encoding="utf-8",
+    )
+
+    total_r = round(total_dur, 3)
+    bgm_tag = (
+        f'      <audio id="bgm" src="assets/audio/bgm.mp3" class="clip" data-start="0" '
+        f'data-duration="{total_r}" data-volume="0.16" data-fade-in="0.4" data-fade-out="0.8" data-track-index="4"></audio>'
+        if has_bgm else ""
+    )
+
+    index_html = f"""<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {{
+        font-family: 'Montserrat';
+        src: url('assets/fonts/Montserrat-Bold.ttf') format('truetype');
+        font-weight: 700 900;
+        font-style: normal;
+      }}
+      @font-face {{
+        font-family: 'Montserrat';
+        src: url('assets/fonts/Montserrat-Medium.ttf') format('truetype');
+        font-weight: 400 600;
+        font-style: normal;
+      }}
+      * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+      html, body {{
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #080b14;
+        font-family: 'Montserrat', sans-serif;
+      }}
+      #root {{
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+      }}
+      #progress-wrap {{
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 10px;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.14);
+        overflow: hidden;
+      }}
+      #progress-bar {{
+        width: 1080px;
+        height: 10px;
+        background: linear-gradient(90deg, #38bdf8, #ea8df0);
+        transform-origin: left center;
+      }}
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{total_r}" data-width="1080" data-height="1920" data-fps="{fps}">
+{chr(10).join(hosts_html)}
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{total_r}" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 25;"></div>
+      <div id="progress-wrap" class="clip" data-start="0" data-duration="{total_r}" data-track-index="2" data-layout-ignore>
+        <div id="progress-bar"></div>
+      </div>
+      <audio id="voice" src="assets/audio/voice.wav" class="clip" data-start="0" data-duration="{total_r}" data-volume="1" data-track-index="2"></audio>
+{bgm_tag}
+{chr(10).join(sfx_html)}
+    </div>
+    <script>
+      const tl = gsap.timeline({{ paused: true }});
+      tl.fromTo("#progress-bar", {{ scaleX: 0.01 }}, {{ scaleX: 1, duration: {round(max(0.2, total_dur - 0.04), 3)}, ease: "none" }}, 0);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+"""
+    (HF_PROJECT_DIR / "index.html").write_text(index_html, encoding="utf-8")
+    return HF_PROJECT_DIR
+
+
+def produce_hyperframes_explainer(ep: dict, fps: int = 30, quality: str = "looks") -> Path:
+    t0 = time.time()
+    work_dir = BASE_DIR / "scratch" / "hf_explainer" / ep["id"]
+    if work_dir.exists():
+        shutil.rmtree(work_dir, ignore_errors=True)
+    work_dir.mkdir(parents=True, exist_ok=True)
+
+    Messenger.info(f"\n🎨 [HYPERFRAMES 2D EXPLAINER] Produciendo: {ep['id']} — {ep['title']}")
+    voice_wav = work_dir / "voice_master.wav"
+    scene_durs, total_dur, word_events = synthesize_explainer_audio(ep["scenes"], work_dir, voice_wav)
+    Messenger.success(f"🎙️ Audio listo: {total_dur:.2f}s ({len(ep['scenes'])} escenas SVG, {len(word_events)} palabras)")
+
+    proj_dir = build_hyperframes_project(ep, scene_durs, total_dur, word_events, voice_wav, fps=fps)
+    hf_cmd = _resolve_hyperframes_cmd()
+
+    Messenger.info("🔍 Ejecutando `hyperframes check --json`...")
+    chk = subprocess.run([*hf_cmd, "check", "--json"], cwd=str(proj_dir), capture_output=True, text=True)
+    if chk.returncode != 0:
+        Messenger.warning(f"⚠️ Check reportó hallazgos:\n{chk.stdout[:800]}\n{chk.stderr[:400]}")
+
+    out_mp4 = OUT_DIR / f"{ep['id']}.mp4"
+    Messenger.info(f"🎬 Renderizando con HyperFrames ({fps} fps, quality={quality})...")
+    subprocess.run(
+        [*hf_cmd, "render", "--fps", str(fps), "--quality", quality, "--low-memory-mode", "-o", str(out_mp4)],
+        cwd=str(proj_dir),
+        check=True,
+    )
+    sz = out_mp4.stat().st_size / (1024 * 1024)
+    Messenger.success(f"🎉 HYPERFRAMES EXPLAINER LISTO: {out_mp4.name} ({sz:.1f} MB, {total_dur:.2f}s) en {time.time()-t0:.1f}s")
+    return out_mp4
+
+
+def _load_past_titles() -> list[str]:
+    titles: list[str] = []
+    if HISTORY_FILE.exists():
+        for line in HISTORY_FILE.read_text(encoding="utf-8", errors="ignore").splitlines()[1:]:
+            parts = line.strip().split(",")
+            if len(parts) >= 3:
+                titles.append(_clean_title(",".join(parts[2:])))
+    return titles
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description="2D Vector Explainer Engine via HyperFrames (PC-free Cloud Automation)")
+    parser.add_argument("--topic", type=str, default="", help="Tema específico para generar")
+    parser.add_argument("--episode-id", type=str, default="", help="Re-renderizar un episodio del catálogo")
+    parser.add_argument("--fps", type=int, default=30, help="Frame rate (default 30, optional 60)")
+    parser.add_argument("--quality", type=str, default="looks", help="HyperFrames quality: draft|looks|delivery")
+    parser.add_argument("--upload", action="store_true", help="Publicar en Facebook Reels")
+    args = parser.parse_args()
+
+    catalog = json.loads(CATALOG_FILE.read_text(encoding="utf-8")) if CATALOG_FILE.exists() else []
+    ep = None
+    if args.episode_id:
+        ep = next((e for e in catalog if e["id"] == args.episode_id), None)
+
+    if not ep:
+        past = _load_past_titles() + [e.get("title", "") for e in catalog]
+        Messenger.info("🧠 Generando guión + diagramas 2D SVG animados con Gemini...")
+        ep = generate_explainer_episode(past, topic_hint=args.topic.strip())
+        if not ep:
+            Messenger.error("❌ No se pudo generar el guión/diagramas 2D con Gemini.")
+            sys.exit(1)
+        catalog.append(ep)
+        CATALOG_FILE.write_text(json.dumps(catalog, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    out_mp4 = produce_hyperframes_explainer(ep, fps=args.fps, quality=args.quality)
+
+    if args.upload and out_mp4.exists():
+        fb = FacebookTool(
+            page_id=os.getenv("FACEBOOK_PAGE_ID", "").strip(),
+            access_token=os.getenv("FACEBOOK_PAGE_ACCESS_TOKEN", "").strip(),
+        )
+        res_id = fb.upload_reel(file_path=out_mp4, title=ep["title"], description=ep.get("description", ""))
+        Messenger.success(f"🎉 HyperFrames Explainer publicado en Facebook! Video ID: {res_id}")
+        today = datetime.date.today().isoformat()
+        with open(HISTORY_FILE, "a", encoding="utf-8") as hf:
+            hf.write(f"{today},video,{ep['title'].replace(',', ' - ')}\n")
+
+
+if __name__ == "__main__":
+    main()

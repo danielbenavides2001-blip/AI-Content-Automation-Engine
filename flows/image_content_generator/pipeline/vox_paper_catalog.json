@@ -30,8 +30,18 @@
         "headline": "La densidad de litio en Atacama duplica la de otros salares.",
         "chartTitle": "Concentración relativa de litio en salmuera",
         "bars": [
-          {"label": "Promedio global", "value": 420, "unit": " mg/L", "highlight": false},
-          {"label": "Atacama (Chile)", "value": 1500, "unit": " mg/L", "highlight": true}
+          {
+            "label": "Promedio global",
+            "value": 420,
+            "unit": " mg/L",
+            "highlight": false
+          },
+          {
+            "label": "Atacama (Chile)",
+            "value": 1500,
+            "unit": " mg/L",
+            "highlight": true
+          }
         ],
         "narration": "Mientras otros yacimientos rondan cuatrocientos miligramos por litro, este salar supera los mil quinientos.",
         "q": "turquoise evaporation pond industrial salt",
@@ -93,8 +103,18 @@
         "headline": "Cada tránsito usa millones de litros de agua dulce por gravedad.",
         "chartTitle": "Agua movida por cada buque que cruza",
         "bars": [
-          {"label": "Piscina olímpica", "value": 2.5, "unit": "M L", "highlight": false},
-          {"label": "1 cruce de esclusa", "value": 200, "unit": "M L", "highlight": true}
+          {
+            "label": "Piscina olímpica",
+            "value": 2.5,
+            "unit": "M L",
+            "highlight": false
+          },
+          {
+            "label": "1 cruce de esclusa",
+            "value": 200,
+            "unit": "M L",
+            "highlight": true
+          }
         ],
         "narration": "Para lograrlo, el sistema mueve doscientos millones de litros de agua dulce en cada cruce sin bombas eléctricas.",
         "q": "water rushing dam floodgate torrent",
@@ -177,8 +197,18 @@
         "headline": "No corre rápido: se filtra por arena y rocas porosas.",
         "chartTitle": "Comparación de velocidad del agua",
         "bars": [
-          {"label": "Río subterráneo", "value": 1, "unit": " mm/s", "highlight": true},
-          {"label": "Río en superficie", "value": 2000, "unit": " mm/s", "highlight": false}
+          {
+            "label": "Río subterráneo",
+            "value": 1,
+            "unit": " mm/s",
+            "highlight": true
+          },
+          {
+            "label": "Río en superficie",
+            "value": 2000,
+            "unit": " mm/s",
+            "highlight": false
+          }
         ],
         "narration": "No es un túnel hueco sino una autopista de arena porosa donde el agua avanza apenas un milímetro por segundo.",
         "q": "water seeping porous sandstone rock macro",
@@ -249,8 +279,18 @@
         "headline": "La altura cambia según la estación del año en París.",
         "chartTitle": "Variación vertical medida en la antena",
         "bars": [
-          {"label": "Invierno (-5 °C)", "value": 329.85, "unit": " m", "highlight": false},
-          {"label": "Verano (+38 °C)", "value": 330.0, "unit": " m", "highlight": true}
+          {
+            "label": "Invierno (-5 °C)",
+            "value": 329.85,
+            "unit": " m",
+            "highlight": false
+          },
+          {
+            "label": "Verano (+38 °C)",
+            "value": 330.0,
+            "unit": " m",
+            "highlight": true
+          }
         ],
         "narration": "Además de crecer hacia arriba, la cara iluminada por el sol se dilata más rápido e inclina la punta hacia la sombra.",
         "q": "paris cityscape golden hour shadow",
@@ -299,8 +339,18 @@
         "headline": "Por debajo de doscientos metros casi no existe oxígeno.",
         "chartTitle": "Porcentaje de agua sin oxígeno",
         "bars": [
-          {"label": "Océano normal", "value": 2, "unit": "%", "highlight": false},
-          {"label": "Mar Negro profundo", "value": 90, "unit": "%", "highlight": true}
+          {
+            "label": "Océano normal",
+            "value": 2,
+            "unit": "%",
+            "highlight": false
+          },
+          {
+            "label": "Mar Negro profundo",
+            "value": 90,
+            "unit": "%",
+            "highlight": true
+          }
         ],
         "narration": "Noventa por ciento del volumen de este mar carece por completo de oxígeno disuelto en sus capas profundas.",
         "q": "dark abyss deep ocean water rays",
@@ -375,8 +425,18 @@
         "headline": "Casi duplica la velocidad de un tren de alta velocidad clásico.",
         "chartTitle": "Velocidad máxima operativa y récord",
         "bars": [
-          {"label": "Tren convencional", "value": 320, "unit": " km/h", "highlight": false},
-          {"label": "Maglev L0 Series", "value": 603, "unit": " km/h", "highlight": true}
+          {
+            "label": "Tren convencional",
+            "value": 320,
+            "unit": " km/h",
+            "highlight": false
+          },
+          {
+            "label": "Maglev L0 Series",
+            "value": 603,
+            "unit": " km/h",
+            "highlight": true
+          }
         ],
         "narration": "Al flotar en el aire, el único enemigo del tren ya no es el metal de la vía, sino la resistencia del viento.",
         "q": "wind tunnel aerodynamics car airflow",
@@ -401,6 +461,125 @@
         "narration": "Así el magnetismo convierte un vagón pesado en un avión silencioso que viaja sobre una viga de concreto.",
         "q": "tokyo city skyline night fast traffic",
         "fb": "modern bullet train interior window"
+      }
+    ]
+  },
+  {
+    "id": "VX_V4_007_ingenier",
+    "pillar": "INGENIERÍA",
+    "title": "El puente más alto del mundo que toca las nubes 🌉☁️",
+    "description": "El Viaducto de Millau desafía la gravedad a 343 metros de altura con ingeniería que soporta vientos huracanados. ¿Te atreverías a cruzar un puente por encima de las nubes? #ingenieria #puentes #arquitectura #millau #tecnologia",
+    "beats": [
+      {
+        "kind": "big_stat",
+        "headline": "Más alto que la Torre Eiffel",
+        "statValue": "343",
+        "statUnit": "METROS",
+        "statSub": "ALTURA ESTRUCTURAL MÁXIMA",
+        "kicker": "RÉCORD MUNDIAL",
+        "narration": "Imagina conducir un auto a trescientos cuarenta metros de altura, superando la cima de la Torre Eiffel.",
+        "q": "Millau Viaduct clouds aerial view",
+        "fb": "tallest bridge world"
+      },
+      {
+        "kind": "media_cutout",
+        "kicker": "UBICACIÓN",
+        "headline": "El gigante de concreto en Francia",
+        "highlightPhrase": "gigante de concreto",
+        "caption": "Valle del Tarn, Francia",
+        "narration": "El Viaducto de Millau en Francia es la estructura de transporte más alta jamás construida por humanos.",
+        "q": "Millau Viaduct France landscape HD",
+        "fb": "french engineering bridge"
+      },
+      {
+        "kind": "paper_highlight",
+        "headline": "Resistencia a vientos huracanados extremos",
+        "highlightPhrase": "vientos huracanados",
+        "kicker": "DESAFÍO CLIMÁTICO",
+        "narration": "El desafío era monumental: vientos de doscientos kilómetros por hora golpeando una carretera suspendida en las nubes.",
+        "q": "high wind storm clouds mountain",
+        "fb": "wind speed gauge"
+      },
+      {
+        "kind": "split_process",
+        "headline": "Cómo se construyó este titán",
+        "kicker": "PROCESO",
+        "steps": [
+          "Cimentación en roca profunda",
+          "Elevación de pilares huecos",
+          "Lanzamiento de tablero metálico"
+        ],
+        "narration": "Los ingenieros usaron siete pilares de acero y concreto, anclados con una precisión milimétrica casi imposible.",
+        "q": "Millau Viaduct construction time lapse",
+        "fb": "bridge engineering process"
+      },
+      {
+        "kind": "media_cutout",
+        "kicker": "PRECISIÓN",
+        "headline": "Unión perfecta en el abismo",
+        "highlightPhrase": "Unión perfecta",
+        "caption": "Margen de error de 1mm",
+        "narration": "Para unir las piezas, lanzaron el tablero desde ambos lados del valle hasta encontrarse en el centro.",
+        "q": "bridge deck sliding construction method",
+        "fb": "engineering precision metal"
+      },
+      {
+        "kind": "data_bars",
+        "headline": "Comparativa de altura estructural",
+        "chartTitle": "Metros sobre el suelo",
+        "bars": [
+          {
+            "label": "Torre Eiffel",
+            "value": 324,
+            "unit": "m",
+            "highlight": false
+          },
+          {
+            "label": "Viaducto Millau",
+            "value": 343,
+            "unit": "m",
+            "highlight": true
+          },
+          {
+            "label": "Empire State",
+            "value": 381,
+            "unit": "m",
+            "highlight": false
+          }
+        ],
+        "narration": "Su altura total de trescientos cuarenta y tres metros supera incluso a la famosa Torre Eiffel.",
+        "q": "Eiffel Tower Millau Viaduct comparison",
+        "fb": "skyscraper height chart"
+      },
+      {
+        "kind": "media_cutout",
+        "kicker": "RESISTENCIA",
+        "headline": "Mil quinientos kilómetros de acero",
+        "highlightPhrase": "kilómetros de acero",
+        "caption": "Cables de alta tensión",
+        "narration": "Soportar el peso de miles de camiones requiere mil quinientos kilómetros de cables de acero ultra resistentes.",
+        "q": "stay cables bridge close up",
+        "fb": "steel cables tension"
+      },
+      {
+        "kind": "media_cutout",
+        "kicker": "LEGADO",
+        "headline": "Dominando el horizonte europeo",
+        "highlightPhrase": "Dominando el horizonte",
+        "caption": "Obra de Norman Foster",
+        "narration": "Esta joya de la ingeniería civil demuestra que el hombre puede conquistar los abismos más profundos.",
+        "q": "Millau Viaduct sunset cinematic drone",
+        "fb": "modern architecture bridge"
+      },
+      {
+        "kind": "media_cutout",
+        "kicker": "FÍSICA",
+        "headline": "Un puente que desafía todo",
+        "highlightPhrase": "desafía todo",
+        "caption": "Ingeniería de vanguardia",
+        "narration": "Un puente que no solo cruza un valle, sino que desafía las leyes de la física moderna.",
+        "q": "cars driving on Millau bridge clouds",
+        "fb": "bridge in sky"
       }
     ]
   }

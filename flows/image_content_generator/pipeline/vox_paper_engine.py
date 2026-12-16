@@ -25,6 +25,7 @@ from dotenv import load_dotenv
 load_dotenv(BASE_DIR / ".env")
 
 from tools.common.messenger import Messenger
+from tools.common.topic_validator import TopicValidator
 from tools.social_media.facebook import FacebookTool
 from tools.video_generation.ai_image_master import AIImageMaster
 from tools.video_generation.nasa import NASATool
@@ -54,8 +55,59 @@ VOX_PILLARS = [
 ]
 
 
+def _clean_title(title: str) -> str:
+    t = re.sub(r"\[[^\]]*\]", "", title or "")
+    return re.sub(r"\s+", " ", t).strip()
+
+
 def _norm_title(title: str) -> str:
-    return re.sub(r"[^a-zA-Z0-9]", "", title.lower())
+    return re.sub(r"[^a-zA-Z0-9]", "", _clean_title(title).lower())
+
+
+def fetch_live_fb_guard(page_id: str, access_token: str, force: bool = False) -> tuple[bool, list[str]]:
+    """Checks Meta Graph API before running to avoid spam bursts or re-uploading live titles."""
+    if not page_id or not access_token:
+        return True, []
+    live_titles: list[str] = []
+    try:
+        r = requests.get(
+            f"https://graph.facebook.com/v21.0/{page_id}/videos",
+            params={"limit": 80, "fields": "id,title,created_time", "access_token": access_token},
+            timeout=20,
+        )
+        if not r.ok:
+            return True, []
+        vids = r.json().get("data", [])
+        now = datetime.datetime.now(datetime.timezone.utc)
+        cutoff_18h = now - datetime.timedelta(hours=18)
+        recent_18h = 0
+        latest_age_h: Optional[float] = None
+        for v in vids:
+            t = _clean_title(v.get("title", ""))
+            if t:
+                live_titles.append(t)
+            ct_str = v.get("created_time", "")
+            if ct_str:
+                try:
+                    ct = datetime.datetime.strptime(ct_str, "%Y-%m-%dT%H:%M:%S%z")
+                    age_h = (now - ct).total_seconds() / 3600.0
+                    if latest_age_h is None or age_h < latest_age_h:
+                        latest_age_h = age_h
+                    if ct >= cutoff_18h:
+                        recent_18h += 1
+                except Exception:
+                    pass
+        Messenger.info(f"🛡️ [Live FB Guard] {len(live_titles)} títulos en vivo | últimos 18h: {recent_18h}")
+        if not force:
+            if recent_18h >= 2:
+                Messenger.warning("🛑 [Live FB Guard] Ya hay 2+ videos en últimas 18h. Abortando para proteger RPM.")
+                return False, live_titles
+            if latest_age_h is not None and latest_age_h < 4.0:
+                Messenger.warning(f"🛑 [Live FB Guard] Último video hace {latest_age_h:.1f}h (<4h). Esperando ventana óptima.")
+                return False, live_titles
+    except Exception as e:
+        Messenger.warning(f"⚠️ Live FB guard error ({e}); usando historial local.")
+    return True, live_titles
 
 
 def load_posted_history() -> tuple[dict[str, int], dict[str, int]]:
@@ -76,9 +128,9 @@ def load_posted_history() -> tuple[dict[str, int], dict[str, int]]:
     return counts, last_idx
 
 
-def generate_vox_episode(catalog: list) -> Optional[dict]:
-    """Generates a 100% original Vox Paper-Collage episode JSON via Gemini."""
-    api_keys = [k.strip() for k in (os.getenv("GEMINI_API_KEY", ""), os.getenv("GEMINI_API_KEY_2", "")) if k.strip()]
+def generate_vox_episode(catalog: list, past_titles: Optional[list[str]] = None) -> Optional[dict]:
+    """Generates a 46-55s High-RPM Vox Paper-Collage episode JSON via Gemini 3 with strict literal visuals."""
+    api_keys = [k.strip() for k in (os.getenv("GEMINI_API_KEY", ""), os.getenv("GEMINI_API_KEY_2", ""), os.getenv("GEMINI_API_KEY_3", "")) if k.strip()]
     if not api_keys:
         return None
     try:
@@ -89,51 +141,110 @@ def generate_vox_episode(catalog: list) -> Optional[dict]:
         return None
 
     pillar_label, pillar_desc = random.choice(VOX_PILLARS)
-    recent_titles = "\n".join(f"- {v['title']}" for v in catalog[-30:])
-    ep_id = f"VX_{len(catalog) + 1:02d}_{re.sub(r'[^a-z]', '', pillar_label.lower())[:8]}"
+    clean_past = TopicValidator.clean_past_titles((past_titles or []) + [v.get("title", "") for v in catalog])
+    recent_titles = "\n".join(f"- {t}" for t in clean_past[-55:]) or "- Ninguno"
+    ep_id = f"VX_V4_{len(catalog) + 1:03d}_{re.sub(r'[^a-z]', '', pillar_label.lower())[:8]}"
 
-    prompt = f"""Eres el director editorial de un canal viral estilo Vox ("Curiosidades del Mundo" en Reels).
-Debes diseñar UN (1) micro-documental visual de **UN SOLO TEMA FASCINANTE** sobre: {pillar_label} ({pillar_desc}).
+    prompt = f"""Eres el director editorial de un canal documental viral estilo Vox en Reels orientado a audiencia adulta (25-54 años) en EE. UU. Hispano, México y España.
+Debes diseñar UN (1) micro-documental visual de **UN SOLO TEMA FASCINANTE Y VERIFICABLE** sobre: {pillar_label} ({pillar_desc}).
 
-NO repitas ninguno de estos temas ya creados:
+PROHIBIDO repetir o parecerse a cualquiera de estos temas ya publicados:
 {recent_titles}
 
-REGLAS EDITORIALES ESTRICTAS:
-1. Duración total hablada: 75 a 95 palabras en español neutro (ritmo ágil de 26s a 34s).
-2. Exactamente 6 beats (escenas) que alternen tipos visuales Vox de esta lista exacta:
-   - "paper_highlight": requiere "headline", "highlightPhrase" (2-4 palabras exactas dentro del headline), "kicker"
-   - "data_bars": requiere "headline", "chartTitle", "bars": [{{"label":"...","value":123,"unit":"...","highlight":false}}, {{"label":"...","value":999,"unit":"...","highlight":true}}]
-   - "big_stat": requiere "headline", "statValue" (ej. "4,000" o "92%"), "statUnit" (ej. "M" o "%"), "statSub", "kicker"
-   - "split_process": requiere "headline", "kicker", "steps": [3 pasos cortos de máx 6 palabras cada uno]
-   - "media_cutout": requiere "headline", "highlightPhrase", "kicker", "caption"
+REGLAS EDITORIALES ESTRICTAS (ALTO RPM Y CLARIDAD VISUAL):
+1. Duración total hablada: **120 a 145 palabras** en español neutro (ritmo ágil de **45s a 55s**, NUNCA >58s).
+2. Exactamente **8 a 10 beats (escenas)** que alternen tipos visuales Vox (al menos la mitad deben ser `media_cutout` o `data_bars`/`big_stat`/`split_process` para máxima claridad visual):
+   - "media_cutout": **clip real HD en recorte editorial** — requiere "headline", "highlightPhrase" (2-4 palabras exactas dentro del headline), "kicker", "caption"
+   - "paper_highlight": recorte de papel estilo periódico — requiere "headline", "highlightPhrase" (2-4 palabras exactas dentro del headline), "kicker"
+   - "data_bars": gráfica de barras animada con datos reales — requiere "headline", "chartTitle", "bars": [{{"label":"...","value":123,"unit":"...","highlight":false}}, {{"label":"...","value":999,"unit":"...","highlight":true}}]
+   - "big_stat": cifra gigante animada — requiere "headline", "statValue" (ej. "4,000" o "92%"), "statUnit" (ej. "M" o "%"), "statSub", "kicker"
+   - "split_process": 3 pasos encadenados — requiere "headline", "kicker", "steps": [3 pasos cortos de máx 6 palabras cada uno]
    - "vox_map": SOLO úsalo si el tema involucra claramente uno de estos países exactos: colombia, ecuador, mexico, usa, brasil, peru, chile, argentina, venezuela ("mapCountry", "mapLabel", "mapCoords", "headline").
-3. El beat 1 debe enganchar desde el segundo 00:00 (prohibido saludar o decir "en este video").
-4. Cada beat tiene "narration" (12-17 palabras en español) y búsquedas reales de video stock en inglés "q" y "fb" (3-5 palabras concretas).
-5. Descripción sin engagement bait (prohibido pedir likes o "comenta").
+3. El beat 1 debe enganchar desde el segundo 00:00 con una paradoja o cifra real (prohibido saludar o decir "en este video").
+4. Cada beat tiene "narration" (12-16 palabras en español, números en texto claro para locución) y búsquedas LITERALES de video stock en inglés "q" (4-6 palabras concretas filmables de lo que dice `narration`) y "fb" (3-4 palabras más amplias).
+5. Descripción informativa de 2 líneas + pregunta natural de debate + 5 hashtags (prohibido pedir likes o "comenta").
 
-Responde ÚNICAMENTE con un objeto JSON válido con esta estructura:
+Responde ÚNICAMENTE con un objeto JSON válido con esta estructura exacta (cada beat DEBE incluir `"kind"`):
 {{
   "id": "{ep_id}",
   "pillar": "{pillar_label}",
-  "title": "Título viral con 2 emojis",
-  "description": "Descripción informativa breve + 4 hashtags",
-  "beats": [ ... 6 beats ... ]
+  "title": "Título viral directo al grano con 2 emojis (máx 72 caracteres)",
+  "description": "Descripción informativa breve + pregunta orgánica + 5 hashtags",
+  "beats": [
+    {{
+      "kind": "media_cutout",
+      "kicker": "DATO CLAVE",
+      "headline": "Titular corto de máximo 7 palabras",
+      "highlightPhrase": "2-3 palabras del titular",
+      "caption": "Pie de foto breve",
+      "narration": "Frase de 12-16 palabras en español...",
+      "q": "concrete visual English query 4-6 words",
+      "fb": "broader visual English query 3 words"
+    }}
+  ]
 }}"""
 
+    valid_kinds = {"media_cutout", "paper_highlight", "data_bars", "big_stat", "split_process", "vox_map"}
+
+    def _normalize_beats(beats: list[dict]) -> list[dict]:
+        fallback_cycle = ["media_cutout", "paper_highlight", "big_stat", "media_cutout", "data_bars", "split_process", "media_cutout", "paper_highlight"]
+        for i, b in enumerate(beats):
+            k = str(b.get("kind") or "").strip()
+            if k not in valid_kinds:
+                if b.get("bars"):
+                    k = "data_bars"
+                elif b.get("statValue"):
+                    k = "big_stat"
+                elif isinstance(b.get("steps"), list) and len(b["steps"]) >= 2:
+                    k = "split_process"
+                else:
+                    k = fallback_cycle[i % len(fallback_cycle)]
+            b["kind"] = k
+            if not b.get("headline"):
+                b["headline"] = (b.get("narration") or "DATO CLAVE")[:48]
+            if k in ("media_cutout", "paper_highlight") and not b.get("highlightPhrase"):
+                words = str(b["headline"]).split()
+                b["highlightPhrase"] = " ".join(words[:2]) if len(words) >= 2 else b["headline"]
+            if k == "media_cutout" and not b.get("caption"):
+                b["caption"] = b.get("kicker") or "EVIDENCIA VISUAL"
+            if k == "big_stat" and not b.get("statValue"):
+                b["kind"] = "media_cutout"
+                b["caption"] = b.get("kicker") or "EVIDENCIA VISUAL"
+            if k == "data_bars" and not (isinstance(b.get("bars"), list) and len(b["bars"]) >= 2):
+                b["kind"] = "media_cutout"
+                b["caption"] = b.get("kicker") or "DATO COMPARATIVO"
+            if k == "split_process" and not (isinstance(b.get("steps"), list) and len(b["steps"]) >= 2):
+                b["kind"] = "media_cutout"
+                b["caption"] = b.get("kicker") or "PROCESO PASO A PASO"
+        # Ensure strong visual variety (never all the same kind)
+        if len({b["kind"] for b in beats}) < 2 and len(beats) >= 4:
+            beats[0]["kind"] = "media_cutout"
+            beats[1]["kind"] = "paper_highlight"
+            beats[2]["kind"] = "media_cutout"
+        return beats
+
     for key in api_keys:
-        for model_name in ("gemini-2.5-flash", "gemini-2.5-flash-lite"):
+        for model_name in ("gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemini-2.5-flash"):
             try:
                 client = genai.Client(api_key=key)
                 resp = client.models.generate_content(
                     model=model_name,
                     contents=prompt,
-                    config=types.GenerateContentConfig(temperature=0.85, response_mime_type="application/json"),
+                    config=types.GenerateContentConfig(temperature=0.84, response_mime_type="application/json"),
                 )
-                data = json.loads(resp.text.strip())
-                if isinstance(data, dict) and isinstance(data.get("beats"), list) and len(data["beats"]) >= 5:
-                    if not any(_norm_title(data.get("title", "")) == _norm_title(c["title"]) for c in catalog):
-                        data["id"] = ep_id
-                        return data
+                raw = (resp.text or "").strip()
+                if raw.startswith("```"):
+                    raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.S)
+                data = json.loads(raw)
+                if isinstance(data, dict) and isinstance(data.get("beats"), list) and 7 <= len(data["beats"]) <= 12:
+                    data["title"] = _clean_title(data.get("title", ""))
+                    is_dup, matched, reason = TopicValidator.is_duplicate(data["title"], clean_past)
+                    if is_dup:
+                        Messenger.warning(f"⚠️ Tema Vox rechazado por similitud con '{matched}': {reason}")
+                        continue
+                    data["beats"] = _normalize_beats(data["beats"])
+                    data["id"] = ep_id
+                    return data
             except Exception as e:
                 Messenger.warning(f"⚠️ Gemini {model_name} error: {e}")
     return None
@@ -144,36 +255,83 @@ def _get_wav_dur(wav_path: Path) -> float:
         return wf.getnframes() / float(wf.getframerate())
 
 
-async def _edge_tts_beat(text: str, mp3_path: Path, voice: str = "es-MX-JorgeNeural", rate: str = "+14%"):
+async def _edge_tts_beat_words(text: str, mp3_path: Path, voice: str = "es-US-AlonsoNeural", rate: str = "+10%", pitch: str = "-2Hz") -> list[dict]:
     import edge_tts
-    comm = edge_tts.Communicate(text, voice, rate=rate)
-    await comm.save(str(mp3_path))
+    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
+    words: list[dict] = []
+    with open(mp3_path, "wb") as f:
+        async for chunk in comm.stream():
+            if chunk.get("type") == "audio":
+                f.write(chunk["data"])
+            elif chunk.get("type") == "WordBoundary":
+                tok = str(chunk.get("text", "")).strip(".,;:!?¿¡\"'()—-").upper()
+                if tok:
+                    ws = float(chunk["offset"]) / 1e7
+                    wd = float(chunk["duration"]) / 1e7
+                    words.append({"text": tok, "startSec": ws, "endSec": ws + max(0.06, wd)})
+    return words
 
 
-def synthesize_beats_voice(beats: list[dict], work_dir: Path) -> tuple[Path, list[float], float]:
+def synthesize_beats_voice(beats: list[dict], work_dir: Path) -> tuple[Path, list[float], float, list[dict]]:
     beat_wavs: list[Path] = []
     beat_durs: list[float] = []
+    all_words: list[dict] = []
+    cursor = 0.0
 
     for i, beat in enumerate(beats):
         raw_mp3 = work_dir / f"beat_{i+1:02d}.mp3"
         clean_wav = work_dir / f"beat_{i+1:02d}.wav"
-        asyncio.run(_edge_tts_beat(beat["narration"], raw_mp3))
-        subprocess.run([
-            "ffmpeg", "-y", "-i", str(raw_mp3),
-            "-af", "silenceremove=start_periods=1:start_silence=0.05:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_silence=0.05:start_threshold=-42dB,areverse,apad=pad_dur=0.14",
-            "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(clean_wav),
-        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        raw_words: list[dict] = []
+        for voice in ("es-US-AlonsoNeural", "es-MX-JorgeNeural"):
+            try:
+                raw_words = asyncio.run(_edge_tts_beat_words(beat["narration"], raw_mp3, voice=voice))
+                if raw_mp3.exists() and raw_mp3.stat().st_size > 1000:
+                    break
+            except Exception:
+                time.sleep(0.6)
+
+        pad = 0.14 if i < len(beats) - 1 else 0.35
+        trim_start = max(0.0, raw_words[0]["startSec"] - 0.02) if raw_words else 0.0
+        trim_end = (raw_words[-1]["endSec"] + 0.04) if raw_words else None
+        atrim = f"atrim=start={trim_start:.3f}:end={trim_end:.3f}," if trim_end else f"atrim=start={trim_start:.3f},"
+        af = f"{atrim}asetpts=PTS-STARTPTS,equalizer=f=130:width_type=o:width=2:g=2.0,afade=t=in:st=0:d=0.01,apad=pad_dur={pad:.2f}"
+        try:
+            subprocess.run([
+                "ffmpeg", "-y", "-i", str(raw_mp3), "-af", af,
+                "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(clean_wav),
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception:
+            trim_start = 0.0
+            subprocess.run([
+                "ffmpeg", "-y", "-i", str(raw_mp3), "-af", f"apad=pad_dur={pad:.2f}",
+                "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(clean_wav),
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+        dur = _get_wav_dur(clean_wav)
+        if raw_words:
+            for rw in raw_words:
+                ws = max(0.0, rw["startSec"] - trim_start)
+                we = min(dur - 0.03, max(ws + 0.06, rw["endSec"] - trim_start))
+                all_words.append({"text": rw["text"], "startSec": round(cursor + ws, 3), "endSec": round(cursor + we, 3)})
+        else:
+            toks = [t.strip(".,;:!?¿¡").upper() for t in beat["narration"].split() if t.strip(".,;:!?¿¡")]
+            step = max(0.25, dur - pad) / max(1, len(toks))
+            for k, tok in enumerate(toks):
+                all_words.append({"text": tok, "startSec": round(cursor + k * step, 3), "endSec": round(cursor + (k + 1) * step, 3)})
+
         beat_wavs.append(clean_wav)
-        beat_durs.append(_get_wav_dur(clean_wav))
+        beat_durs.append(dur)
+        cursor += dur
 
     concat_txt = work_dir / "voice_concat.txt"
     concat_txt.write_text("\n".join(f"file '{w.resolve().as_posix()}'" for w in beat_wavs) + "\n", encoding="utf-8")
     voice_wav = work_dir / "voice_master.wav"
     subprocess.run([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt),
+        "-af", "loudnorm=I=-14:TP=-1.5:LRA=8",
         "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(voice_wav),
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    return voice_wav, beat_durs, sum(beat_durs)
+    return voice_wav, beat_durs, sum(beat_durs), all_words
 
 
 def build_vox_soundbed(total_dur: float, beat_durs: list[float], out_wav: Path):
@@ -276,6 +434,12 @@ def _release_id(vid: str, used_ids: set[str], lock: threading.Lock) -> None:
         used_ids.discard(vid)
 
 
+def _relevance_score(query: str, text_blob: str) -> int:
+    q_tokens = {t for t in re.findall(r"[a-z]{3,}", query.lower()) if t not in {"the", "and", "with", "for", "from", "shot", "view", "real"}}
+    blob = text_blob.lower()
+    return sum(1 for tok in q_tokens if tok in blob)
+
+
 def _search_pexels_unused(query: str, used_ids: set[str], out_path: Path, lock: threading.Lock) -> bool:
     pkey = os.getenv("PEXELS_API_KEY", "").strip()
     if not pkey:
@@ -290,24 +454,29 @@ def _search_pexels_unused(query: str, used_ids: set[str], out_path: Path, lock: 
 
     for qv in dict.fromkeys(variants):
         try:
-            r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": pkey}, params={"query": qv, "per_page": 10}, timeout=12)
+            r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": pkey}, params={"query": qv, "per_page": 14}, timeout=12)
             if r.status_code != 200:
                 continue
-            for v in r.json().get("videos", []):
-                vid = f"pexels_{v['id']}"
-                if not _claim_id(vid, used_ids, lock):
-                    continue
-                files = [f for f in v.get("video_files", []) if (f.get("width") or 0) >= 720 or (f.get("height") or 0) >= 720]
-                if not files:
-                    files = v.get("video_files", [])
-                if not files:
+            vids = r.json().get("videos", [])
+            scored_all = [(v, _relevance_score(query, str(v.get("url", "")))) for v in vids]
+            for min_score in (2, 1):
+                scored = [pair for pair in scored_all if pair[1] >= min_score]
+                scored.sort(key=lambda pair: pair[1], reverse=True)
+                for v, _ in scored:
+                    vid = f"pexels_{v['id']}"
+                    if not _claim_id(vid, used_ids, lock):
+                        continue
+                    files = [f for f in v.get("video_files", []) if (f.get("width") or 0) >= 720 or (f.get("height") or 0) >= 720]
+                    if not files:
+                        files = v.get("video_files", [])
+                    if not files:
+                        _release_id(vid, used_ids, lock)
+                        continue
+                    files.sort(key=lambda f: abs(min(f.get("width", 0), f.get("height", 0)) - 960))
+                    if _download_stream(files[0]["link"], out_path):
+                        Messenger.info(f"  📹 Pexels clip coherente [{vid}] para '{qv}'")
+                        return True
                     _release_id(vid, used_ids, lock)
-                    continue
-                files.sort(key=lambda f: abs(min(f.get("width", 0), f.get("height", 0)) - 960))
-                if _download_stream(files[0]["link"], out_path):
-                    Messenger.info(f"  📹 Pexels clip único [{vid}] para '{qv}'")
-                    return True
-                _release_id(vid, used_ids, lock)
         except Exception:
             continue
     return False
@@ -321,18 +490,23 @@ def _search_pixabay_unused(query: str, used_ids: set[str], out_path: Path, lock:
     variants = [query.strip(), " ".join(words[:2])] if len(words) >= 2 else [query.strip()]
     for qv in dict.fromkeys(variants):
         try:
-            r = requests.get("https://pixabay.com/api/videos/", params={"key": pxkey, "q": qv, "per_page": 10}, timeout=12)
+            r = requests.get("https://pixabay.com/api/videos/", params={"key": pxkey, "q": qv, "per_page": 14}, timeout=12)
             if r.status_code != 200:
                 continue
-            for h in r.json().get("hits", []):
-                vid = f"pixabay_{h['id']}"
-                if not _claim_id(vid, used_ids, lock):
-                    continue
-                url = (h.get("videos", {}).get("medium") or h.get("videos", {}).get("large") or {}).get("url")
-                if url and _download_stream(url, out_path):
-                    Messenger.info(f"  📹 Pixabay clip único [{vid}] para '{qv}'")
-                    return True
-                _release_id(vid, used_ids, lock)
+            hits = r.json().get("hits", [])
+            scored_all = [(h, _relevance_score(query, str(h.get("tags", "")))) for h in hits]
+            for min_score in (2, 1):
+                scored = [pair for pair in scored_all if pair[1] >= min_score]
+                scored.sort(key=lambda pair: pair[1], reverse=True)
+                for h, _ in scored:
+                    vid = f"pixabay_{h['id']}"
+                    if not _claim_id(vid, used_ids, lock):
+                        continue
+                    url = (h.get("videos", {}).get("medium") or h.get("videos", {}).get("large") or {}).get("url")
+                    if url and _download_stream(url, out_path):
+                        Messenger.info(f"  📹 Pixabay clip coherente [{vid}] para '{qv}'")
+                        return True
+                    _release_id(vid, used_ids, lock)
         except Exception:
             continue
     return False
@@ -419,13 +593,14 @@ def produce_vox_video(ep: dict, issue_num: int, force: bool = False) -> Path:
     Messenger.info(f"\n📰 [VOX ENGINE V3] Produciendo: {ep['id']} — {ep['title']}")
 
     try:
-        # 1. TTS voice per beat + editorial soundbed + Whisper exact word timestamps
-        voice_wav, beat_durs, total_dur = synthesize_beats_voice(ep["beats"], work_dir)
-        Messenger.success(f"🎙️ Locución lista: {total_dur:.2f}s ({len(ep['beats'])} golpes visuales)")
+        # 1. TTS voice per beat + editorial soundbed + exact WordBoundary timestamps (Whisper fallback if empty)
+        voice_wav, beat_durs, total_dur, words = synthesize_beats_voice(ep["beats"], work_dir)
+        Messenger.success(f"🎙️ Locución lista: {total_dur:.2f}s ({len(ep['beats'])} golpes visuales, {len(words)} palabras exactas)")
 
         bed_wav = work_dir / "vox_soundbed.wav"
         build_vox_soundbed(total_dur, beat_durs, bed_wav)
-        words = extract_whisper_words(voice_wav)
+        if not words:
+            words = extract_whisper_words(voice_wav)
 
         # 2. Fetch unique moving assets in parallel into remotion/public/vox_assets/<id>/
         used_ids: set[str] = set()
@@ -513,8 +688,14 @@ def main():
     parser.add_argument("--single", action="store_true", help="Generate & optionally upload 1 Vox Reel")
     parser.add_argument("--upload", action="store_true", help="Publish to Facebook Reels")
     parser.add_argument("--episode-id", type=str, default="", help="Force specific episode ID")
-    parser.add_argument("--force", action="store_true", help="Force clean scratch rebuild")
+    parser.add_argument("--force", action="store_true", help="Force clean scratch rebuild and bypass cadence guard")
     args = parser.parse_args()
+
+    page_id = os.getenv("FACEBOOK_PAGE_ID", "").strip()
+    fb_token = os.getenv("FACEBOOK_PAGE_ACCESS_TOKEN", "").strip()
+    can_proceed, live_titles = fetch_live_fb_guard(page_id, fb_token, force=args.force)
+    if args.upload and not can_proceed:
+        sys.exit(0)
 
     # 1. Respect priority manual/FilmCraft pre-rendered queue if set
     if args.single and not args.episode_id and QUEUE_FILE.exists():
@@ -545,6 +726,18 @@ def main():
 
     catalog = json.loads(CATALOG_FILE.read_text(encoding="utf-8")) if CATALOG_FILE.exists() else []
     counts, last_idx = load_posted_history()
+    raw_hist_titles: list[str] = []
+    if HISTORY_FILE.exists():
+        for line in HISTORY_FILE.read_text(encoding="utf-8", errors="ignore").splitlines()[1:]:
+            parts = line.strip().split(",")
+            if len(parts) >= 3:
+                raw_hist_titles.append(_clean_title(",".join(parts[2:])))
+    all_past = list(dict.fromkeys(raw_hist_titles + live_titles))
+    for lt in live_titles:
+        nt = _norm_title(lt)
+        if nt:
+            counts[nt] = counts.get(nt, 0) + 1
+    clean_past = TopicValidator.clean_past_titles(all_past)
 
     target_ep = None
     if args.episode_id:
@@ -552,13 +745,16 @@ def main():
 
     if not target_ep:
         for ep in catalog:
-            if counts.get(_norm_title(ep["title"]), 0) == 0:
-                target_ep = ep
-                break
+            ep_title = _clean_title(ep.get("title", ""))
+            if counts.get(_norm_title(ep_title), 0) == 0 and len(ep.get("beats", [])) >= 7:
+                is_dup, _, _ = TopicValidator.is_duplicate(ep_title, clean_past)
+                if not is_dup:
+                    target_ep = ep
+                    break
 
     if not target_ep:
-        Messenger.info("✨ Catálogo Vox cubierto. Generando nuevo guión Vox con Gemini...")
-        fresh = generate_vox_episode(catalog)
+        Messenger.info("✨ Generando nuevo guión Vox High-RPM (45-55s) con Gemini...")
+        fresh = generate_vox_episode(catalog, past_titles=all_past)
         if fresh:
             catalog.append(fresh)
             CATALOG_FILE.write_text(json.dumps(catalog, indent=2, ensure_ascii=False), encoding="utf-8")
