@@ -376,6 +376,158 @@ def _particles_svg(style: str, accent: str, idx: int) -> str:
     return "\n        ".join(elems)
 
 
+def _build_image_scene_html(sc_id: str, sc: dict, dur: float, idx: int, is_first: bool, hook_badge: str, img_rel_src: str) -> str:
+    _, _, c_accent = MOOD_PALETTES.get(sc.get("mood", "science_teal"), MOOD_PALETTES["science_teal"])
+    label_txt = html.escape(str(sc.get("label") or "").strip().upper())
+    t_end = round(max(0.2, dur - 0.05), 3)
+
+    # Alternate smooth camera motion per scene so optical flow > 0% on every frame
+    motion_mode = idx % 4
+    if motion_mode == 0:
+        cam_from, cam_to = "{ scale: 1.01, y: 8 }", "{ scale: 1.10, y: -12 }"
+    elif motion_mode == 1:
+        cam_from, cam_to = "{ scale: 1.10, x: -14 }", "{ scale: 1.02, x: 14 }"
+    elif motion_mode == 2:
+        cam_from, cam_to = "{ scale: 1.02, y: -10 }", "{ scale: 1.10, y: 12 }"
+    else:
+        cam_from, cam_to = "{ scale: 1.09, x: 14 }", "{ scale: 1.02, x: -14 }"
+
+    particles = _particles_svg(sc.get("particles_style", "bubbles"), c_accent, idx)
+    badge_html = (
+        f'<div class="hook-pill"><span class="hook-dot"></span>{html.escape(hook_badge.upper())}</div>'
+        if is_first and hook_badge else ""
+    )
+    label_html = f'<div class="diag-label"><span class="diag-dot"></span>{label_txt}</div>' if label_txt else ""
+
+    return f"""<template>
+  <style>
+    #root {{
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #080b14;
+      font-family: 'Montserrat', sans-serif;
+    }}
+    .{sc_id}-media-wrap {{
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }}
+    .{sc_id}-img {{
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }}
+    .{sc_id}-scrim-top {{
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 540px;
+      background: linear-gradient(180deg, rgba(8, 11, 20, 0.86) 0%, rgba(8, 11, 20, 0.52) 55%, rgba(8, 11, 20, 0) 100%);
+      pointer-events: none;
+    }}
+    .{sc_id}-scrim-bot {{
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1080px;
+      height: 480px;
+      background: linear-gradient(0deg, rgba(8, 11, 20, 0.85) 0%, rgba(8, 11, 20, 0.35) 55%, rgba(8, 11, 20, 0) 100%);
+      pointer-events: none;
+    }}
+    .{sc_id}-fx {{
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }}
+    .hook-pill {{
+      position: absolute;
+      left: 50%;
+      top: 118px;
+      margin-left: -250px;
+      width: 500px;
+      text-align: center;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: rgba(12, 16, 28, 0.84);
+      border: 2px solid {c_accent};
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }}
+    .hook-dot {{
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: {c_accent};
+    }}
+    .diag-label {{
+      position: absolute;
+      left: 50%;
+      top: 1520px;
+      margin-left: -300px;
+      width: 600px;
+      text-align: center;
+      padding: 18px 34px;
+      border-radius: 28px;
+      background: rgba(12, 16, 28, 0.88);
+      border: 3px solid {c_accent}cc;
+      color: #ffffff;
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.50);
+    }}
+    .diag-dot {{
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: {c_accent};
+      flex-shrink: 0;
+    }}
+  </style>
+  <div id="root" data-composition-id="{sc_id}" data-width="1080" data-height="1920">
+    <div id="{sc_id}-wrap" class="{sc_id}-media-wrap" data-layout-allow-overflow>
+      <img id="{sc_id}-img" class="{sc_id}-img" src="{html.escape(img_rel_src)}" alt="" />
+    </div>
+    <svg class="{sc_id}-fx" viewBox="0 0 900 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+      <g id="{sc_id}-particles">{particles}</g>
+    </svg>
+    <div class="{sc_id}-scrim-top" data-layout-ignore></div>
+    <div class="{sc_id}-scrim-bot" data-layout-ignore></div>
+    {badge_html}
+    {label_html}
+  </div>
+  <script>
+    const tl = gsap.timeline({{ paused: true }});
+    tl.fromTo("#{sc_id}-img", {cam_from}, {{ ...{cam_to}, duration: {t_end}, ease: "none" }}, 0);
+    tl.fromTo("#{sc_id}-wrap", {{ opacity: 0.78 }}, {{ opacity: 1.0, duration: 0.24, ease: "power2.out" }}, 0);
+    tl.fromTo("#{sc_id}-particles .p-item", {{ y: 16, scale: 0.85, transformOrigin: "center center" }}, {{ y: -28, scale: 1.15, duration: {t_end}, ease: "sine.inOut", stagger: 0.04 }}, 0);
+    {"tl.fromTo('.diag-label', { opacity: 0, y: 22, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: 'back.out(1.4)' }, 0.14);" if label_txt else ""}
+    {"tl.fromTo('.hook-pill', { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power3.out' }, 0);" if badge_html else ""}
+    window.__timelines["{sc_id}"] = tl;
+    tl.seek(0);
+  </script>
+</template>
+"""
+
+
 def _build_scene_html(sc_id: str, sc: dict, dur: float, idx: int, is_first: bool, hook_badge: str) -> str:
     c_dark, c_mid, c_accent = MOOD_PALETTES.get(sc.get("mood", "science_teal"), MOOD_PALETTES["science_teal"])
     svg_bg = _sanitize_svg_fragment(sc.get("svg_bg", ""))
@@ -609,13 +761,17 @@ def _build_captions_html(words: list[dict], total_dur: float) -> str:
 def build_hyperframes_project(ep: dict, scene_durs: list[float], total_dur: float, word_events: list[dict], voice_wav: Path, fps: int = 30) -> Path:
     comp_dir = HF_PROJECT_DIR / "compositions"
     audio_dir = HF_PROJECT_DIR / "assets" / "audio"
+    images_dir = HF_PROJECT_DIR / "assets" / "images"
     fonts_dir = HF_PROJECT_DIR / "assets" / "fonts"
     if comp_dir.exists():
         shutil.rmtree(comp_dir)
     if audio_dir.exists():
         shutil.rmtree(audio_dir)
+    if images_dir.exists():
+        shutil.rmtree(images_dir)
     comp_dir.mkdir(parents=True, exist_ok=True)
     audio_dir.mkdir(parents=True, exist_ok=True)
+    images_dir.mkdir(parents=True, exist_ok=True)
     fonts_dir.mkdir(parents=True, exist_ok=True)
 
     # Copy local Montserrat fonts so offline/cloud builds never depend on network
@@ -646,10 +802,15 @@ def build_hyperframes_project(ep: dict, scene_durs: list[float], total_dur: floa
         sc_id = f"scene-{idx+1:02d}"
         sc_start = round(cursor, 3)
         sc_dur = round(dur, 3)
-        (comp_dir / f"{sc_id}.html").write_text(
-            _build_scene_html(sc_id, sc, dur, idx, idx == 0, hook_badge),
-            encoding="utf-8",
-        )
+        img_src_raw = sc.get("image_path")
+        if img_src_raw and Path(img_src_raw).exists():
+            src_img = Path(img_src_raw)
+            dst_name = f"{sc_id}{src_img.suffix.lower() or '.png'}"
+            shutil.copy2(src_img, images_dir / dst_name)
+            scene_html = _build_image_scene_html(sc_id, sc, dur, idx, idx == 0, hook_badge, f"assets/images/{dst_name}")
+        else:
+            scene_html = _build_scene_html(sc_id, sc, dur, idx, idx == 0, hook_badge)
+        (comp_dir / f"{sc_id}.html").write_text(scene_html, encoding="utf-8")
         hosts_html.append(
             f'      <div id="{sc_id}" data-composition-id="{sc_id}" data-composition-src="compositions/{sc_id}.html" '
             f'data-start="{sc_start}" data-duration="{sc_dur}" data-track-index="0" data-track-kind="graphics" '
@@ -795,6 +956,7 @@ def main():
     import argparse
     parser = argparse.ArgumentParser(description="2D Vector Explainer Engine via HyperFrames (PC-free Cloud Automation)")
     parser.add_argument("--topic", type=str, default="", help="Tema específico para generar")
+    parser.add_argument("--episode-json", type=str, default="", help="Ruta a JSON de episodio pre-armado (ej. con imágenes de Flow MCP)")
     parser.add_argument("--episode-id", type=str, default="", help="Re-renderizar un episodio del catálogo")
     parser.add_argument("--fps", type=int, default=30, help="Frame rate (default 30, optional 60)")
     parser.add_argument("--quality", type=str, default="looks", help="HyperFrames quality: draft|looks|delivery")
@@ -803,7 +965,9 @@ def main():
 
     catalog = json.loads(CATALOG_FILE.read_text(encoding="utf-8")) if CATALOG_FILE.exists() else []
     ep = None
-    if args.episode_id:
+    if args.episode_json and Path(args.episode_json).exists():
+        ep = json.loads(Path(args.episode_json).read_text(encoding="utf-8"))
+    elif args.episode_id:
         ep = next((e for e in catalog if e["id"] == args.episode_id), None)
 
     if not ep:
