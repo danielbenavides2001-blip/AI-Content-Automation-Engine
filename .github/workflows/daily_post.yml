@@ -61,39 +61,15 @@ jobs:
           python-version: '3.11'
           cache: 'poetry'
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: 'flows/image_content_generator/remotion/package-lock.json'
-
-      - name: Install Remotion Dependencies
-        run: |
-          cd flows/image_content_generator/remotion
-          npm ci || npm install
-          npx remotion browser ensure
-
       - name: Install Linux dependencies
         run: |
           sudo apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1
-
-      - name: Prepare Cache Directory
-        run: mkdir -p ~/.local/share/tts
-
-      - name: Cache Coqui XTTS Model
-        uses: actions/cache@v4
-        with:
-          path: ~/.local/share/tts
-          key: coqui-xtts-v2-cache-v1
-          restore-keys: |
-            coqui-xtts-v2-cache-
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg
 
       - name: Install dependencies
         run: |
           poetry install
-          poetry run pip install edge-tts gradio_client google-genai pillow numpy requests openai-whisper
+          poetry run pip install edge-tts gradio_client google-genai pillow numpy requests
 
       - name: Create GCP Credentials (Optional)
         continue-on-error: true

@@ -184,6 +184,7 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown ni texto extra) con esta estr
   "id": "{ep_id}",
   "pillar": "{pillar_code}",
   "hook_banner": "TITULAR CORTO EN MAYÚSCULAS CON CIFRA O PARADOJA (4 A 6 PALABRAS)",
+  "mid_callout": "DATO CLAVE DEL GIRO EN MAYÚSCULAS (3 A 5 PALABRAS)",
   "title": "Titular atrapante y directo al grano (máximo 72 caracteres, 2 emojis al final, sin corchetes)",
   "description": "Explicación fascinante de 2 líneas + pregunta orgánica que genere debate técnico/económico + 5 hashtags relevantes",
   "beats": [
@@ -252,29 +253,44 @@ def _probe_duration(path: Path) -> float:
     return float(res.stdout.strip())
 
 
-async def _edge_tts_save(text: str, out_mp3: Path, voice: str = "es-US-AlonsoNeural", rate: str = "+6%", pitch: str = "-2Hz"):
+async def _edge_tts_save_with_words(text: str, out_mp3: Path, voice: str = "es-US-AlonsoNeural", rate: str = "+10%", pitch: str = "-2Hz") -> list[dict]:
     import edge_tts
-    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
-    await comm.save(str(out_mp3))
+    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
+    words: list[dict] = []
+    with open(out_mp3, "wb") as f:
+        async for chunk in comm.stream():
+            ctype = chunk.get("type")
+            if ctype == "audio":
+                f.write(chunk["data"])
+            elif ctype == "WordBoundary":
+                tok = str(chunk.get("text", "")).strip(".,;:!?¿¡\"'()—-").upper()
+                if tok:
+                    ws = float(chunk["offset"]) / 1e7
+                    wd = float(chunk["duration"]) / 1e7
+                    words.append({"word": tok, "start": ws, "end": ws + max(0.06, wd)})
+    return words
 
 
-def synthesize_beats_voice(beats: list[dict], work_dir: Path) -> tuple[Path, list[float], float]:
-    """Synthesizes each beat with authoritative documentary cadence, trims dead air, and returns exact durations."""
+def synthesize_beats_voice(beats: list[dict], work_dir: Path) -> tuple[Path, list[float], float, list[dict]]:
+    """Synthesizes each beat with Edge-TTS, extracts exact WordBoundary timestamps aligned to trimmed audio, and returns total duration."""
     clean_wavs: list[Path] = []
     beat_durs: list[float] = []
+    all_words: list[dict] = []
+    cursor = 0.0
 
     for idx, b in enumerate(beats):
         raw_mp3 = work_dir / f"beat_{idx+1:02d}_raw.mp3"
         clean_wav = work_dir / f"beat_{idx+1:02d}_clean.wav"
         text = b["narration"].strip()
         ok_tts = False
+        raw_words: list[dict] = []
         for voice, rate, pitch in (
             ("es-US-AlonsoNeural", "+10%", "-2Hz"),
             ("es-MX-JorgeNeural", "+10%", "-2Hz"),
         ):
             for attempt in range(2):
                 try:
-                    asyncio.run(_edge_tts_save(text, raw_mp3, voice=voice, rate=rate, pitch=pitch))
+                    raw_words = asyncio.run(_edge_tts_save_with_words(text, raw_mp3, voice=voice, rate=rate, pitch=pitch))
                     if raw_mp3.exists() and raw_mp3.stat().st_size > 1000:
                         ok_tts = True
                         break
@@ -285,9 +301,12 @@ def synthesize_beats_voice(beats: list[dict], work_dir: Path) -> tuple[Path, lis
                 break
 
         pad = 0.14 if idx < len(beats) - 1 else 0.35
+        trim_start = max(0.0, raw_words[0]["start"] - 0.02) if raw_words else 0.0
+        trim_end = (raw_words[-1]["end"] + 0.04) if raw_words else None
+        atrim = f"atrim=start={trim_start:.3f}:end={trim_end:.3f}," if trim_end else f"atrim=start={trim_start:.3f},"
         af_voice = (
+            f"{atrim}asetpts=PTS-STARTPTS,"
             f"equalizer=f=130:width_type=o:width=2:g=2.0,"
-            f"silenceremove=start_periods=1:start_duration=0.02:start_threshold=-42dB:stop_periods=-1:stop_duration=0.18:stop_threshold=-42dB,"
             f"afade=t=in:st=0:d=0.01,apad=pad_dur={pad:.2f}"
         )
         try:
@@ -300,14 +319,26 @@ def synthesize_beats_voice(beats: list[dict], work_dir: Path) -> tuple[Path, lis
             if dur < 0.4:
                 raise ValueError("trimmed audio too short")
         except Exception:
+            trim_start = 0.0
             subprocess.run([
                 "ffmpeg", "-y", "-i", str(raw_mp3),
                 "-af", f"apad=pad_dur={pad:.2f}",
                 "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(clean_wav),
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             dur = _probe_duration(clean_wav)
+
+        if raw_words:
+            for rw in raw_words:
+                ws = max(0.0, rw["start"] - trim_start)
+                we = min(dur - 0.03, max(ws + 0.06, rw["end"] - trim_start))
+                all_words.append({"word": rw["word"], "start": cursor + ws, "end": cursor + we})
+        else:
+            tokens = [t.strip(".,;:!?¿¡\"'()—-").upper() for t in text.split() if t.strip(".,;:!?¿¡\"'()—-")]
+            all_words.extend(_align_script_to_whisper(tokens, [], cursor, dur))
+
         beat_durs.append(dur)
         clean_wavs.append(clean_wav)
+        cursor += dur
 
     concat_txt = work_dir / "voice_concat.txt"
     concat_txt.write_text("\n".join(f"file '{w.resolve().as_posix()}'" for w in clean_wavs) + "\n", encoding="utf-8")
@@ -320,7 +351,7 @@ def synthesize_beats_voice(beats: list[dict], work_dir: Path) -> tuple[Path, lis
     except Exception:
         shutil.copy2(raw_voice, dry_voice)
     total_dur = _probe_duration(dry_voice)
-    return dry_voice, beat_durs, total_dur
+    return dry_voice, beat_durs, total_dur, all_words
 
 
 def build_doc_soundbed(total_dur: float, beat_durs: list[float], out_wav: Path):
@@ -411,7 +442,7 @@ def _transcode_video_safe(raw_mp4: Path, norm_mp4: Path, dur: float) -> bool:
             loop_txt = raw_mp4.with_suffix(".concat.txt")
             loop_txt.write_text("\n".join(f"file '{raw_mp4.resolve().as_posix()}'" for _ in range(reps)) + "\n", encoding="utf-8")
             src_args = ["-f", "concat", "-safe", "0", "-i", str(loop_txt)]
-        vf = "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd,crop=1080:1920,setsar=1,cas=strength=0.68,eq=contrast=1.12:saturation=1.20:brightness=-0.01,fps=30"
+        vf = "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd,crop=1080:1920,setsar=1,cas=strength=0.70,eq=contrast=1.12:saturation=1.20:brightness=-0.01,vignette=angle=PI/7,fps=60"
         subprocess.run([
             "ffmpeg", "-y", *src_args,
             "-t", f"{dur:.3f}", "-vf", vf,
@@ -444,24 +475,25 @@ def _search_pexels_unused(query: str, used_ids: set[str], out_raw: Path, norm_mp
                 if r.status_code != 200:
                     continue
                 vids = r.json().get("videos", [])
-                scored = [(v, _relevance_score(query, str(v.get("url", "")))) for v in vids]
-                scored = [pair for pair in scored if pair[1] >= 2]
-                scored.sort(key=lambda pair: pair[1], reverse=True)
-                for v, _ in scored:
-                    vid = f"pexels_{v['id']}"
-                    if not _claim_id(vid, used_ids, used_lock):
-                        continue
-                    files = [f for f in v.get("video_files", []) if (f.get("width") or 0) >= 720 or (f.get("height") or 0) >= 720]
-                    if not files:
-                        files = v.get("video_files", [])
-                    if not files:
+                scored_all = [(v, _relevance_score(query, str(v.get("url", "")))) for v in vids]
+                for min_score in (2, 1):
+                    scored = [pair for pair in scored_all if pair[1] >= min_score]
+                    scored.sort(key=lambda pair: pair[1], reverse=True)
+                    for v, _ in scored:
+                        vid = f"pexels_{v['id']}"
+                        if not _claim_id(vid, used_ids, used_lock):
+                            continue
+                        files = [f for f in v.get("video_files", []) if (f.get("width") or 0) >= 720 or (f.get("height") or 0) >= 720]
+                        if not files:
+                            files = v.get("video_files", [])
+                        if not files:
+                            _release_id(vid, used_ids, used_lock)
+                            continue
+                        files.sort(key=lambda f: abs(min(f.get("width", 0), f.get("height", 0)) - 1080))
+                        if _download_stream(files[0]["link"], out_raw) and _transcode_video_safe(out_raw, norm_mp4, dur):
+                            Messenger.info(f"  📹 Pexels clip coherente [{vid}] para '{qv}'")
+                            return True
                         _release_id(vid, used_ids, used_lock)
-                        continue
-                    files.sort(key=lambda f: abs(min(f.get("width", 0), f.get("height", 0)) - 1080))
-                    if _download_stream(files[0]["link"], out_raw) and _transcode_video_safe(out_raw, norm_mp4, dur):
-                        Messenger.info(f"  📹 Pexels clip coherente [{vid}] para '{qv}'")
-                        return True
-                    _release_id(vid, used_ids, used_lock)
             except Exception:
                 continue
     return False
@@ -479,19 +511,20 @@ def _search_pixabay_unused(query: str, used_ids: set[str], out_raw: Path, norm_m
             if r.status_code != 200:
                 continue
             hits = r.json().get("hits", [])
-            scored = [(h, _relevance_score(query, str(h.get("tags", "")))) for h in hits]
-            scored = [pair for pair in scored if pair[1] >= 2]
-            scored.sort(key=lambda pair: pair[1], reverse=True)
-            for h, _ in scored:
-                vid = f"pixabay_{h['id']}"
-                if not _claim_id(vid, used_ids, used_lock):
-                    continue
-                v_info = h.get("videos", {}).get("large") or h.get("videos", {}).get("medium") or {}
-                url = v_info.get("url")
-                if url and _download_stream(url, out_raw) and _transcode_video_safe(out_raw, norm_mp4, dur):
-                    Messenger.info(f"  📹 Pixabay clip coherente [{vid}] para '{qv}'")
-                    return True
-                _release_id(vid, used_ids, used_lock)
+            scored_all = [(h, _relevance_score(query, str(h.get("tags", "")))) for h in hits]
+            for min_score in (2, 1):
+                scored = [pair for pair in scored_all if pair[1] >= min_score]
+                scored.sort(key=lambda pair: pair[1], reverse=True)
+                for h, _ in scored:
+                    vid = f"pixabay_{h['id']}"
+                    if not _claim_id(vid, used_ids, used_lock):
+                        continue
+                    v_info = h.get("videos", {}).get("large") or h.get("videos", {}).get("medium") or {}
+                    url = v_info.get("url")
+                    if url and _download_stream(url, out_raw) and _transcode_video_safe(out_raw, norm_mp4, dur):
+                        Messenger.info(f"  📹 Pixabay clip coherente [{vid}] para '{qv}'")
+                        return True
+                    _release_id(vid, used_ids, used_lock)
         except Exception:
             continue
     return False
@@ -510,7 +543,7 @@ def _create_emergency_motion_clip(norm_mp4: Path, dur: float, idx: int) -> Path:
     subprocess.run([
         "ffmpeg", "-y", "-loop", "1", "-i", str(img_path),
         "-t", f"{dur:.3f}",
-        "-vf", "scale=1200:2134,zoompan=z='min(zoom+0.0018,1.18)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,pix_fmt=yuv420p",
+        "-vf", "scale=1200:2134,zoompan=z='min(zoom+0.0012,1.18)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=60,pix_fmt=yuv420p",
         "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", str(norm_mp4),
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return norm_mp4
@@ -587,40 +620,41 @@ def _align_script_to_whisper(tokens: list[str], w_words: list[tuple[float, float
     return out
 
 
-def make_viral_pop_subtitles(audio_wav: Path, out_ass: Path, beats: Optional[list[dict]] = None, beat_durs: Optional[list[float]] = None, work_dir: Optional[Path] = None):
+def make_viral_pop_subtitles(audio_wav: Path, out_ass: Path, beats: Optional[list[dict]] = None, beat_durs: Optional[list[float]] = None, work_dir: Optional[Path] = None, precomputed_words: Optional[list[dict]] = None):
     """Generates 2-4 word karaoke subtitles in Master Style (White #FFFFFF + Pastel Pink #EA8DF0 active word, heavy black outline)."""
-    words: list[dict] = []
-    try:
-        import torch
-        import whisper
+    words: list[dict] = list(precomputed_words) if precomputed_words else []
+    if not words:
+        try:
+            import torch
+            import whisper
 
-        device = "cuda" if torch.cuda.is_available() else "cpu"
-        model = whisper.load_model("base", device=device)
+            device = "cuda" if torch.cuda.is_available() else "cpu"
+            model = whisper.load_model("base", device=device)
 
-        if beats and beat_durs and work_dir:
-            cursor = 0.0
-            for idx, (b, d) in enumerate(zip(beats, beat_durs)):
-                tokens = [t.strip(".,;:!?¿¡").upper() for t in b.get("narration", "").split() if t.strip(".,;:!?¿¡")]
-                b_wav = work_dir / f"beat_{idx+1:02d}_clean.wav"
-                w_times: list[tuple[float, float]] = []
-                if b_wav.exists():
-                    res = model.transcribe(str(b_wav), word_timestamps=True, language="es", condition_on_previous_text=False)
-                    for seg in res.get("segments", []):
-                        for w in seg.get("words", []):
-                            ws, we = float(w["start"]), float(w["end"])
-                            if w.get("word", "").strip() and ws < d - 0.05 and (we - ws) >= 0.02:
-                                w_times.append((ws, we))
-                words.extend(_align_script_to_whisper(tokens, w_times, cursor, d))
-                cursor += d
-        else:
-            res = model.transcribe(str(audio_wav), word_timestamps=True, language="es", condition_on_previous_text=False)
-            for seg in res.get("segments", []):
-                for w in seg.get("words", []):
-                    txt = w["word"].strip().strip(".,;:!?¿¡").upper()
-                    if txt:
-                        words.append({"word": txt, "start": float(w["start"]), "end": float(w["end"])})
-    except Exception as e:
-        Messenger.warning(f"  ⚠️ Whisper fallback a tiempos por golpe visual ({e})")
+            if beats and beat_durs and work_dir:
+                cursor = 0.0
+                for idx, (b, d) in enumerate(zip(beats, beat_durs)):
+                    tokens = [t.strip(".,;:!?¿¡").upper() for t in b.get("narration", "").split() if t.strip(".,;:!?¿¡")]
+                    b_wav = work_dir / f"beat_{idx+1:02d}_clean.wav"
+                    w_times: list[tuple[float, float]] = []
+                    if b_wav.exists():
+                        res = model.transcribe(str(b_wav), word_timestamps=True, language="es", condition_on_previous_text=False)
+                        for seg in res.get("segments", []):
+                            for w in seg.get("words", []):
+                                ws, we = float(w["start"]), float(w["end"])
+                                if w.get("word", "").strip() and ws < d - 0.05 and (we - ws) >= 0.02:
+                                    w_times.append((ws, we))
+                    words.extend(_align_script_to_whisper(tokens, w_times, cursor, d))
+                    cursor += d
+            else:
+                res = model.transcribe(str(audio_wav), word_timestamps=True, language="es", condition_on_previous_text=False)
+                for seg in res.get("segments", []):
+                    for w in seg.get("words", []):
+                        txt = w["word"].strip().strip(".,;:!?¿¡").upper()
+                        if txt:
+                            words.append({"word": txt, "start": float(w["start"]), "end": float(w["end"])})
+        except Exception as e:
+            Messenger.warning(f"  ⚠️ Fallback de subtítulos a tiempos proporcionados ({e})")
 
     if not words and beats and beat_durs:
         cursor = 0.0
@@ -694,11 +728,13 @@ def make_subtle_watermark_badge(out_png: Path, label: str = "ENIGMAIQ • CIENCI
 
 
 def make_floating_hook_card(out_png: Path, hook_text: str):
-    """Compact floating white Hook Card (y=145) visible from 0.000s to 4.200s without covering the whole frame."""
+    """Compact floating white Hook Card (y=148) visible from 0.000s to 4.200s without covering the whole frame."""
     img = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
-    font = ImageFont.truetype(str(FONT_PATH), 42)
-    wrapped = textwrap.wrap(hook_text.strip().upper(), width=24)[:2]
+    clean_hook = re.sub(r"[^\w\sáéíóúüñÁÉÍÓÚÜÑ¿?¡!%$€+\-.,:]", "", hook_text or "").strip().upper()
+    font_size = 38 if len(clean_hook) > 42 else 42
+    font = ImageFont.truetype(str(FONT_PATH), font_size)
+    wrapped = textwrap.wrap(clean_hook, width=26 if len(clean_hook) > 42 else 24)[:3]
     lines_txt = "\n".join(wrapped) if wrapped else "CIENCIA EXTREMA"
     bbox = draw.multiline_textbbox((0, 0), lines_txt, font=font, spacing=10, align="center")
     tw = bbox[2] - bbox[0]
@@ -713,6 +749,35 @@ def make_floating_hook_card(out_png: Path, hook_text: str):
     img.save(out_png)
 
 
+def make_mid_callout_card(out_png: Path, callout_text: str):
+    """Sleek dark-neon retention pill shown briefly at the mid-video Open Loop pivot."""
+    img = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    font = ImageFont.truetype(str(FONT_PATH), 34)
+    wrapped = textwrap.wrap(callout_text.strip().upper(), width=26)[:2]
+    lines_txt = "\n".join(wrapped) if wrapped else "EL GIRO CRÍTICO"
+    bbox = draw.multiline_textbbox((0, 0), lines_txt, font=font, spacing=8, align="center")
+    tw = bbox[2] - bbox[0]
+    th = bbox[3] - bbox[1]
+    pad_x, pad_y = 38, 18
+    box_w = min(920, tw + pad_x * 2)
+    box_h = th + pad_y * 2
+    x0 = (1080 - box_w) // 2
+    y0 = 152
+    draw.rounded_rectangle([(x0, y0), (x0 + box_w, y0 + box_h)], radius=26, fill=(12, 16, 28, 228), outline=(234, 141, 240, 220), width=3)
+    draw.multiline_text((1080 // 2, y0 + pad_y - 3), lines_txt, font=font, fill=(255, 255, 255, 255), spacing=8, align="center", anchor="ma")
+    img.save(out_png)
+
+
+def _derive_mid_callout(ep: dict) -> str:
+    if ep.get("mid_callout"):
+        return str(ep["mid_callout"]).strip()
+    beats = ep.get("beats") or []
+    pivot_idx = min(5, max(0, len(beats) - 1))
+    words = [w.strip(".,;:!?¿¡") for w in beats[pivot_idx].get("narration", "").split() if w.strip()]
+    return " ".join(words[:5]).upper() or "EL VERDADERO SECRETO"
+
+
 def produce_micro_doc(ep: dict, force: bool = False) -> Path:
     t0 = time.time()
     out_mp4 = OUT_DIR / f"{ep['id']}.mp4"
@@ -721,16 +786,16 @@ def produce_micro_doc(ep: dict, force: bool = False) -> Path:
         shutil.rmtree(work_dir, ignore_errors=True)
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    Messenger.info(f"\n🎬 [MICRO-DOC V3] Produciendo: {ep['id']} — {ep['title']}")
+    Messenger.info(f"\n🎬 [MICRO-DOC V4 60FPS] Produciendo: {ep['id']} — {ep['title']}")
 
-    voice_wav, beat_durs, total_dur = synthesize_beats_voice(ep["beats"], work_dir)
-    Messenger.success(f"🎙️ Voz documental lista: {total_dur:.2f}s ({len(ep['beats'])} escenas)")
+    voice_wav, beat_durs, total_dur, word_events = synthesize_beats_voice(ep["beats"], work_dir)
+    Messenger.success(f"🎙️ Voz documental lista: {total_dur:.2f}s ({len(ep['beats'])} escenas, {len(word_events)} palabras exactas)")
 
     bed_wav = work_dir / "soundbed.wav"
     build_doc_soundbed(total_dur, beat_durs, bed_wav)
 
     ass_path = work_dir / "subtitles.ass"
-    make_viral_pop_subtitles(voice_wav, ass_path, beats=ep["beats"], beat_durs=beat_durs, work_dir=work_dir)
+    make_viral_pop_subtitles(voice_wav, ass_path, beats=ep["beats"], beat_durs=beat_durs, work_dir=work_dir, precomputed_words=word_events)
 
     used_ids: set[str] = set()
     used_lock = threading.Lock()
@@ -747,11 +812,17 @@ def produce_micro_doc(ep: dict, force: bool = False) -> Path:
     concat_txt.write_text("\n".join(f"file '{c.resolve().as_posix()}'" for c in clips) + "\n", encoding="utf-8")
 
     badge_png = work_dir / "badge.png"
-    make_subtle_watermark_badge(badge_png)
+    make_subtle_watermark_badge(badge_png, label="ENIGMAIQ • INGENIERÍA & CIENCIA")
 
     hook_png = work_dir / "hook_card.png"
-    hook_text = ep.get("hook_banner") or ep["title"][:42]
+    hook_text = ep.get("hook_banner") or ep["title"]
     make_floating_hook_card(hook_png, hook_text)
+
+    mid_idx = min(5, max(1, len(beat_durs) // 2))
+    mid_start = sum(beat_durs[:mid_idx])
+    mid_end = min(total_dur - 1.5, mid_start + 3.8)
+    mid_png = work_dir / "mid_card.png"
+    make_mid_callout_card(mid_png, _derive_mid_callout(ep))
 
     try:
         rel_fonts = FONTS_DIR.relative_to(BASE_DIR).as_posix()
@@ -760,35 +831,63 @@ def produce_micro_doc(ep: dict, force: bool = False) -> Path:
         rel_fonts = FONTS_DIR.as_posix().replace(":", "\\:")
         rel_ass = ass_path.as_posix().replace(":", "\\:")
 
-    filter_complex = (
-        f"[0:v][1:v]overlay=0:0:shortest=1[v_b];"
-        f"[v_b][2:v]overlay=0:0:enable='between(t,0,4.2)':shortest=1[v_h];"
-        f"[v_h]ass='{rel_ass}':fontsdir='{rel_fonts}'[v_out];"
-        f"[3:a]volume=1.0[va];"
-        f"[4:a]volume=0.13[ba];"
-        f"[va][ba]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.92[a_out]"
+    sfx_path = BASE_DIR / "flows" / "image_content_generator" / "resources" / "sfx" / "swoosh.mp3"
+    has_sfx = sfx_path.exists() and sfx_path.stat().st_size > 1000
+
+    # Video chain: 60fps master + subtle brand badge + animated top progress bar + Hook card (0-4.2s) + Mid Open-Loop callout + Master Karaoke ASS
+    v_chain = (
+        f"[0:v][1:v]overlay=0:0:repeatlast=1[v_b];"
+        f"[v_b][2:v]overlay=0:0:repeatlast=1:enable='between(t,0,4.2)'[v_h];"
+        f"[v_h][3:v]overlay=0:0:repeatlast=1:enable='between(t,{mid_start:.3f},{mid_end:.3f})'[v_m];"
+        f"color=c=#EA8DF0:s=1080x8:r=60:d={total_dur:.3f}[pbar];"
+        f"[v_m][pbar]overlay=x='-1080+1080*t/{total_dur:.3f}':y=0:shortest=1[v_p];"
+        f"[v_p]ass='{rel_ass}':fontsdir='{rel_fonts}'[v_out];"
     )
 
+    if has_sfx:
+        mid_ms = int(round(mid_start * 1000))
+        a_chain = (
+            f"[4:a]asplit=2[va_main][va_sc];"
+            f"[5:a]volume=0.18[ba_raw];"
+            f"[ba_raw][va_sc]sidechaincompress=threshold=0.025:ratio=6:attack=25:release=280[ba_duck];"
+            f"[6:a]volume=0.22,adelay=20|20[sfx1];"
+            f"[7:a]volume=0.20,adelay={mid_ms}|{mid_ms}[sfx2];"
+            f"[va_main][ba_duck][sfx1][sfx2]amix=inputs=4:duration=first:normalize=0,alimiter=limit=0.92[a_out]"
+        )
+        sfx_inputs = ["-i", str(sfx_path), "-i", str(sfx_path)]
+    else:
+        a_chain = (
+            f"[4:a]asplit=2[va_main][va_sc];"
+            f"[5:a]volume=0.18[ba_raw];"
+            f"[ba_raw][va_sc]sidechaincompress=threshold=0.025:ratio=6:attack=25:release=280[ba_duck];"
+            f"[va_main][ba_duck]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.92[a_out]"
+        )
+        sfx_inputs = []
+
+    filter_complex = v_chain + a_chain
+
     is_ci = os.getenv("GITHUB_ACTIONS") == "true" or os.getenv("CI") == "true"
-    v_codec = ["-c:v", "libx264", "-preset", "veryfast" if is_ci else "fast", "-crf", "18"]
+    v_codec = ["-c:v", "libx264", "-preset", "veryfast" if is_ci else "fast", "-crf", "17"]
 
     subprocess.run([
         "ffmpeg", "-y",
         "-f", "concat", "-safe", "0", "-i", str(concat_txt),
-        "-loop", "1", "-framerate", "30", "-i", str(badge_png),
-        "-loop", "1", "-framerate", "30", "-i", str(hook_png),
+        "-i", str(badge_png),
+        "-i", str(hook_png),
+        "-i", str(mid_png),
         "-i", str(voice_wav),
         "-i", str(bed_wav),
+        *sfx_inputs,
         "-filter_complex", filter_complex,
         "-map", "[v_out]", "-map", "[a_out]",
         "-t", f"{total_dur:.3f}", "-shortest",
-        *v_codec, "-pix_fmt", "yuv420p", "-r", "30",
+        *v_codec, "-pix_fmt", "yuv420p", "-r", "60",
         "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
         str(out_mp4),
     ], check=True, cwd=str(BASE_DIR), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     sz = out_mp4.stat().st_size / (1024 * 1024)
-    Messenger.success(f"🎉 MICRO-DOC V3 LISTO: {out_mp4.name} ({sz:.1f} MB, {total_dur:.2f}s) en {time.time()-t0:.1f}s")
+    Messenger.success(f"🎉 MICRO-DOC V4 60FPS LISTO: {out_mp4.name} ({sz:.1f} MB, {total_dur:.2f}s) en {time.time()-t0:.1f}s")
     return out_mp4
 
 
