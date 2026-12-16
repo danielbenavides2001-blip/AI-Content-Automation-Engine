@@ -476,7 +476,7 @@ def _build_image_scene_html(sc_id: str, sc: dict, dur: float, idx: int, is_first
     .diag-label {{
       position: absolute;
       left: 50%;
-      top: 1520px;
+      top: 1585px;
       margin-left: -300px;
       width: 600px;
       text-align: center;
@@ -910,6 +910,222 @@ def build_hyperframes_project(ep: dict, scene_durs: list[float], total_dur: floa
     return HF_PROJECT_DIR
 
 
+def _fmt_ass(sec: float) -> str:
+    h = int(sec // 3600)
+    m = int((sec % 3600) // 60)
+    s = int(sec % 60)
+    cs = int(round((sec - int(sec)) * 100))
+    if cs >= 100:
+        s += 1
+        cs = 0
+    return f"{h:01d}:{m:02d}:{s:02d}.{cs:02d}"
+
+
+def _build_fast_ass_and_overlays(ep: dict, scene_durs: list[float], total_dur: float, word_events: list[dict], work_dir: Path) -> tuple[Path, Path, list[tuple[Path, float, float]]]:
+    """Generates upper-third karaoke ASS subtitles + PNG scrim/hook/label overlays for fast FFmpeg render."""
+    from PIL import Image, ImageDraw, ImageFont
+    import textwrap
+
+    font_bold = str(FONTS_DIR / "Montserrat-Bold.ttf")
+    words_upper = [{"word": w["word"].upper(), "start": w["start"], "end": w["end"]} for w in word_events]
+    phrases = _group_words_into_phrases(words_upper, total_dur)
+
+    # Upper-third captions (Alignment=8 top-center, MarginV=235) matching HyperFrames layout
+    ass_lines = [
+        "[Script Info]",
+        "ScriptType: v4.00+",
+        "PlayResX: 1080",
+        "PlayResY: 1920",
+        "",
+        "[V4+ Styles]",
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+        "Style: Upper,Montserrat,56,&H00FFFFFF,&H00F08DEA,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,4,3,8,90,90,235,1",
+        "",
+        "[Events]",
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+    ]
+    for ph in phrases:
+        p_start, p_end, chunk = ph["start"], ph["end"], ph["words"]
+        for k in range(len(chunk)):
+            ws = p_start if k == 0 else max(p_start, chunk[k]["start"])
+            we = p_end if k == len(chunk) - 1 else max(ws + 0.04, min(p_end, chunk[k + 1]["start"]))
+            if we <= ws:
+                continue
+            rendered = []
+            for j, item in enumerate(chunk):
+                if j == k:
+                    rendered.append(f"{{\\c&H00F08DEA&}}{item['word']}{{\\c&H00FFFFFF&}}")
+                elif j < k:
+                    rendered.append(item["word"])
+                else:
+                    rendered.append(f"{{\\c&H60FFFFFF&}}{item['word']}{{\\c&H00FFFFFF&}}")
+            ass_lines.append(f"Dialogue: 0,{_fmt_ass(ws)},{_fmt_ass(we)},Upper,,0,0,0,,{' '.join(rendered)}")
+    ass_path = work_dir / "captions_upper.ass"
+    ass_path.write_text("\n".join(ass_lines) + "\n", encoding="utf-8")
+
+    # Reusable top+bottom dark gradient scrim + optional first-scene hook pill
+    scrim_img = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    px = scrim_img.load()
+    for y in range(520):
+        a = int(218 * ((1.0 - y / 520.0) ** 1.35))
+        for x in range(1080):
+            px[x, y] = (8, 11, 20, a)
+    for y in range(1440, 1920):
+        a = int(215 * (((y - 1440) / 480.0) ** 1.25))
+        for x in range(1080):
+            px[x, y] = (8, 11, 20, a)
+    scrim_path = work_dir / "scrim.png"
+    scrim_img.save(scrim_path)
+
+    f_hook = ImageFont.truetype(font_bold, 24)
+    f_lbl = ImageFont.truetype(font_bold, 36)
+    overlays: list[tuple[Path, float, float]] = []
+
+    hook_badge = (ep.get("hook_badge") or "").strip().upper()
+    if hook_badge and scene_durs:
+        h_img = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+        d = ImageDraw.Draw(h_img)
+        d.rounded_rectangle([(290, 118), (790, 174)], radius=28, fill=(12, 16, 28, 220), outline=(139, 147, 248, 235), width=2)
+        d.text((540, 146), f"•  {hook_badge}", font=f_hook, fill=(255, 255, 255, 255), anchor="mm")
+        h_path = work_dir / "hook_pill.png"
+        h_img.save(h_path)
+        overlays.append((h_path, 0.0, scene_durs[0]))
+
+    cursor = 0.0
+    for idx, (sc, dur) in enumerate(zip(ep["scenes"], scene_durs)):
+        lbl = str(sc.get("label") or "").strip().upper()
+        if lbl:
+            _, _, c_hex = MOOD_PALETTES.get(sc.get("mood", "science_teal"), MOOD_PALETTES["science_teal"])
+            rgb = tuple(int(c_hex[k:k+2], 16) for k in (1, 3, 5))
+            l_img = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+            d = ImageDraw.Draw(l_img)
+            wrapped = "\n".join(textwrap.wrap(lbl, width=22)[:2])
+            bbox = d.multiline_textbbox((0, 0), wrapped, font=f_lbl, spacing=8, align="center")
+            bw = min(900, (bbox[2] - bbox[0]) + 84)
+            bh = (bbox[3] - bbox[1]) + 38
+            x0, y0 = (1080 - bw) // 2, 1585
+            d.rounded_rectangle([(x0, y0), (x0 + bw, y0 + bh)], radius=28, fill=(12, 16, 28, 226), outline=(*rgb, 215), width=3)
+            d.multiline_text((540, y0 + bh // 2), wrapped, font=f_lbl, fill=(255, 255, 255, 255), spacing=8, align="center", anchor="mm")
+            lp = work_dir / f"lbl_{idx+1:02d}.png"
+            l_img.save(lp)
+            overlays.append((lp, cursor + 0.12, cursor + dur - 0.05))
+        cursor += dur
+
+    return ass_path, scrim_path, overlays
+
+
+def _render_ken_burns_image(args_tuple: tuple[int, Path, float, Path, int]) -> Path:
+    idx, img_path, dur, out_clip, fps = args_tuple
+    frames = max(2, int(round(dur * fps)))
+    m = idx % 4
+    if m == 0:
+        z, x, y = "min(zoom+0.0009,1.12)", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+    elif m == 1:
+        z, x, y = "if(lte(on,1),1.12,max(1.001,zoom-0.0009))", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+    elif m == 2:
+        z, x, y = "1.10", f"if(lte(on,1),0,(iw-iw/zoom)*(on/{frames}))", "ih/2-(ih/zoom/2)"
+    else:
+        z, x, y = "1.10", "iw/2-(iw/zoom/2)", f"if(lte(on,1),(ih-ih/zoom),(ih-ih/zoom)*(1-on/{frames}))"
+    vf = f"scale=1200:2134:force_original_aspect_ratio=increase:flags=lanczos,crop=1200:2134,zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s=1080x1920:fps={fps},setsar=1,cas=strength=0.45"
+    subprocess.run([
+        "ffmpeg", "-y", "-loop", "1", "-i", str(img_path),
+        "-t", f"{dur:.3f}", "-vf", vf,
+        "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(out_clip),
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return out_clip
+
+
+def produce_fast_ffmpeg_explainer(ep: dict, fps: int = 30, include_bgm: bool = False, out_name: Optional[str] = None) -> Path:
+    """Renders Flow/image-based 10-scene explainers via parallel FFmpeg Ken Burns (~25-45s instead of 3.5m Chrome capture)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    t0 = time.time()
+    work_dir = BASE_DIR / "scratch" / "hf_fast" / ep["id"]
+    if work_dir.exists():
+        shutil.rmtree(work_dir, ignore_errors=True)
+    work_dir.mkdir(parents=True, exist_ok=True)
+
+    Messenger.info(f"\n⚡ [FAST FFmpeg EXPLAINER {fps}FPS] Produciendo: {ep['id']} — {ep['title']}")
+    voice_wav = work_dir / "voice_master.wav"
+    scene_durs, total_dur, word_events = synthesize_explainer_audio(ep["scenes"], work_dir, voice_wav)
+    Messenger.success(f"🎙️ Audio listo: {total_dur:.2f}s ({len(ep['scenes'])} escenas, {len(word_events)} palabras)")
+
+    ass_path, scrim_path, overlays = _build_fast_ass_and_overlays(ep, scene_durs, total_dur, word_events, work_dir)
+    tasks = [
+        (i, Path(sc["image_path"]), dur, work_dir / f"clip_{i+1:02d}.mp4", fps)
+        for i, (sc, dur) in enumerate(zip(ep["scenes"], scene_durs))
+    ]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        clips = list(pool.map(_render_ken_burns_image, tasks))
+
+    concat_txt = work_dir / "clips.txt"
+    concat_txt.write_text("\n".join(f"file '{c.resolve().as_posix()}'" for c in clips) + "\n", encoding="utf-8")
+
+    cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-i", str(scrim_path)]
+    for ov_path, _, _ in overlays:
+        cmd.extend(["-i", str(ov_path)])
+    v_idx = 2 + len(overlays)
+    cmd.extend(["-i", str(voice_wav)])
+
+    extra_a = []
+    if SFX_SWOOSH.exists():
+        mid_ms = int(round(sum(scene_durs[: max(1, len(scene_durs) // 2)]) * 1000))
+        cmd.extend(["-i", str(SFX_SWOOSH), "-i", str(SFX_SWOOSH)])
+        extra_a.append(("sfx", v_idx + 1, v_idx + 2, mid_ms))
+    if include_bgm and BG_MUSIC_DIR.exists():
+        tracks = list(BG_MUSIC_DIR.glob("*.mp3"))
+        if tracks:
+            bgm_i = v_idx + 1 + (2 if extra_a else 0)
+            cmd.extend(["-stream_loop", "-1", "-i", str(random.choice(tracks))])
+            extra_a.append(("bgm", bgm_i))
+
+    fc_parts = ["[0:v][1:v]overlay=0:0:repeatlast=1[vs]"]
+    last_v = "vs"
+    for k, (_, t_on, t_off) in enumerate(overlays):
+        nxt_v = f"vo{k}"
+        fc_parts.append(f"[{last_v}][{2+k}:v]overlay=0:0:repeatlast=1:enable='between(t,{t_on:.3f},{t_off:.3f})'[{nxt_v}]")
+        last_v = nxt_v
+
+    try:
+        rel_fonts = FONTS_DIR.relative_to(BASE_DIR).as_posix()
+        rel_ass = ass_path.relative_to(BASE_DIR).as_posix()
+    except Exception:
+        rel_fonts = FONTS_DIR.as_posix().replace(":", "\\:")
+        rel_ass = ass_path.as_posix().replace(":", "\\:")
+
+    fc_parts.append(f"color=c=#EA8DF0:s=1080x8:r={fps}:d={total_dur:.3f}[pbar]")
+    fc_parts.append(f"[{last_v}][pbar]overlay=x='-1080+1080*t/{total_dur:.3f}':y=0:shortest=1[vp]")
+    fc_parts.append(f"[vp]ass='{rel_ass}':fontsdir='{rel_fonts}'[v_out]")
+
+    a_inputs = [f"[{v_idx}:a]volume=1.0[va]"]
+    mix_tags = ["[va]"]
+    for item in extra_a:
+        if item[0] == "sfx":
+            _, s1, s2, mms = item
+            a_inputs.append(f"[{s1}:a]volume=0.22[sa1]")
+            a_inputs.append(f"[{s2}:a]volume=0.20,adelay={mms}|{mms}[sa2]")
+            mix_tags.extend(["[sa1]", "[sa2]"])
+        elif item[0] == "bgm":
+            _, bi = item
+            a_inputs.append(f"[{bi}:a]volume=0.14[ba]")
+            mix_tags.append("[ba]")
+    fc_parts.extend(a_inputs)
+    fc_parts.append(f"{''.join(mix_tags)}amix=inputs={len(mix_tags)}:duration=first:normalize=0,alimiter=limit=0.92[a_out]")
+
+    out_mp4 = OUT_DIR / (out_name or f"{ep['id']}.mp4")
+    cmd.extend([
+        "-filter_complex", ";".join(fc_parts),
+        "-map", "[v_out]", "-map", "[a_out]",
+        "-t", f"{total_dur:.3f}", "-shortest",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-r", str(fps),
+        "-c:a", "aac", "-b:a", "256k", "-ar", "48000", str(out_mp4),
+    ])
+    subprocess.run(cmd, check=True, cwd=str(BASE_DIR), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    sz = out_mp4.stat().st_size / (1024 * 1024)
+    Messenger.success(f"🎉 FAST EXPLAINER LISTO: {out_mp4.name} ({sz:.1f} MB, {total_dur:.2f}s) en {time.time()-t0:.1f}s")
+    return out_mp4
+
+
 def produce_hyperframes_explainer(ep: dict, fps: int = 30, quality: str = "looks", include_bgm: bool = False) -> Path:
     t0 = time.time()
     work_dir = BASE_DIR / "scratch" / "hf_explainer" / ep["id"]
@@ -961,6 +1177,7 @@ def main():
     parser.add_argument("--fps", type=int, default=30, help="Frame rate (default 30, optional 60)")
     parser.add_argument("--quality", type=str, default="looks", help="HyperFrames quality: draft|looks|delivery")
     parser.add_argument("--with-bgm", action="store_true", help="Incluir música de fondo (desactivada por defecto)")
+    parser.add_argument("--fast-render", action="store_true", help="Renderizado rápido FFmpeg en paralelo (ideal para escenas con imágenes de Flow)")
     parser.add_argument("--upload", action="store_true", help="Publicar en Facebook Reels")
     args = parser.parse_args()
 
@@ -981,7 +1198,10 @@ def main():
         catalog.append(ep)
         CATALOG_FILE.write_text(json.dumps(catalog, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    out_mp4 = produce_hyperframes_explainer(ep, fps=args.fps, quality=args.quality, include_bgm=args.with_bgm)
+    if args.fast_render and all(sc.get("image_path") and Path(sc["image_path"]).exists() for sc in ep.get("scenes", [])):
+        out_mp4 = produce_fast_ffmpeg_explainer(ep, fps=args.fps, include_bgm=args.with_bgm)
+    else:
+        out_mp4 = produce_hyperframes_explainer(ep, fps=args.fps, quality=args.quality, include_bgm=args.with_bgm)
 
     if args.upload and out_mp4.exists():
         fb = FacebookTool(
