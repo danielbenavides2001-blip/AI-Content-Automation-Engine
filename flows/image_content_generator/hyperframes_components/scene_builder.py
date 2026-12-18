@@ -12,6 +12,7 @@ from pathlib import Path
 
 COMP_DIR = Path(__file__).resolve().parent
 ASSETS_SVG_DIR = COMP_DIR / "assets_svg"
+LIB_THREE_JS = COMP_DIR / "lib" / "three.min.js"
 MANIFEST_FILE = COMP_DIR / "manifest.json"
 REPO_BASE = COMP_DIR.parents[2]
 FONTS_DIR = REPO_BASE / "flows" / "curiosity_image_generator" / "resources" / "fonts"
@@ -143,7 +144,15 @@ SHARED_SVG_DEFS = """
     </defs>
 """
 
+THREEJS_COMPONENTS = {
+    "threejs_dna_helix": "True 3D WebGL rotating DNA double helix with PBR nucleotide rungs and ascending camera dive",
+    "threejs_neuron_synapse": "True 3D WebGL neuron soma with 7 curved TubeGeometry axons firing glowing neurotransmitter spheres",
+    "threejs_cell_membrane": "True 3D WebGL lipid bilayer sphere wall with opening ion-channel gate and interacting 3D pathogens/ions",
+    "threejs_blood_tunnel": "True 3D WebGL camera fly-through inside an artery tunnel with tumbling red blood cells and O2 orbs",
+}
+
 PROCEDURAL_COMPONENTS = {
+    **THREEJS_COMPONENTS,
     "hand_nerve": "Detailed anatomical human hand & forearm with muscle shading, creases, translucent bones & tingling nerve branches",
     "blood_vs_nerve": "Cylindrical red blood vessel with flowing red blood cells contrasted with glowing golden neural cable",
     "nerve_to_brain": "Bundle of 5 curved nerve fibers shooting glowing electrical impulses upward into a pulsing human brain",
@@ -639,6 +648,212 @@ def _build_procedural_js(comp: str, params: dict, scene_idx: int, is_first: bool
 """
 
 
+def _build_threejs_scene_js(comp: str, is_first: bool, accent: str) -> str:
+    cam_in_js = (
+        'tl.fromTo(camIn, { scale: 1.12, y: 32, svgOrigin: "540 800" }, { scale: 1.0, y: 0, duration: 0.44, ease: "power3.out" }, 0);'
+        if not is_first
+        else ""
+    )
+    if comp == "threejs_dna_helix":
+        body_js = """
+      const group = new THREE.Group();
+      scene.add(group);
+      const railGeo = new THREE.SphereGeometry(0.16, 20, 20);
+      const rungGeo = new THREE.CylinderGeometry(0.055, 0.055, 1.85, 12);
+      const matA = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.35, metalness: 0.25, emissive: 0x0ea5e9, emissiveIntensity: 0.35 });
+      const matB = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.35, metalness: 0.25, emissive: 0xd97706, emissiveIntensity: 0.35 });
+      const matRung = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.48, metalness: 0.18 });
+      const rungs = 18;
+      for (let i = 0; i < rungs; i++) {
+        const y = (i - rungs / 2) * 0.46;
+        const a = i * 0.52;
+        const r = 0.95;
+        const s1 = new THREE.Mesh(railGeo, matA);
+        s1.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
+        const s2 = new THREE.Mesh(railGeo, matB);
+        s2.position.set(-Math.cos(a) * r, y, -Math.sin(a) * r);
+        const rung = new THREE.Mesh(rungGeo, matRung);
+        rung.position.set(0, y, 0);
+        rung.rotation.z = Math.PI / 2;
+        rung.rotation.y = -a;
+        group.add(s1, s2, rung);
+      }
+      const renderFrame = (t) => {
+        const u = Math.min(1, Math.max(0, t / Math.max(0.1, dur)));
+        group.rotation.y = u * Math.PI * 2.2;
+        group.rotation.z = 0.22 * Math.sin(u * Math.PI);
+        camera.position.set(0, -0.6 + u * 1.1, 6.4 - u * 1.45);
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+      };
+"""
+    elif comp == "threejs_neuron_synapse":
+        body_js = """
+      const group = new THREE.Group();
+      scene.add(group);
+      const somaMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.35, metalness: 0.2, emissive: 0x0284c7, emissiveIntensity: 0.45 });
+      const soma = new THREE.Mesh(new THREE.IcosahedronGeometry(0.92, 3), somaMat);
+      group.add(soma);
+
+      const armMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.45, metalness: 0.2, emissive: 0xb45309, emissiveIntensity: 0.25 });
+      const pulseMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, roughness: 0.2, emissive: 0xfde047, emissiveIntensity: 0.9 });
+      const pGeo = new THREE.SphereGeometry(0.13, 16, 16);
+      const branches = [];
+      const armAngles = [0, 0.9, 1.8, 2.7, 3.6, 4.5, 5.4];
+      armAngles.forEach((ang, idx) => {
+        const p0 = new THREE.Vector3(0, 0, 0);
+        const p1 = new THREE.Vector3(Math.cos(ang) * 1.6, Math.sin(idx) * 0.7, Math.sin(ang) * 1.6);
+        const p2 = new THREE.Vector3(Math.cos(ang + 0.3) * 3.1, Math.cos(idx) * 1.1, Math.sin(ang + 0.3) * 3.1);
+        const curve = new THREE.CatmullRomCurve3([p0, p1, p2]);
+        group.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.08, 10, false), armMat));
+        const orb = new THREE.Mesh(pGeo, pulseMat);
+        group.add(orb);
+        branches.push({ curve, orb, off: idx * 0.14 });
+      });
+
+      const renderFrame = (t) => {
+        const u = Math.min(1, Math.max(0, t / Math.max(0.1, dur)));
+        group.rotation.y = -0.4 + u * 1.4;
+        group.rotation.x = 0.25 * Math.sin(u * Math.PI * 2);
+        soma.scale.setScalar(1 + 0.09 * Math.sin(u * Math.PI * 8));
+        branches.forEach(b => {
+          const p = (u * 2.4 + b.off) % 1;
+          b.curve.getPointAt(p, b.orb.position);
+        });
+        camera.position.set(0, 0.4, 6.2 - u * 1.3);
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+      };
+"""
+    elif comp == "threejs_cell_membrane":
+        body_js = """
+      const group = new THREE.Group();
+      scene.add(group);
+      const lipGeo = new THREE.SphereGeometry(0.19, 16, 16);
+      const lipMat = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.42, metalness: 0.15 });
+      for (let gx = -5; gx <= 5; gx++) {
+        for (let gz = -2; gz <= 2; gz++) {
+          if (Math.abs(gx) <= 1 && Math.abs(gz) <= 1) continue;
+          const top = new THREE.Mesh(lipGeo, lipMat);
+          top.position.set(gx * 0.42, 0.36 + 0.12 * Math.sin(gx * 0.5), gz * 0.42);
+          const bot = new THREE.Mesh(lipGeo, lipMat);
+          bot.position.set(gx * 0.42, -0.36 + 0.12 * Math.sin(gx * 0.5), gz * 0.42);
+          group.add(top, bot);
+        }
+      }
+      const gateMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.35, metalness: 0.3, emissive: 0x0284c7, emissiveIntensity: 0.35 });
+      const gateL = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 1.35, 20), gateMat);
+      gateL.position.set(-0.36, 0, 0);
+      const gateR = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 1.35, 20), gateMat);
+      gateR.position.set(0.36, 0, 0);
+      group.add(gateL, gateR);
+
+      const ionGeo = new THREE.SphereGeometry(0.16, 18, 18);
+      const ionMat = new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.25, emissive: 0xf59e0b, emissiveIntensity: 0.7 });
+      const ions = [];
+      for (let i = 0; i < 8; i++) {
+        const m = new THREE.Mesh(ionGeo, ionMat);
+        group.add(m);
+        ions.push({ m, off: i * 0.125, x: (i % 2 === 0 ? -0.14 : 0.14) });
+      }
+
+      const renderFrame = (t) => {
+        const u = Math.min(1, Math.max(0, t / Math.max(0.1, dur)));
+        const openAmt = 0.28 + 0.32 * (0.5 - 0.5 * Math.cos(u * Math.PI * 4));
+        gateL.position.x = -0.34 - openAmt;
+        gateR.position.x = 0.34 + openAmt;
+        group.rotation.y = -0.35 + u * 0.75;
+        group.rotation.x = 0.42;
+        ions.forEach(item => {
+          const p = (u * 1.8 + item.off) % 1;
+          item.m.position.set(item.x * (1 - p), 2.4 - p * 4.8, 0.1);
+        });
+        camera.position.set(0, 0.75, 5.8 - u * 0.9);
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+      };
+"""
+    else:  # threejs_blood_tunnel
+        body_js = """
+      const group = new THREE.Group();
+      scene.add(group);
+      const ringMat = new THREE.MeshStandardMaterial({ color: 0x9f1239, roughness: 0.55, metalness: 0.15, emissive: 0x4c0519, emissiveIntensity: 0.45 });
+      const rings = [];
+      for (let i = 0; i < 16; i++) {
+        const rg = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.24, 14, 36), ringMat);
+        rg.position.z = -i * 1.4;
+        group.add(rg);
+        rings.push({ rg, baseZ: -i * 1.4 });
+      }
+      const rbcGeo = new THREE.TorusGeometry(0.32, 0.14, 14, 24);
+      const rbcMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.4, metalness: 0.15, emissive: 0x991b1b, emissiveIntensity: 0.3 });
+      const o2Mat = new THREE.MeshStandardMaterial({ color: 0x67d4ff, roughness: 0.25, emissive: 0x38bdf8, emissiveIntensity: 0.85 });
+      const cells = [];
+      for (let i = 0; i < 20; i++) {
+        const isO2 = i % 4 === 0;
+        const m = new THREE.Mesh(isO2 ? new THREE.SphereGeometry(0.16, 14, 14) : rbcGeo, isO2 ? o2Mat : rbcMat);
+        const ang = i * 1.3;
+        const rad = 0.45 + (i % 3) * 0.42;
+        m.position.set(Math.cos(ang) * rad, Math.sin(ang) * rad, -i * 0.9);
+        group.add(m);
+        cells.push({ m, ang, rad, baseZ: -i * 0.9 });
+      }
+
+      const renderFrame = (t) => {
+        const u = Math.min(1, Math.max(0, t / Math.max(0.1, dur)));
+        rings.forEach(r => {
+          let z = r.baseZ + u * 14.0;
+          while (z > 2.5) z -= 22.4;
+          r.rg.position.z = z;
+        });
+        cells.forEach((c, idx) => {
+          let z = c.baseZ + u * 18.0;
+          while (z > 3.5) z -= 18.0;
+          c.m.position.z = z;
+          c.m.rotation.x = u * 4.5 + idx;
+          c.m.rotation.y = u * 3.2 + idx * 0.5;
+        });
+        camera.position.set(0.22 * Math.sin(u * Math.PI * 2), 0.18 * Math.cos(u * Math.PI * 2), 4.2);
+        camera.lookAt(0, 0, -4);
+        renderer.render(scene, camera);
+      };
+"""
+
+    return f"""
+  const rand = mulberry32(800);
+  const orbs = seedBokeh(svg, rand, "{accent}", 10);
+  {cam_in_js}
+  orbs.forEach((o, i) => tl.fromTo(o.c, {{ x: 0, y: 0 }}, {{ x: o.dx, y: o.dy, duration: dur * 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }}, (i % 3) * 0.1));
+
+  const glCanvas = document.getElementById(svg.id.replace("-svg", "-gl"));
+  if (window.THREE && glCanvas) {{
+    try {{
+      const renderer = new THREE.WebGLRenderer({{ canvas: glCanvas, alpha: true, antialias: true, preserveDrawingBuffer: true }});
+      renderer.setPixelRatio(1);
+      renderer.setSize(1080, 1920, false);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.18;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(44, 1080 / 1920, 0.1, 80);
+
+      const amb = new THREE.AmbientLight(0xdbeafe, 0.65);
+      const key = new THREE.DirectionalLight(0xfff1d6, 1.85);
+      key.position.set(4, 6, 6);
+      const rim = new THREE.DirectionalLight(0x38bdf8, 1.35);
+      rim.position.set(-5, -3, 3);
+      scene.add(amb, key, rim);
+{body_js}
+      const glState = {{ t: 0 }};
+      tl.fromTo(glState, {{ t: 0 }}, {{ t: dur, duration: dur, ease: "none", onUpdate: () => renderFrame(glState.t) }}, 0);
+      renderFrame(0);
+    }} catch (err) {{
+      console.warn("WebGL fallback:", err);
+    }}
+  }}
+"""
+
+
 def _build_oss_svg_stage_js(fx: str, stage_style: str, scene_idx: int, is_first: bool, accent: str) -> str:
     seed = 500 + scene_idx * 97
     style = stage_style if stage_style in ("spotlight", "hud_radar", "glass_card", "orbit_ring") else ("spotlight", "hud_radar", "glass_card", "orbit_ring")[scene_idx % 4]
@@ -726,6 +941,10 @@ def build_component_hyperframes_project(
         shutil.copy2(voice_wav, audio_dir / "voice.wav")
     if SFX_SWOOSH.exists():
         shutil.copy2(SFX_SWOOSH, sfx_dir / "swoosh.mp3")
+    if LIB_THREE_JS.exists():
+        js_dir = proj_dir / "assets" / "js"
+        js_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(LIB_THREE_JS, js_dir / "three.min.js")
     for fnt in FONTS_DIR.glob("Montserrat-*.ttf"):
         shutil.copy2(fnt, fonts_dir / fnt.name)
 
@@ -855,7 +1074,11 @@ def build_component_hyperframes_project(
         stage_style = str(sc.get("stage_style") or "").strip()
 
         oss_html = ""
-        if comp == "svg_asset_stage" or (comp not in PROCEDURAL_COMPONENTS and asset_id in manifest):
+        gl_html = ""
+        if comp in THREEJS_COMPONENTS:
+            gl_html = f'    <canvas id="{sid}-gl" width="1080" height="1920" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:5;"></canvas>'
+            scene_js = _build_threejs_scene_js(comp, idx == 0, accent)
+        elif comp == "svg_asset_stage" or (comp not in PROCEDURAL_COMPONENTS and asset_id in manifest):
             if asset_id not in manifest:
                 asset_id = next(iter(manifest.keys()), "")
             if asset_id:
@@ -886,6 +1109,7 @@ def build_component_hyperframes_project(
   </style>
   <div id="root" data-composition-id="{sid}" data-width="1080" data-height="1920">
     <div id="{sid}-bg" class="bg-stage"></div>
+{gl_html}
 {oss_html}
     <svg id="{sid}-svg" class="hero-svg" viewBox="0 0 1080 1920" data-layout-allow-overflow xmlns="http://www.w3.org/2000/svg">
 {SHARED_SVG_DEFS.format(accent=accent)}
@@ -930,6 +1154,7 @@ def build_component_hyperframes_project(
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/js/three.min.js"></script>
     <style>
       @font-face {{ font-family: 'Montserrat'; src: url('assets/fonts/Montserrat-Bold.ttf') format('truetype'); font-weight: 700 900; font-style: normal; }}
       @font-face {{ font-family: 'Montserrat'; src: url('assets/fonts/Montserrat-Medium.ttf') format('truetype'); font-weight: 400 600; font-style: normal; }}

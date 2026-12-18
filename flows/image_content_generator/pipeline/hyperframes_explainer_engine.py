@@ -295,7 +295,7 @@ Devuelve ÚNICAMENTE un JSON válido con esta estructura exacta:
 
 REGLAS ESTRICTAS:
 1. Exactamente **10 escenas** (~165 a 195 palabras totales -> duración ideal entre **62 y 72 segundos** para máxima retención en Facebook Reels).
-2. Regla de oro de variedad: usa **6 a 8 escenas `svg_asset_stage`** con ilustraciones SVG distintas y variadas entre `spotlight`, `hud_radar`, `glass_card` y `orbit_ring`, y solo **2 a 3 escenas procedurales** frescas (`split_compare`, `timeline_steps`, `cellular_swarm`, `wave_spectrum`, `zoom_anatomy_lens`, etc.).
+2. Regla de oro de variedad: usa **5 a 7 escenas `svg_asset_stage`** con ilustraciones SVG distintas y variadas entre `spotlight`, `hud_radar`, `glass_card` y `orbit_ring`, **1 a 2 escenas 3D WebGL reales (`threejs_dna_helix`, `threejs_neuron_synapse`, `threejs_cell_membrane` o `threejs_blood_tunnel`)** cuando aporten impacto visual real, y **1 a 2 escenas procedurales 2D** frescas (`split_compare`, `timeline_steps`, `cellular_swarm`, `wave_spectrum`, `zoom_anatomy_lens`, etc.).
 3. En `highlight`, pon 1 a 3 palabras exactas QUE APAREZCAN dentro de `narration` de esa misma escena (en MAYÚSCULAS) para encuadrarlas con el recuadro azul estilo referente.
 4. Escribe los números en palabras dentro de `narration` (ej. "setenta y cinco", "dos horas") para pronunciación neural natural; en `label` y `params.stat_value` sí usa dígitos cortos (`75%`, `2–5`).
 """
@@ -373,6 +373,7 @@ REGLAS ESTRICTAS:
                     used_procs: set[str] = set()
                     used_assets: set[str] = set()
                     recent_proc_carryover = 0
+                    threejs_count = 0
 
                     for s_i, sc in enumerate(scenes):
                         comp = str(sc.get("component") or "").strip()
@@ -384,9 +385,10 @@ REGLAS ESTRICTAS:
                             sc["asset_id"] = aid
                             used_assets.add(aid)
                         elif comp in valid_procs:
+                            is_threejs = comp.startswith("threejs_")
                             is_repeat_same_vid = comp in used_procs
                             is_repeat_recent = comp in recent_procs
-                            if is_repeat_same_vid or (is_repeat_recent and recent_proc_carryover >= 1):
+                            if is_repeat_same_vid or (is_threejs and threejs_count >= 2) or (is_repeat_recent and recent_proc_carryover >= 1):
                                 # Swap over-repeated procedural component to a matching SVG or unused fresh procedural
                                 sem_aid = _pick_semantic_asset(sc, used_assets)
                                 avail_fresh = [p for p in fresh_proc_pool if p not in used_procs]
@@ -400,6 +402,8 @@ REGLAS ESTRICTAS:
                                     sc["asset_id"] = sem_aid
                                     used_assets.add(sem_aid)
                             else:
+                                if is_threejs:
+                                    threejs_count += 1
                                 if is_repeat_recent:
                                     recent_proc_carryover += 1
                                 used_procs.add(comp)
