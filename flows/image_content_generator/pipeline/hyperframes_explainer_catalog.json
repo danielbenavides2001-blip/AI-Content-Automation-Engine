@@ -1,0 +1,182 @@
+[
+  {
+    "title": "¿Por qué se te \"duerme\" la mano al dormir? 😴✋",
+    "description": "Descubre el misterio detrás de los pinchazos en tus manos y por qué no es lo que piensas. ¿Te ha pasado hoy? #biologia #salud #cuerpo #nervios #enigmaiq",
+    "hook_badge": "ALERTA NERVIOSA",
+    "mode": "components",
+    "scenes": [
+      {
+        "narration": "¿Alguna vez has despertado sintiendo que tu mano no te pertenece, como si fuera un PESO MUERTO?",
+        "mood": "sleep_night",
+        "label": "MANO DORMIDA",
+        "highlight": [
+          "PESO MUERTO"
+        ],
+        "component": "hand_nerve",
+        "asset_id": "",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "0%",
+          "container_label": "",
+          "weight_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "No es falta de sangre como muchos creen, sino una interrupción drástica en tus CABLES de comunicación nerviosa.",
+        "mood": "medical_red",
+        "label": "ERROR COMÚN",
+        "highlight": [
+          "CABLES"
+        ],
+        "component": "blood_vs_nerve",
+        "asset_id": "",
+        "fx": "warning_slash",
+        "params": {
+          "stat_value": "",
+          "container_label": "",
+          "weight_label": "SANGRE",
+          "warning_slash": true
+        }
+      },
+      {
+        "narration": "Los nervios son fibras que transportan impulsos eléctricos desde tu CEREBRO hasta la punta de tus dedos constantemente.",
+        "mood": "tech_navy",
+        "label": "FLUJO ELÉCTRICO",
+        "highlight": [
+          "CEREBRO"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "100%",
+          "container_label": "",
+          "weight_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Al dormir sobre tu brazo, ejerces una PRESIÓN física que aplasta estos delicados conductos contra el hueso sólido.",
+        "mood": "skin_warm",
+        "label": "NERVIO COMPRIMIDO",
+        "highlight": [
+          "PRESIÓN"
+        ],
+        "component": "nerve_compression",
+        "asset_id": "",
+        "fx": "warning_slash",
+        "params": {
+          "stat_value": "MAX",
+          "container_label": "",
+          "weight_label": "PRESIÓN",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Esta compresión bloquea el flujo de mensajes y la SEÑAL ELÉCTRICA cae a cero, dejando tu mano desconectada.",
+        "mood": "cold_blue",
+        "label": "CERO SEÑAL",
+        "highlight": [
+          "SEÑAL ELÉCTRICA"
+        ],
+        "component": "oscilloscope_drop",
+        "asset_id": "",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "0%",
+          "container_label": "BLOQUEO",
+          "weight_label": "",
+          "warning_slash": true
+        }
+      },
+      {
+        "narration": "Cuando liberas la presión, los nervios envían ráfagas de señales desordenadas que tu cerebro interpreta como PINCHAZOS intensos.",
+        "mood": "medical_red",
+        "label": "PARESTESIA",
+        "highlight": [
+          "PINCHAZOS"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "",
+          "container_label": "",
+          "weight_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Este fenómeno se llama PARESTESIA y es un mecanismo de defensa para avisarte que algo está fallando ahora.",
+        "mood": "science_teal",
+        "label": "DEFENSA NATURAL",
+        "highlight": [
+          "PARESTESIA"
+        ],
+        "component": "decompression_burst",
+        "asset_id": "",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "ON",
+          "container_label": "",
+          "weight_label": "ALERTA",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "A diferencia de un torniquete, aquí el NOVENTA POR CIENTO del problema es eléctrico y no por circulación sanguínea.",
+        "mood": "medical_red",
+        "label": "90% ELÉCTRICO",
+        "highlight": [
+          "NOVENTA POR CIENTO"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "90%",
+          "container_label": "",
+          "weight_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "En pocos segundos, la estabilidad regresa y el HORMIGUEO desaparece mientras los canales de sodio se normalizan totalmente.",
+        "mood": "science_teal",
+        "label": "RECUPERACIÓN",
+        "highlight": [
+          "HORMIGUEO"
+        ],
+        "component": "recovery_dial",
+        "asset_id": "",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "100%",
+          "container_label": "OK",
+          "weight_label": "ESTABLE",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "¿Te ha pasado este hormigueo en otra parte del CUERPO que no sean las manos o los pies?",
+        "mood": "tech_navy",
+        "label": "¿TE SUCEDE?",
+        "highlight": [
+          "CUERPO"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "?",
+          "container_label": "",
+          "weight_label": "",
+          "warning_slash": false
+        }
+      }
+    ],
+    "pillar": "cuerpo_salud_cotidiana",
+    "id": "HF_20261218_165618_cuerpo_s"
+  }
+]
