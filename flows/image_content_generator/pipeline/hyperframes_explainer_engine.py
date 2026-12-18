@@ -23,6 +23,11 @@ load_dotenv(BASE_DIR / ".env")
 from tools.common.messenger import Messenger
 from tools.common.topic_validator import TopicValidator
 from tools.social_media.facebook import FacebookTool
+from flows.image_content_generator.hyperframes_components.scene_builder import (
+    PROCEDURAL_COMPONENTS,
+    build_component_hyperframes_project,
+    load_svg_manifest,
+)
 
 HF_PROJECT_DIR = BASE_DIR / "flows" / "image_content_generator" / "hyperframes_project"
 CATALOG_FILE = BASE_DIR / "flows" / "image_content_generator" / "pipeline" / "hyperframes_explainer_catalog.json"
@@ -49,10 +54,10 @@ MOOD_PALETTES = {
 }
 
 EXPLAINER_PILLARS = [
-    ("cuerpo_salud_cotidiana", "Biología y salud cotidiana explicada visualmente (sueño, piel, ojos, café, dolores comunes, metabolismo, postura)"),
-    ("ingenieria_cotidiana", "Cómo funcionan por dentro máquinas y objetos cotidianos (microondas, frenos ABS, pantallas táctiles, aire acondicionado, baterías)"),
-    ("psicologia_cerebro", "Por qué tu cerebro actúa así en situaciones cotidianas (olvidar a qué entraste a un cuarto, déjà vu, percepción del tiempo, estrés)"),
-    ("fisica_naturaleza", "Fenómenos físicos cotidianos sorprendentes (por qué flota el hielo, cómo viaja el sonido, rayos, gravedad, luz solar)"),
+    ("cuerpo_salud_cotidiana", "Biología y salud del cuerpo humano explicada visualmente (sueño, piel, ojos, corazón, pulmones, estómago, riñones, dientes, músculos, circulación, nervios)"),
+    ("psicologia_cerebro", "Cómo actúa tu cerebro y sistema nervioso en situaciones cotidianas (estrés, cafeína, azúcar, memoria, reflejos, dopamina, fatiga visual)"),
+    ("nutricion_metabolismo", "Qué ocurre dentro de tus órganos con alimentos y hábitos diarios (azúcar, café, hidratación, hígado, digestión, mitocondrias y energía celular)"),
+    ("microbiologia_defensas", "Sistema inmune, virus, bacterias, alergias e inflamación celular explicados de forma visual paso a paso"),
 ]
 
 
@@ -196,7 +201,7 @@ Devuelve ÚNICAMENTE un JSON válido con formato:
 
 
 def generate_explainer_episode(past_titles: list[str], topic_hint: str = "") -> Optional[dict]:
-    """2-stage Gemini pipeline: (1) High-retention script & literal visual storyboard -> (2) Detailed 2D SVG vector art per scene."""
+    """Component-driven Gemini script & visual director using the curated SVG + procedural scene library."""
     api_keys = [k.strip() for k in (os.getenv("GEMINI_API_KEY", ""), os.getenv("GEMINI_API_KEY_2", ""), os.getenv("GEMINI_API_KEY_3", "")) if k.strip()]
     if not api_keys:
         return None
@@ -207,40 +212,64 @@ def generate_explainer_episode(past_titles: list[str], topic_hint: str = "") -> 
         Messenger.warning(f"google-genai no disponible: {e}")
         return None
 
+    manifest = load_svg_manifest()
+    proc_list = "\n".join(f'  - "{k}": {v}' for k, v in PROCEDURAL_COMPONENTS.items())
+    asset_list = "\n".join(f'  - "{k}": {v["description"]}' for k, v in manifest.items())
+
     pillar_code, pillar_desc = random.choice(EXPLAINER_PILLARS)
     clean_past = TopicValidator.clean_past_titles(past_titles)
-    recent_str = "\n".join(f"- {t}" for t in clean_past[-50:]) or "- Ninguno"
-    topic_directive = f"TEMA OBLIGATORIO SOLICITADO: {topic_hint}" if topic_hint else f"Pilar temático de hoy: {pillar_desc}"
+    recent_str = "\n".join(f"- {t}" for t in clean_past[-55:]) or "- Ninguno"
+    topic_directive = f"TEMA OBLIGATORIO SOLICITADO: {topic_hint}" if topic_hint else f"Pilar temático de hoy: {pillar_desc} (prioriza cuerpo humano, biología cotidiana, salud visual o física sorprendente que se luzca con anatomía 2D)."
 
-    prompt = f"""Eres el guionista y director visual de una cuenta viral educativa en español (estilo Zach D. Films / Kurzgesagt / Vox vertical 9:16).
-Tu especialidad: **LO QUE SE NARRA SE MUESTRA** de forma literal, clara y sorprendente.
+    prompt = f"""Eres el guionista y director visual de una cuenta viral educativa en español (estilo animación 2D anatómica/científica vertical 9:16 de altísima retención).
+Tu especialidad: **LO QUE SE NARRA SE MUESTRA** usando nuestra biblioteca de escenas procedurales animadas e ilustraciones SVG médicas/científicas reales.
 
 {topic_directive}
 
 PROHIBIDO repetir o parecerse a estos temas recientes:
 {recent_str}
 
+COMPONENTES PROCEDURALES DISPONIBLES (úsalos cuando la escena muestre un proceso, flujo, gráfica o medidor):
+{proc_list}
+
+ILUSTRACIONES SVG DISPONIBLES PARA `component: "svg_asset_stage"` (usa exactamente el `asset_id` de esta lista):
+{asset_list}
+
 Devuelve ÚNICAMENTE un JSON válido con esta estructura exacta:
 {{
   "title": "Pregunta o gancho viral directo (máximo 70 caracteres, 1-2 emojis al final)",
-  "description": "Explicación breve en 2 líneas + pregunta directa para debate en comentarios + 5 hashtags",
+  "description": "Explicación breve en 2 líneas + pregunta directa para debate en comentarios + 5 hashtags relevantes incluyendo #enigmaiq",
   "hook_badge": "PALABRA CLAVE CORTA (2-3 PALABRAS)",
+  "mode": "components",
   "scenes": [
     {{
-      "narration": "Frase hablada natural en español neutro (11 a 16 palabras). Escena 1 abre con paradoja/pregunta directa; última cierra con pregunta al espectador.",
+      "narration": "Frase hablada natural en español neutro (14 a 20 palabras). Escena 1 abre con paradoja/pregunta directa; escena 10 cierra con pregunta al espectador.",
       "mood": "sleep_night | cold_blue | skin_warm | medical_red | sun_gold | tech_navy | science_teal | finance_emerald",
-      "label": "ETIQUETA CORTA EN MAYÚSCULAS (0 a 3 palabras, ej: '2 HORAS', 'ADENOSINA', o '')",
-      "particles_style": "bubbles | sparks | waves | dots | rings",
-      "visual_brief": "Descripción detallada en 2 líneas de la ilustración 2D literal que debe dibujarse: objeto principal, partes anatómicas/mecánicas concretas, colores y qué aparece en la segunda mitad."
+      "label": "PÍLDORA INFERIOR EN MAYÚSCULAS (1 a 3 palabras, ej: 'RED NERVIOSA', '75% CULTIVOS', 'SIN OXÍGENO')",
+      "highlight": ["PALABRA1", "PALABRA2"],
+      "component": "svg_asset_stage O uno de los componentes procedurales exactos",
+      "asset_id": "solo si component es svg_asset_stage, un asset_id exacto de la lista; si no, ''",
+      "fx": "pulse_ring | energy_sparks | scanner_beam | warning_slash",
+      "params": {{
+        "stat_value": "ej. 75% o ×10 o 2–5",
+        "container_label": "ej. CAFÉ o AZÚCAR (máx 8 letras)",
+        "weight_label": "ej. PRESIÓN (máx 8 letras)",
+        "warning_slash": false
+      }}
     }}
   ]
 }}
 
 REGLAS ESTRICTAS:
-1. Exactamente **8 a 10 escenas** (~115 a 140 palabras totales -> ~45 a 55 segundos, NUNCA >58s).
-2. Regla de oro: cada `visual_brief` debe describir objetos/mecanismos concretos y coherentes visualmente con `narration` (ej. si habla de cafeína bloqueando receptores del cerebro, describe una neurona/receptor en forma de cerradura donde encaja una molécula dorada de cafeína bloqueando bolitas azules de adenosina).
-3. Escribe los números en palabras en `narration` (ej. "dos horas", "cincuenta") para pronunciación neural natural.
+1. Exactamente **10 escenas** (~165 a 195 palabras totales -> duración ideal entre **62 y 72 segundos** para máxima retención en Facebook Reels).
+2. Regla de oro: combina al menos 4–5 escenas `svg_asset_stage` con ilustraciones exactas de lo narrado + 5–6 escenas procedurales dinámicas (`tissue_cross_section`, `blood_vs_nerve`, `nerve_to_brain`, `radial_gauge`, `oscilloscope_drop`, `cylindrical_container`, `price_curve_chart`, `earth_orbit`, etc.).
+3. En `highlight`, pon 1 a 3 palabras exactas QUE APAREZCAN dentro de `narration` de esa misma escena (en MAYÚSCULAS) para encuadrarlas con el recuadro azul estilo referente.
+4. Escribe los números en palabras dentro de `narration` (ej. "setenta y cinco", "dos horas") para pronunciación neural natural; en `label` y `params.stat_value` sí usa dígitos cortos (`75%`, `2–5`).
 """
+
+    valid_procs = set(PROCEDURAL_COMPONENTS.keys())
+    valid_assets = set(manifest.keys())
+    fallback_asset = next(iter(manifest.keys()), "")
 
     for key in api_keys:
         for model_name in ("gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemini-2.5-flash"):
@@ -260,13 +289,26 @@ REGLAS ESTRICTAS:
                         raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.S)
                     data = json.loads(raw)
                     scenes = data.get("scenes") or []
-                    if not (isinstance(data, dict) and data.get("title") and 7 <= len(scenes) <= 12):
+                    if not (isinstance(data, dict) and data.get("title") and 8 <= len(scenes) <= 12):
                         continue
+                    for sc in scenes:
+                        comp = str(sc.get("component") or "").strip()
+                        aid = str(sc.get("asset_id") or "").strip()
+                        if comp == "svg_asset_stage":
+                            if aid not in valid_assets:
+                                sc["asset_id"] = fallback_asset
+                        elif comp not in valid_procs:
+                            if aid in valid_assets:
+                                sc["component"] = "svg_asset_stage"
+                            else:
+                                sc["component"] = "svg_asset_stage"
+                                sc["asset_id"] = fallback_asset
+                        if sc.get("fx") not in ("pulse_ring", "energy_sparks", "scanner_beam", "warning_slash"):
+                            sc["fx"] = "pulse_ring"
+                    data["mode"] = "components"
                     data["title"] = _clean_title(data["title"])
                     data["pillar"] = pillar_code
                     data["id"] = f"HF_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}_{pillar_code[:8]}"
-                    Messenger.info("🎨 Fase 2: generando ilustraciones SVG detalladas por escena...")
-                    _build_svg_batch(scenes, data["title"], api_keys)
                     return data
                 except Exception as e:
                     Messenger.warning(f"Gemini ({model_name} intento {attempt}) falló: {e}")
@@ -1136,9 +1178,16 @@ def produce_hyperframes_explainer(ep: dict, fps: int = 30, quality: str = "looks
     Messenger.info(f"\n🎨 [HYPERFRAMES 2D EXPLAINER] Produciendo: {ep['id']} — {ep['title']}")
     voice_wav = work_dir / "voice_master.wav"
     scene_durs, total_dur, word_events = synthesize_explainer_audio(ep["scenes"], work_dir, voice_wav)
-    Messenger.success(f"🎙️ Audio listo: {total_dur:.2f}s ({len(ep['scenes'])} escenas SVG, {len(word_events)} palabras)")
+    Messenger.success(f"🎙️ Audio listo: {total_dur:.2f}s ({len(ep['scenes'])} escenas, {len(word_events)} palabras)")
 
-    proj_dir = build_hyperframes_project(ep, scene_durs, total_dur, word_events, voice_wav, fps=fps, include_bgm=include_bgm)
+    is_component_mode = ep.get("mode") == "components" or any(sc.get("component") or sc.get("asset_id") for sc in ep.get("scenes", []))
+    if is_component_mode:
+        if HF_PROJECT_DIR.exists():
+            shutil.rmtree(HF_PROJECT_DIR, ignore_errors=True)
+        HF_PROJECT_DIR.mkdir(parents=True, exist_ok=True)
+        proj_dir = build_component_hyperframes_project(ep, scene_durs, total_dur, word_events, voice_wav, HF_PROJECT_DIR, fps=fps)
+    else:
+        proj_dir = build_hyperframes_project(ep, scene_durs, total_dur, word_events, voice_wav, fps=fps, include_bgm=include_bgm)
     hf_cmd = _resolve_hyperframes_cmd()
 
     Messenger.info("🔍 Ejecutando `hyperframes check --json`...")
@@ -1149,7 +1198,7 @@ def produce_hyperframes_explainer(ep: dict, fps: int = 30, quality: str = "looks
     out_mp4 = OUT_DIR / f"{ep['id']}.mp4"
     Messenger.info(f"🎬 Renderizando con HyperFrames ({fps} fps, quality={quality})...")
     subprocess.run(
-        [*hf_cmd, "render", "--fps", str(fps), "--quality", quality, "--low-memory-mode", "-o", str(out_mp4)],
+        [*hf_cmd, "render", "--fps", str(fps), "--quality", quality, "--low-memory-mode", "--protocol-timeout", "600000", "-o", str(out_mp4)],
         cwd=str(proj_dir),
         check=True,
     )

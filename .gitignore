@@ -43,3 +43,6 @@ flows/image_content_generator/remotion/public/dynamic_audio/*.mp3
 !flows/image_content_generator/remotion/src/real_country_geodata.json
 flows/image_content_generator/remotion/public/avion_hielo_assets/*_frames/
 *.mp4
+flows/image_content_generator/hyperframes_project/
+flows/image_content_generator/hyperframes_bees_code/
+flows/image_content_generator/hyperframes_paresthesia_code/

@@ -1,4 +1,4 @@
-name: Daily Content Automation (High-RPM Reels)
+name: Daily Content Automation (HyperFrames 2D Components)
 
 on:
   schedule:
@@ -13,44 +13,14 @@ on:
         type: boolean
         default: false
       force_topic:
-        description: 'Tema específico (ej: Curiosidad extrema de Colombia, Colombia vs Ecuador, o dejar vacío para selección 100% autónoma por Gemini)'
+        description: 'Tema específico (ej: ¿Por qué nos rugen las tripas?, o dejar vacío para selección autónoma)'
         required: false
         type: string
-      force_pillar:
-        description: 'Pilar temático: comparativa_paises, curiosidades_pais, como_funciona, curiosidades, sabias_que o auto'
-        required: false
-        type: choice
-        default: 'auto'
-        options:
-          - auto
-          - comparativa_paises
-          - curiosidades_pais
-          - como_funciona
-          - curiosidades
-          - sabias_que
       force_type:
-        description: '0=Image, 1=Video'
+        description: '1=Video HyperFrames Componentes'
         required: false
         type: string
-      force_engine:
-        description: 'Motor de video: auto (Vox mediodía / Micro-Doc noche), vox (Remotion Vox Paper), micro_doc (60fps documental)'
-        required: false
-        type: choice
-        default: 'auto'
-        options:
-          - auto
-          - vox
-          - micro_doc
-      force_mode:
-        description: 'Forzar modo (por defecto: mecanica)'
-        required: false
-        type: choice
-        default: 'mecanica'
-        options:
-          - mecanica
-          - como_funciona
-          - siete_niveles
-          - standard
+        default: '1'
 
 jobs:
   post-content:
@@ -70,43 +40,17 @@ jobs:
           python-version: '3.11'
           cache: 'poetry'
 
-      - name: Decide Video Engine
-        id: engine
-        run: |
-          SELECTED="${{ github.event.inputs.force_engine }}"
-          if [ -z "$SELECTED" ] || [ "$SELECTED" = "auto" ]; then
-            if [ "${{ github.event.schedule }}" = "30 17 * * *" ]; then
-              SELECTED="vox"
-            else
-              SELECTED="micro_doc"
-            fi
-          fi
-          echo "name=$SELECTED" >> $GITHUB_OUTPUT
-          echo "🎬 Motor seleccionado para esta ejecución: $SELECTED"
-
-      - name: Set up Node.js (Remotion Vox)
-        if: steps.engine.outputs.name == 'vox'
+      - name: Set up Node.js (HyperFrames)
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: 'flows/image_content_generator/remotion/package-lock.json'
 
-      - name: Install Remotion Dependencies
-        if: steps.engine.outputs.name == 'vox'
-        run: |
-          cd flows/image_content_generator/remotion
-          npm ci || npm install
-          npx remotion browser ensure
-
-      - name: Install Linux dependencies
+      - name: Install Linux & HyperFrames Dependencies
         run: |
           sudo apt-get update
-          if [ "${{ steps.engine.outputs.name }}" = "vox" ]; then
-            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1
-          else
-            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg
-          fi
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1
+          npm install -g hyperframes@0.10.46
+          hyperframes browser ensure
 
       - name: Install dependencies
         run: |
@@ -158,18 +102,13 @@ jobs:
           
           if [ "$RUN_VIDEO" = true ]; then
             export POST_TYPE="video"
-            VIDEO_ARG=""
+            TOPIC_ARG=()
             TOPIC_INPUT="${{ github.event.inputs.force_topic }}"
             if [ -n "$TOPIC_INPUT" ]; then
-              VIDEO_ARG="--episode-id $TOPIC_INPUT --force"
+              TOPIC_ARG=(--topic "$TOPIC_INPUT")
             fi
-            if [ "${{ steps.engine.outputs.name }}" = "vox" ]; then
-              echo "📰 GENERATING REMOTION VOX PAPER V4 REEL IN GITHUB ACTIONS CLOUD..."
-              poetry run python flows/image_content_generator/pipeline/vox_paper_engine.py --single --upload $VIDEO_ARG
-            else
-              echo "🎬 GENERATING VIRAL MICRO-DOCUMENTARY V4 60FPS IN GITHUB ACTIONS CLOUD..."
-              poetry run python flows/image_content_generator/pipeline/micro_doc_engine.py --single --upload $VIDEO_ARG
-            fi
+            echo "🎨 GENERATING HYPERFRAMES 2D COMPONENT REEL IN GITHUB ACTIONS CLOUD..."
+            poetry run python flows/image_content_generator/pipeline/hyperframes_explainer_engine.py --fps 30 --quality looks --upload "${TOPIC_ARG[@]}"
             sleep 5
           fi
           
@@ -183,7 +122,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add -f flows/image_content_generator/out_short/automated_posts_history.csv flows/image_content_generator/out_short/ideas_tracking.csv flows/image_content_generator/out_short/next_queued_action.json flows/image_content_generator/pipeline/vox_paper_catalog.json flows/image_content_generator/pipeline/micro_doc_catalog.json flows/image_content_generator/pipeline/curiosities_30_catalog.json
+          git add -f flows/image_content_generator/out_short/automated_posts_history.csv flows/image_content_generator/out_short/ideas_tracking.csv flows/image_content_generator/out_short/next_queued_action.json flows/image_content_generator/pipeline/hyperframes_explainer_catalog.json || true
           git commit -m "chore: update tracking and history [skip ci]" || echo "No changes to commit"
           for attempt in 1 2 3; do
             git pull -X theirs --no-edit origin main || git pull --rebase --autostash origin main || { git rebase --abort 2>/dev/null || true; }
