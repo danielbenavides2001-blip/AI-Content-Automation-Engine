@@ -178,5 +178,195 @@
     ],
     "pillar": "cuerpo_salud_cotidiana",
     "id": "HF_20261218_165618_cuerpo_s"
+  },
+  {
+    "title": "¿Por qué tu cuerpo se calienta al enfermar? 🤒🛡️",
+    "description": "Descubre la guerra microscópica que ocurre dentro de ti ahora mismo. ¿Cuál fue tu última fiebre fuerte? \n\n#biologia #salud #ciencia #cuerpohumano #enigmaiq",
+    "hook_badge": "GUERRA CELULAR",
+    "mode": "components",
+    "scenes": [
+      {
+        "narration": "¿Sabías que la fiebre no es causada por el virus, sino por tu propio sistema de defensa interno?",
+        "mood": "medical_red",
+        "label": "FIEBRE INTERNA",
+        "highlight": [
+          "FIEBRE",
+          "DEFENSA"
+        ],
+        "component": "tissue_cross_section",
+        "asset_id": "",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "39°C",
+          "container_label": "",
+          "weight_label": "CALOR",
+          "warning_slash": true
+        }
+      },
+      {
+        "narration": "Cuando una bacteria microscópica atraviesa tu piel, se activa una alarma química que moviliza a millones de guerreros.",
+        "mood": "science_teal",
+        "label": "INVASIÓN BACTERIANA",
+        "highlight": [
+          "BACTERIA",
+          "ALARMA"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "",
+        "fx": "warning_slash",
+        "params": {
+          "stat_value": "×1000",
+          "container_label": "",
+          "weight_label": "",
+          "warning_slash": true
+        }
+      },
+      {
+        "narration": "Los macrófagos, auténticos tanques celulares, detectan al invasor y comienzan a devorarlo para proteger tus tejidos vitales.",
+        "mood": "medical_red",
+        "label": "MACRÓFAGOS ACTIVOS",
+        "highlight": [
+          "MACRÓFAGOS",
+          "DEVORARLO"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "100%",
+          "container_label": "",
+          "weight_label": "ATAQUE",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Para acelerar el refuerzo, tus vasos sanguíneos se dilatan permitiendo que más sangre cargada de oxígeno llegue rápido.",
+        "mood": "skin_warm",
+        "label": "FLUJO SANGUÍNEO",
+        "highlight": [
+          "VASOS",
+          "SANGRE"
+        ],
+        "component": "blood_vs_nerve",
+        "asset_id": "",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "+50%",
+          "container_label": "",
+          "weight_label": "FLUJO",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Estas señales viajan directo al cerebro, ordenando que la temperatura suba para cocinar literalmente a los patógenos invasores.",
+        "mood": "medical_red",
+        "label": "CONTROL TÉRMICO",
+        "highlight": [
+          "CEREBRO",
+          "TEMPERATURA"
+        ],
+        "component": "nerve_to_brain",
+        "asset_id": "",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "MAX",
+          "container_label": "",
+          "weight_label": "SEÑAL",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Pero a veces el sistema se confunde, atacando al simple polen como si fuera una amenaza biológica mortal.",
+        "mood": "sun_gold",
+        "label": "ERROR ALÉRGICO",
+        "highlight": [
+          "POLEN",
+          "AMENAZA"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "",
+        "fx": "warning_slash",
+        "params": {
+          "stat_value": "!",
+          "container_label": "POLEN",
+          "weight_label": "ALERTA",
+          "warning_slash": true
+        }
+      },
+      {
+        "narration": "Esta sobreexcitación libera histamina, provocando una inflamación del setenta por ciento en tus vías respiratorias en segundos.",
+        "mood": "medical_red",
+        "label": "NIVEL HISTAMINA",
+        "highlight": [
+          "INFLAMACIÓN",
+          "SETENTA"
+        ],
+        "component": "radial_gauge",
+        "asset_id": "",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "70%",
+          "container_label": "",
+          "weight_label": "REACCIÓN",
+          "warning_slash": true
+        }
+      },
+      {
+        "narration": "Si la defensa falla, el ritmo de tus células cae drásticamente, comprometiendo la estabilidad de todo tu organismo.",
+        "mood": "cold_blue",
+        "label": "FALLO CELULAR",
+        "highlight": [
+          "DEFENSA",
+          "DRÁSTICAMENTE"
+        ],
+        "component": "oscilloscope_drop",
+        "asset_id": "",
+        "fx": "warning_slash",
+        "params": {
+          "stat_value": "0%",
+          "container_label": "",
+          "weight_label": "CRÍTICO",
+          "warning_slash": true
+        }
+      },
+      {
+        "narration": "Afortunadamente, tus células de memoria guardan el código del enemigo, garantizando una recuperación total en pocos días.",
+        "mood": "science_teal",
+        "label": "MEMORIA INMUNE",
+        "highlight": [
+          "RECUPERACIÓN",
+          "MEMORIA"
+        ],
+        "component": "recovery_dial",
+        "asset_id": "",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "100%",
+          "container_label": "",
+          "weight_label": "LISTO",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "¿Alguna vez has sentido cómo tu cuerpo lucha contra una infección sin que te des cuenta siquiera?",
+        "mood": "medical_red",
+        "label": "ESCUDO VITAL",
+        "highlight": [
+          "CUERPO",
+          "INFECCIÓN"
+        ],
+        "component": "hand_nerve",
+        "asset_id": "",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "VIVO",
+          "container_label": "",
+          "weight_label": "SISTEMA",
+          "warning_slash": false
+        }
+      }
+    ],
+    "pillar": "microbiologia_defensas",
+    "id": "HF_20261218_201143_microbio"
   }
 ]
