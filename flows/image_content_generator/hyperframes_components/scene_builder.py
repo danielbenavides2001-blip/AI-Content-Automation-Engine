@@ -159,10 +159,65 @@ PROCEDURAL_COMPONENTS = {
 }
 
 
+SVG_CATALOG_DESCRIPTIONS = {
+    "human_heart_detailed": "Detailed anatomical human heart with vessels",
+    "neuron_pyramidal": "Pyramidal neuron cell",
+    "healthy_liver": "Healthy human liver",
+    "mitochondria_cc0": "Cell mitochondria",
+    "thermometer": "Medical thermometer",
+    "magnifying_glass": "Magnifying glass inspection",
+    "leaf_plant": "Green plant leaf",
+    "brain": "Detailed human brain folds",
+    "brain_detailed": "Brain lobes & brainstem",
+    "eye": "Anatomical human eye",
+    "eye_crosssection": "Eye cross-section lens retina optic nerve",
+    "eye_muscles": "Eye muscles and globe",
+    "heart_chambers": "Heart cross-section with chambers and valves",
+    "heart_conduction": "Heart electrical conduction nodes",
+    "lung": "Healthy lungs and trachea",
+    "tooth": "Tooth enamel dentin pulp cross-section",
+    "stomach": "Stomach and mucosa cross-section",
+    "stomach_ulcer": "Stomach inflammation ulcer",
+    "kidney": "Human kidney cross-section",
+    "liver": "3D shaded human liver",
+    "ear": "Inner ear eardrum cochlea",
+    "skin_layers": "Skin epidermis dermis follicles cross-section",
+    "skin_normal": "Normal skin cellular cross-section",
+    "bloodstream": "Bloodstream with red and white cells",
+    "aorta": "Body major arteries aorta network",
+    "muscle_fiber": "Skeletal muscle fiber striations",
+    "fat_cell": "Adipocyte fat cell",
+    "retina_cell": "Retina photoreceptor cell",
+    "orange_fruit": "Citrus orange fruit",
+    "strawberry_fruit": "Fresh strawberry",
+    "carrot_veg": "Carrot vegetable",
+    "virus_particle": "Detailed virus interior cross-section",
+    "receptor_channel": "Cell membrane ion channel gate",
+    "hi_dna": "DNA double helix",
+    "hi_spine": "Human spinal column",
+    "hi_skeleton": "Human skeleton",
+    "hi_skull": "Human skull",
+    "hi_leg": "Human leg",
+    "hi_sugar": "Sugar cubes",
+    "hi_alcohol": "Alcohol bottle",
+    "hi_sleepy": "Sleepy fatigued face",
+    "hi_running": "Running human figure",
+}
+
+
 def load_svg_manifest() -> dict:
     if MANIFEST_FILE.exists():
-        return json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
-    return {}
+        data = json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
+        if data:
+            return data
+    out = {}
+    if ASSETS_SVG_DIR.exists():
+        for p in sorted(ASSETS_SVG_DIR.glob("*.svg")):
+            out[p.stem] = {
+                "file": p.name,
+                "description": SVG_CATALOG_DESCRIPTIONS.get(p.stem, p.stem.replace("_", " ")),
+            }
+    return out
 
 
 def _build_procedural_js(comp: str, params: dict, scene_idx: int, is_first: bool, accent: str) -> str:

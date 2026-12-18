@@ -1,0 +1,254 @@
+{
+  "human_heart_detailed": {
+    "file": "human_heart_detailed.svg",
+    "description": "Detailed anatomical human heart with vessels",
+    "license": "CC0 (Bioicons / Andrea Gauthier)",
+    "bytes": 85200
+  },
+  "neuron_pyramidal": {
+    "file": "neuron_pyramidal.svg",
+    "description": "Pyramidal neuron cell",
+    "license": "CC0 (Bioicons)",
+    "bytes": 30673
+  },
+  "healthy_liver": {
+    "file": "healthy_liver.svg",
+    "description": "Healthy human liver",
+    "license": "CC0 (Bioicons)",
+    "bytes": 10157
+  },
+  "mitochondria_cc0": {
+    "file": "mitochondria_cc0.svg",
+    "description": "Cell mitochondria",
+    "license": "CC0 (Bioicons)",
+    "bytes": 9606
+  },
+  "thermometer": {
+    "file": "thermometer.svg",
+    "description": "Medical thermometer",
+    "license": "CC0 (Bioicons)",
+    "bytes": 1925
+  },
+  "magnifying_glass": {
+    "file": "magnifying_glass.svg",
+    "description": "Magnifying glass inspection",
+    "license": "CC0 (Bioicons)",
+    "bytes": 2759
+  },
+  "leaf_plant": {
+    "file": "leaf_plant.svg",
+    "description": "Green plant leaf",
+    "license": "CC0 (Bioicons)",
+    "bytes": 4008
+  },
+  "brain": {
+    "file": "brain.svg",
+    "description": "Detailed human brain folds",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 27090
+  },
+  "brain_detailed": {
+    "file": "brain_detailed.svg",
+    "description": "Brain lobes & brainstem",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 157805
+  },
+  "eye": {
+    "file": "eye.svg",
+    "description": "Anatomical human eye",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 25855
+  },
+  "eye_crosssection": {
+    "file": "eye_crosssection.svg",
+    "description": "Eye cross-section lens retina optic nerve",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 44528
+  },
+  "eye_muscles": {
+    "file": "eye_muscles.svg",
+    "description": "Eye muscles and globe",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 85819
+  },
+  "heart_chambers": {
+    "file": "heart_chambers.svg",
+    "description": "Heart cross-section with chambers and valves",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 52675
+  },
+  "heart_conduction": {
+    "file": "heart_conduction.svg",
+    "description": "Heart electrical conduction nodes",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 112805
+  },
+  "lung": {
+    "file": "lung.svg",
+    "description": "Healthy lungs and trachea",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 61301
+  },
+  "tooth": {
+    "file": "tooth.svg",
+    "description": "Tooth enamel dentin pulp cross-section",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 124174
+  },
+  "stomach": {
+    "file": "stomach.svg",
+    "description": "Stomach and mucosa cross-section",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 94260
+  },
+  "stomach_ulcer": {
+    "file": "stomach_ulcer.svg",
+    "description": "Stomach inflammation ulcer",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 58377
+  },
+  "kidney": {
+    "file": "kidney.svg",
+    "description": "Human kidney cross-section",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 66377
+  },
+  "liver": {
+    "file": "liver.svg",
+    "description": "3D shaded human liver",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 7975
+  },
+  "ear": {
+    "file": "ear.svg",
+    "description": "Inner ear eardrum cochlea",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 132067
+  },
+  "skin_layers": {
+    "file": "skin_layers.svg",
+    "description": "Skin epidermis dermis follicles cross-section",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 175365
+  },
+  "skin_normal": {
+    "file": "skin_normal.svg",
+    "description": "Normal skin cellular cross-section",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 26130
+  },
+  "bloodstream": {
+    "file": "bloodstream.svg",
+    "description": "Bloodstream with red and white cells",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 112001
+  },
+  "aorta": {
+    "file": "aorta.svg",
+    "description": "Body major arteries aorta network",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 86283
+  },
+  "muscle_fiber": {
+    "file": "muscle_fiber.svg",
+    "description": "Skeletal muscle fiber striations",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 116894
+  },
+  "fat_cell": {
+    "file": "fat_cell.svg",
+    "description": "Adipocyte fat cell",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 3868
+  },
+  "retina_cell": {
+    "file": "retina_cell.svg",
+    "description": "Retina photoreceptor cell",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 124724
+  },
+  "orange_fruit": {
+    "file": "orange_fruit.svg",
+    "description": "Citrus orange fruit",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 199131
+  },
+  "strawberry_fruit": {
+    "file": "strawberry_fruit.svg",
+    "description": "Fresh strawberry",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 68046
+  },
+  "carrot_veg": {
+    "file": "carrot_veg.svg",
+    "description": "Carrot vegetable",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 16404
+  },
+  "virus_particle": {
+    "file": "virus_particle.svg",
+    "description": "Detailed virus interior cross-section",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 164837
+  },
+  "receptor_channel": {
+    "file": "receptor_channel.svg",
+    "description": "Cell membrane ion channel gate",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 206890
+  },
+  "hi_dna": {
+    "file": "hi_dna.svg",
+    "description": "DNA double helix",
+    "license": "CC0 (Healthicons)",
+    "bytes": 1216
+  },
+  "hi_spine": {
+    "file": "hi_spine.svg",
+    "description": "Human spinal column",
+    "license": "CC0 (Healthicons)",
+    "bytes": 2761
+  },
+  "hi_skeleton": {
+    "file": "hi_skeleton.svg",
+    "description": "Human skeleton",
+    "license": "CC0 (Healthicons)",
+    "bytes": 5760
+  },
+  "hi_skull": {
+    "file": "hi_skull.svg",
+    "description": "Human skull",
+    "license": "CC0 (Healthicons)",
+    "bytes": 3993
+  },
+  "hi_leg": {
+    "file": "hi_leg.svg",
+    "description": "Human leg",
+    "license": "CC0 (Healthicons)",
+    "bytes": 765
+  },
+  "hi_sugar": {
+    "file": "hi_sugar.svg",
+    "description": "Sugar cubes",
+    "license": "CC0 (Healthicons)",
+    "bytes": 2803
+  },
+  "hi_alcohol": {
+    "file": "hi_alcohol.svg",
+    "description": "Alcohol bottle",
+    "license": "CC0 (Healthicons)",
+    "bytes": 836
+  },
+  "hi_sleepy": {
+    "file": "hi_sleepy.svg",
+    "description": "Sleepy fatigued face",
+    "license": "CC0 (Healthicons)",
+    "bytes": 3043
+  },
+  "hi_running": {
+    "file": "hi_running.svg",
+    "description": "Running human figure",
+    "license": "CC0 (Healthicons)",
+    "bytes": 1917
+  }
+}

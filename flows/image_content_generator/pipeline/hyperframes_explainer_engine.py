@@ -271,6 +271,33 @@ REGLAS ESTRICTAS:
     valid_assets = set(manifest.keys())
     fallback_asset = next(iter(manifest.keys()), "")
 
+    def _pick_semantic_asset(sc_obj: dict) -> str:
+        text = f"{sc_obj.get('narration', '')} {sc_obj.get('label', '')}".lower()
+        rules = [
+            (("virus", "bacteria", "patógeno", "microbio", "germen", "infección"), "virus_particle"),
+            (("macrófago", "glóbulo", "sangre", "defensa", "leucocito", "anticuerpo", "inmune"), "bloodstream"),
+            (("fiebre", "calor", "temperatura", "grados", "termómetro"), "thermometer"),
+            (("ojo", "pupila", "retina", "vista", "luz"), "eye_crosssection"),
+            (("cerebro", "neurona", "hipotálamo", "dopamina", "sinapsis", "memoria"), "brain_detailed"),
+            (("corazón", "latido", "pulso", "presión arterial"), "heart_chambers"),
+            (("pulmón", "respir", "oxígeno", "aire"), "lung"),
+            (("estómago", "digestión", "ácido", "tripa"), "stomach"),
+            (("hígado", "metabol"), "liver"),
+            (("riñón", "orina", "agua"), "kidney"),
+            (("piel", "dermis", "poro", "sudor", "alerg"), "skin_layers"),
+            (("diente", "esmalte", "molar", "boca"), "tooth"),
+            (("oído", "sonido", "tímpano", "escuch"), "ear"),
+            (("azúcar", "glucosa", "dulce", "insulina"), "hi_sugar"),
+            (("sueño", "dorm", "fatiga", "cansan"), "hi_sleepy"),
+            (("adn", "gen", "genét"), "hi_dna"),
+            (("músculo", "fibra", "ejercicio"), "muscle_fiber"),
+            (("célula", "receptor", "canal", "proteína"), "receptor_channel"),
+        ]
+        for kws, cand in rules:
+            if cand in valid_assets and any(kw in text for kw in kws):
+                return cand
+        return fallback_asset
+
     for key in api_keys:
         for model_name in ("gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemini-2.5-flash"):
             for attempt in range(1, 3):
@@ -296,13 +323,13 @@ REGLAS ESTRICTAS:
                         aid = str(sc.get("asset_id") or "").strip()
                         if comp == "svg_asset_stage":
                             if aid not in valid_assets:
-                                sc["asset_id"] = fallback_asset
+                                sc["asset_id"] = _pick_semantic_asset(sc)
                         elif comp not in valid_procs:
                             if aid in valid_assets:
                                 sc["component"] = "svg_asset_stage"
                             else:
                                 sc["component"] = "svg_asset_stage"
-                                sc["asset_id"] = fallback_asset
+                                sc["asset_id"] = _pick_semantic_asset(sc)
                         if sc.get("fx") not in ("pulse_ring", "energy_sparks", "scanner_beam", "warning_slash"):
                             sc["fx"] = "pulse_ring"
                     data["mode"] = "components"
