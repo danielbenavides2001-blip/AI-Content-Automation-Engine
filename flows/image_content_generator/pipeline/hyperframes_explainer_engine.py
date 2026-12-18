@@ -462,9 +462,9 @@ def generate_story_world_episode(past_titles: list[str], topic_hint: str = "") -
         "continent_map", "deep_space_horizon", "cross_section_earth", "editorial_daylight",
     }
     valid_rigs = {
-        "river_delta_plume", "ship_hoist_bucket", "continent_flow_and_mountains",
-        "dusk_wave_surfer", "rocket_orbit_arc", "deep_dive_submersible",
-        "scale_twin_compare", "custom_svg_scene",
+        "river_delta_plume", "bucket_dip_closeup", "ship_hoist_bucket",
+        "continent_flow_and_mountains", "dusk_wave_surfer", "rocket_orbit_arc",
+        "deep_dive_submersible", "scale_twin_compare", "custom_svg_scene",
     }
     valid_continents = {"south_america", "north_america", "africa", "europe", "world_globe"}
 
@@ -489,7 +489,8 @@ Cada escena cubre el 100% de la pantalla con un escenario vivo (`world_theme`) +
 
 - `prop_rig` disponibles:
   * "river_delta_plume": ríos tributarios + gran desembocadura expandiendo una pluma hacia el mar
-  * "ship_hoist_bucket": carabela/barco histórico balanceándose en el mar con balde subiendo por cuerda
+  * "bucket_dip_closeup": balde de madera con duelas y aros metálicos en primer plano sacando agua con gotas y cuerda tensa
+  * "ship_hoist_bucket": carabela/barco histórico balanceándose en el mar con balde subiendo por cuerda y marinero
   * "continent_flow_and_mountains": continente real (`params.continent`: south_america | north_america | africa | europe | world_globe) con cordillera animada (`params.show_mountains`) y ruta luminosa (`params.reverse_flow`)
   * "dusk_wave_surfer": ola gigante creciente con espuma y surfista stickman (`params.show_surfer`)
   * "rocket_orbit_arc": cohete o sonda viajando por órbita luminosa alrededor del planeta
