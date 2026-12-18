@@ -558,5 +558,225 @@
     ],
     "pillar": "microbiologia_defensas",
     "id": "HF_20261218_201932_microbio"
+  },
+  {
+    "title": "¿Qué le hace el azúcar a tu cerebro realmente? 🧠🍭",
+    "description": "Descubre por qué el dulce te da energía inmediata pero te agota después. Entender tu glucosa es clave para tu salud. ¿Sueles tener bajones de energía por la tarde? #biologia #salud #cerebro #azucar #enigmaiq",
+    "hook_badge": "EL GOLPE DEL AZÚCAR",
+    "mode": "components",
+    "scenes": [
+      {
+        "narration": "¿Por qué sientes un estallido de energía al comer azúcar pero luego te desplomas por completo y sin fuerzas?",
+        "mood": "sun_gold",
+        "label": "SUBIDÓN INICIAL",
+        "highlight": [
+          "ESTALLIDO",
+          "ENERGÍA"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "hi_sugar",
+        "stage_style": "spotlight",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "×5",
+          "container_label": "GLUCOSA",
+          "weight_label": "CARGA",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Todo comienza cuando la glucosa viaja por tus arterias impulsada por el corazón hacia cada rincón de tu cuerpo.",
+        "mood": "medical_red",
+        "label": "FLUJO SANGUÍNEO",
+        "highlight": [
+          "GLUCOSA",
+          "ARTERIAS"
+        ],
+        "component": "threejs_blood_tunnel",
+        "asset_id": "",
+        "stage_style": "orbit_ring",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "120mg",
+          "container_label": "SANGRE",
+          "weight_label": "FLUJO",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Al llegar al cerebro, el azúcar activa el sistema de recompensa disparando una señal química de placer intenso.",
+        "mood": "science_teal",
+        "label": "CENTRO DE CONTROL",
+        "highlight": [
+          "SISTEMA",
+          "RECOMPENSA"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "brain_detailed",
+        "stage_style": "hud_radar",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "ON",
+          "container_label": "NÚCLEO",
+          "weight_label": "SEÑAL",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Miles de neuronas liberan dopamina en las sinapsis, creando esa sensación artificial de felicidad y euforia momentánea.",
+        "mood": "tech_navy",
+        "label": "SINAPSIS ACTIVA",
+        "highlight": [
+          "DOPAMINA",
+          "SINAPSIS"
+        ],
+        "component": "threejs_neuron_synapse",
+        "asset_id": "",
+        "stage_style": "orbit_ring",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "MAX",
+          "container_label": "IMPULSO",
+          "weight_label": "PLACER",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Tu cerebro bajo el efecto del azúcar brilla con una intensidad mucho mayor que en su estado de equilibrio.",
+        "mood": "cold_blue",
+        "label": "ESTADO CEREBRAL",
+        "highlight": [
+          "INTENSIDAD",
+          "MAYOR"
+        ],
+        "component": "split_compare",
+        "asset_id": "",
+        "stage_style": "glass_card",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "+40%",
+          "container_label": "MODO",
+          "weight_label": "FOCO",
+          "left_label": "NORMAL",
+          "right_label": "ALTERADO",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Pero el páncreas detecta este exceso y libera insulina para retirar el azúcar de la sangre rápidamente.",
+        "mood": "medical_red",
+        "label": "RESPUESTA INSULINA",
+        "highlight": [
+          "LIBERA",
+          "INSULINA"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "liver",
+        "stage_style": "spotlight",
+        "fx": "warning_slash",
+        "params": {
+          "stat_value": "ALTA",
+          "container_label": "ÓRGANO",
+          "weight_label": "CARGA",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": true
+        }
+      },
+      {
+        "narration": "Las membranas celulares se abren de golpe absorbiendo la glucosa, dejando a tus neuronas sin su combustible vital.",
+        "mood": "science_teal",
+        "label": "ABSORCIÓN CELULAR",
+        "highlight": [
+          "MEMBRANAS",
+          "CELULARES"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "hi_leg",
+        "stage_style": "orbit_ring",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "FAST",
+          "container_label": "CÉLULA",
+          "weight_label": "ENTRADA",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Los niveles de energía caen en picado, provocando el famoso bajón que te deja cansado y sin fuerzas.",
+        "mood": "sleep_night",
+        "label": "EL CRASH",
+        "highlight": [
+          "CAEN",
+          "PICADO"
+        ],
+        "component": "wave_spectrum",
+        "asset_id": "",
+        "stage_style": "glass_card",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "LOW",
+          "container_label": "ENERGÍA",
+          "weight_label": "NIVEL",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Sin un flujo estable de energía, tu capacidad de concentración disminuye y aparece la temida niebla mental.",
+        "mood": "cold_blue",
+        "label": "EFECTO NEURONAL",
+        "highlight": [
+          "NIEBLA",
+          "MENTAL"
+        ],
+        "component": "zoom_anatomy_lens",
+        "asset_id": "neuron_pyramidal",
+        "stage_style": "spotlight",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "15%",
+          "container_label": "FOCO",
+          "weight_label": "ALERTA",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "¿Has notado este cansancio después de comer algo muy dulce hoy? Cuéntanos tu experiencia en los comentarios.",
+        "mood": "skin_warm",
+        "label": "TU EXPERIENCIA",
+        "highlight": [
+          "CANSANCIO",
+          "DULCE"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "hi_sleepy",
+        "stage_style": "orbit_ring",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "?",
+          "container_label": "ESTADO",
+          "weight_label": "FATIGA",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      }
+    ],
+    "pillar": "psicologia_cerebro",
+    "id": "HF_20261218_204110_psicolog"
   }
 ]
