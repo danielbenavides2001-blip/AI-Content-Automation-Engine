@@ -778,5 +778,205 @@
     ],
     "pillar": "psicologia_cerebro",
     "id": "HF_20261218_204110_psicolog"
+  },
+  {
+    "title": "La cascada submarina más alta del mundo 🌊🤯",
+    "description": "Existe una caída de agua bajo el mar que supera al Everest. ¿Cómo es posible que no la veamos? Comenta qué otra maravilla oceánica conoces. #oceanos #geologia #curiosidades #ciencia #enigmaiq",
+    "mode": "components",
+    "style": "story_world",
+    "scenes": [
+      {
+        "narration": "Imagina una cascada que cae desde un abismo submarino con una fuerza capaz de mover océanos enteros bajo la superficie.",
+        "mood": "cold_blue",
+        "component": "story_world",
+        "world_theme": "ocean_day",
+        "prop_rig": "deep_dive_submersible",
+        "cloud_intro": true,
+        "highlight": [
+          "cascada",
+          "submarino"
+        ],
+        "label": "Misterio abisal",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "3500 m",
+            "x": 500,
+            "y": 800,
+            "anchor_x": 400,
+            "anchor_y": 700
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Estamos hablando del estrecho de Dinamarca, donde una catarata invisible desciende más de tres mil quinientos metros de profundidad total.",
+        "mood": "tech_navy",
+        "component": "story_world",
+        "world_theme": "continent_map",
+        "prop_rig": "continent_flow_and_mountains",
+        "cloud_intro": false,
+        "highlight": [
+          "Dinamarca",
+          "3500"
+        ],
+        "label": "Ubicación exacta",
+        "params": {
+          "continent": "world_globe",
+          "show_mountains": false,
+          "reverse_flow": false
+        },
+        "callouts": [
+          {
+            "kind": "map_tag",
+            "text": "Groenlandia",
+            "x": 300,
+            "y": 600
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "El agua gélida y densa del Ártico choca contra el agua más cálida del Atlántico, hundiéndose como una roca pesada.",
+        "mood": "science_teal",
+        "component": "story_world",
+        "world_theme": "cross_section_earth",
+        "prop_rig": "custom_svg_scene",
+        "cloud_intro": false,
+        "highlight": [
+          "gélida",
+          "densa"
+        ],
+        "label": "Física extrema",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "Agua fría",
+            "x": 400,
+            "y": 1000,
+            "anchor_x": 400,
+            "anchor_y": 900
+          }
+        ],
+        "custom_svg": "<g><rect x='200' y='600' width='200' height='600' fill='#004488'/><rect x='500' y='600' width='200' height='600' fill='#00ccff'/><path d='M400 600 L600 1200' stroke='white' stroke-width='5'/></g>"
+      },
+      {
+        "narration": "Esta corriente desplaza un volumen de agua trescientas cincuenta veces superior al de todas las cataratas terrestres del planeta juntas.",
+        "mood": "tech_navy",
+        "component": "story_world",
+        "world_theme": "editorial_daylight",
+        "prop_rig": "scale_twin_compare",
+        "cloud_intro": false,
+        "highlight": [
+          "350",
+          "volumen"
+        ],
+        "label": "Comparativa real",
+        "params": {
+          "left_label": "Terrestres",
+          "right_label": "Submarina",
+          "continent": "world_globe"
+        },
+        "callouts": [],
+        "custom_svg": ""
+      },
+      {
+        "narration": "La presión en estos abismos es tan brutal que aplastaría cualquier estructura humana si intentáramos descender sin una protección especial.",
+        "mood": "cold_blue",
+        "component": "story_world",
+        "world_theme": "cross_section_earth",
+        "prop_rig": "deep_dive_submersible",
+        "cloud_intro": false,
+        "highlight": [
+          "presión",
+          "brutal"
+        ],
+        "label": "Peligro extremo",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "ruler",
+            "text": "3500 m",
+            "x": 800,
+            "y": 900,
+            "height": 500
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Científicos utilizan sonares de alta precisión para mapear este flujo, descubriendo que mantiene al planeta térmicamente equilibrado cada año.",
+        "mood": "science_teal",
+        "component": "story_world",
+        "world_theme": "continent_map",
+        "prop_rig": "rocket_orbit_arc",
+        "cloud_intro": false,
+        "highlight": [
+          "sonares",
+          "equilibrado"
+        ],
+        "label": "Regulación global",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "Equilibrio",
+            "x": 600,
+            "y": 1200,
+            "anchor_x": 500,
+            "anchor_y": 1100
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Sin este ciclo de intercambio de temperaturas, las corrientes globales colapsarían y el clima terrestre cambiaría de forma drástica rápidamente.",
+        "mood": "sun_gold",
+        "component": "story_world",
+        "world_theme": "ocean_day",
+        "prop_rig": "custom_svg_scene",
+        "cloud_intro": false,
+        "highlight": [
+          "colapsarían",
+          "drástica"
+        ],
+        "label": "Impacto vital",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [],
+        "custom_svg": "<g><circle cx='540' cy='1000' r='200' fill='#ffcc00'/><rect x='200' y='1200' width='600' height='50' fill='#333'/></g>"
+      },
+      {
+        "narration": "Es la maravilla invisible que gobierna el mundo; un gigante bajo el mar que trabaja en silencio para nuestra supervivencia.",
+        "mood": "cold_blue",
+        "component": "story_world",
+        "world_theme": "deep_space_horizon",
+        "prop_rig": "rocket_orbit_arc",
+        "cloud_intro": false,
+        "highlight": [
+          "invisible",
+          "silencio"
+        ],
+        "label": "Poder natural",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [],
+        "custom_svg": ""
+      }
+    ],
+    "pillar": "geografia_naturaleza",
+    "id": "HF_20261218_211459_geografi"
   }
 ]
