@@ -21,6 +21,11 @@ on:
         required: false
         type: string
         default: '1'
+      force_style:
+        description: 'auto (alterna) | story_world (documental 2D) | components (SVG+3D)'
+        required: false
+        type: string
+        default: 'auto'
 
 jobs:
   post-content:
@@ -107,8 +112,10 @@ jobs:
             if [ -n "$TOPIC_INPUT" ]; then
               TOPIC_ARG=(--topic "$TOPIC_INPUT")
             fi
-            echo "🎨 GENERATING HYPERFRAMES 2D COMPONENT REEL IN GITHUB ACTIONS CLOUD..."
-            poetry run python flows/image_content_generator/pipeline/hyperframes_explainer_engine.py --fps 30 --quality looks --upload "${TOPIC_ARG[@]}"
+            STYLE_INPUT="${{ github.event.inputs.force_style }}"
+            STYLE_VAL="${STYLE_INPUT:-auto}"
+            echo "🎨 GENERATING HYPERFRAMES COMPONENT REEL IN GITHUB ACTIONS CLOUD (style=$STYLE_VAL)..."
+            poetry run python flows/image_content_generator/pipeline/hyperframes_explainer_engine.py --fps 30 --quality looks --style "$STYLE_VAL" --upload "${TOPIC_ARG[@]}"
             sleep 5
           fi
           

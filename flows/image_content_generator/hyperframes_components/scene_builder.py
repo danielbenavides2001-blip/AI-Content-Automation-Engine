@@ -10,6 +10,11 @@ import json
 import shutil
 from pathlib import Path
 
+try:
+    from .story_worlds import build_story_world_scene_js
+except ImportError:
+    from story_worlds import build_story_world_scene_js
+
 COMP_DIR = Path(__file__).resolve().parent
 ASSETS_SVG_DIR = COMP_DIR / "assets_svg"
 LIB_THREE_JS = COMP_DIR / "lib" / "three.min.js"
@@ -1006,7 +1011,7 @@ def build_component_hyperframes_project(
             spans.append(f'<span id="{wid}" class="{cls}">{w["word"]}</span>')
             w_starts.append(round(max(g["start"], w["start"]), 3))
         cap_divs.append(
-            f'    <div id="{gid}" class="clip cap-group" data-start="{g["start"]}" data-duration="{round(g["end"] - g["start"], 3)}">'
+            f'    <div id="{gid}" class="clip cap-group" data-layout-allow-occlusion data-start="{g["start"]}" data-duration="{round(g["end"] - g["start"], 3)}">'
             f'<div id="{gid}-in" class="cap-inner">{" ".join(spans)}</div></div>'
         )
         cap_meta.append([gid, g["start"], g["end"], w_starts])
@@ -1014,10 +1019,13 @@ def build_component_hyperframes_project(
     captions_html = f"""<template>
   <style>
     #root {{ position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; }}
-    .cap-group {{ position: absolute; left: 125px; width: 760px; top: 298px; display: flex; justify-content: center; text-align: center; overflow: visible; }}
-    .cap-inner {{ display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; font-size: 52px; font-weight: 800; line-height: 1.24; color: rgba(255,255,255,0.42); text-shadow: 0 5px 18px rgba(0,0,0,0.72); }}
+    .cap-group {{ position: absolute; left: 115px; width: 850px; top: 270px; display: flex; justify-content: center; text-align: center; overflow: visible; }}
+    .cap-inner {{ display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; font-size: 54px; font-weight: 800; line-height: 1.24; color: rgba(255,255,255,0.48); text-shadow: 0 4px 18px rgba(0,0,0,0.85), 0 1px 4px rgba(0,0,0,0.9); }}
     .cw {{ display: inline-block; padding: 2px 6px; }}
-    .kw-focus {{ border: 2.5px solid #60a5fa; background: rgba(59,130,246,0.20); border-radius: 6px; padding: 2px 10px; }}
+    .kw-focus {{ position: relative; border: 2.5px solid #3b82f6; background: rgba(37,99,235,0.22); border-radius: 3px; padding: 2px 10px; box-shadow: 0 0 16px rgba(59,130,246,0.38); }}
+    .kw-focus::before, .kw-focus::after {{ content: ""; position: absolute; width: 10px; height: 10px; background: #ffffff; border: 2px solid #2563eb; border-radius: 50%; }}
+    .kw-focus::before {{ top: -6px; left: -6px; }}
+    .kw-focus::after {{ bottom: -6px; right: -6px; }}
   </style>
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
 {chr(10).join(cap_divs)}
@@ -1075,7 +1083,9 @@ def build_component_hyperframes_project(
 
         oss_html = ""
         gl_html = ""
-        if comp in THREEJS_COMPONENTS:
+        if comp == "story_world":
+            scene_js = build_story_world_scene_js(sc, idx, idx == 0, accent)
+        elif comp in THREEJS_COMPONENTS:
             gl_html = f'    <canvas id="{sid}-gl" width="1080" height="1920" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:5;"></canvas>'
             scene_js = _build_threejs_scene_js(comp, idx == 0, accent)
         elif comp == "svg_asset_stage" or (comp not in PROCEDURAL_COMPONENTS and asset_id in manifest):
@@ -1089,17 +1099,19 @@ def build_component_hyperframes_project(
         else:
             scene_js = _build_procedural_js(comp, params, idx, idx == 0, accent)
 
+        show_pill = bool(pill) and not (comp == "story_world" and sc.get("callouts"))
+        pill_top_style = ' style="top: 1520px;"' if comp == "story_world" else ""
         pill_start = 0.0 if idx == 0 else 0.28
         pill_dur = round(max(0.5, dur - pill_start - 0.1), 3)
         pill_html = (
-            f'    <div id="{sid}-pill-wrap" class="clip stat-pill-wrap" data-start="{pill_start}" data-duration="{pill_dur}">\n'
+            f'    <div id="{sid}-pill-wrap" class="clip stat-pill-wrap"{pill_top_style} data-start="{pill_start}" data-duration="{pill_dur}">\n'
             f'      <div id="{sid}-pill" class="stat-pill"><span class="stat-dot" style="background: {accent}; box-shadow: 0 0 12px {accent};"></span><span>{pill}</span></div>\n'
             f'    </div>'
-            if pill else ""
+            if show_pill else ""
         )
         pill_js = (
             f'    tl.fromTo("#{sid}-pill", {{ y: 28, opacity: 0, scale: 0.90 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.42, ease: "back.out(1.6)" }}, {pill_start});'
-            if pill else ""
+            if show_pill else ""
         )
 
         sc_html = f"""<template>

@@ -58,6 +58,14 @@ EXPLAINER_PILLARS = [
     ("psicologia_cerebro", "Cómo actúa tu cerebro y sistema nervioso en situaciones cotidianas (estrés, cafeína, azúcar, memoria, reflejos, dopamina, fatiga visual)"),
     ("nutricion_metabolismo", "Qué ocurre dentro de tus órganos con alimentos y hábitos diarios (azúcar, café, hidratación, hígado, digestión, mitocondrias y energía celular)"),
     ("microbiologia_defensas", "Sistema inmune, virus, bacterias, alergias e inflamación celular explicados de forma visual paso a paso"),
+    ("geografia_naturaleza", "Fenómenos asombrosos del planeta, ríos, océanos, fosas marinas, volcanes, montañas y geografía extrema explicados paso a paso"),
+    ("historia_espacio_ingenieria", "Hazañas históricas de navegación, espacio, ingeniería imposible y física cotidiana explicadas visualmente"),
+]
+
+STORY_WORLD_PILLARS = [
+    ("geografia_naturaleza", "Maravillas geográficas, océanos, ríos gigantes, fosas abisales, placas tectónicas y fenómenos extremos del planeta"),
+    ("historia_espacio_ingenieria", "Exploraciones históricas por mar, misiones espaciales, ingeniería extrema, gravedad y misterios del universo"),
+    ("cuerpo_salud_cotidiana", "Procesos sorprendentes de escala física, naturaleza extrema, animales o ciencia cotidiana contados como documental visual"),
 ]
 
 
@@ -425,6 +433,164 @@ REGLAS ESTRICTAS:
                     return data
                 except Exception as e:
                     Messenger.warning(f"Gemini ({model_name} intento {attempt}) falló: {e}")
+    return None
+
+
+def generate_story_world_episode(past_titles: list[str], topic_hint: str = "") -> Optional[dict]:
+    """Generates a full-bleed 2D illustrated documentary episode (Story World mode) matching viral explainer Reels."""
+    api_keys = [k.strip() for k in (os.getenv("GEMINI_API_KEY", ""), os.getenv("GEMINI_API_KEY_2", ""), os.getenv("GEMINI_API_KEY_3", "")) if k.strip()]
+    if not api_keys:
+        return None
+    try:
+        from google import genai
+        from google.genai import types
+    except Exception as e:
+        Messenger.warning(f"google-genai no disponible: {e}")
+        return None
+
+    pillar_code, pillar_desc = random.choice(STORY_WORLD_PILLARS)
+    clean_past = TopicValidator.clean_past_titles(past_titles)
+    recent_str = "\n".join(f"- {t}" for t in clean_past[-55:]) or "- Ninguno"
+    topic_directive = (
+        f"TEMA OBLIGATORIO SOLICITADO: {topic_hint}"
+        if topic_hint
+        else f"Pilar documental de hoy: {pillar_desc} (elige un fenómeno real fascinante, cifras concretas memorables y NUNCA repitas temas recientes)."
+    )
+
+    valid_themes = {
+        "ocean_day", "dusk_river", "topdown_coast_river",
+        "continent_map", "deep_space_horizon", "cross_section_earth", "editorial_daylight",
+    }
+    valid_rigs = {
+        "river_delta_plume", "ship_hoist_bucket", "continent_flow_and_mountains",
+        "dusk_wave_surfer", "rocket_orbit_arc", "deep_dive_submersible",
+        "scale_twin_compare", "custom_svg_scene",
+    }
+    valid_continents = {"south_america", "north_america", "africa", "europe", "world_globe"}
+
+    prompt = f"""Eres el director y guionista de un documental corto viral en español (estilo animación vectorial 2D a pantalla completa, con datos en píldoras amarillas, mapas reales y acción literal en cada escena).
+
+{topic_directive}
+
+PROHIBIDO repetir o parecerse a estos temas recientes:
+{recent_str}
+
+CÓMO FUNCIONA EL MOTOR VISUAL "STORY WORLD" (1080x1920):
+Cada escena cubre el 100% de la pantalla con un escenario vivo (`world_theme`) + acción animada (`prop_rig`) + widgets de datos (`callouts`) + ilustración SVG adicional (`custom_svg`) si necesitas un objeto específico:
+
+- `world_theme` disponibles:
+  * "ocean_day": cielo azul luminoso con nubes moviéndose y océano en la mitad inferior
+  * "dusk_river": atardecer púrpura/naranja con luna llena reflejada y selva en silueta
+  * "topdown_coast_river": vista aérea cenital de costa selvática verde + mar azul con cáusticas
+  * "continent_map": mapa oceánico oscuro con curvas batimétricas para mostrar continentes y rutas
+  * "deep_space_horizon": espacio estrellado + horizonte curvo de planeta azul brillante
+  * "cross_section_earth": corte transversal por capas de profundidad (cielo/superficie -> abismo/subsuelo)
+  * "editorial_daylight": fondo azul técnico limpio con cuadrícula animada y partículas
+
+- `prop_rig` disponibles:
+  * "river_delta_plume": ríos tributarios + gran desembocadura expandiendo una pluma hacia el mar
+  * "ship_hoist_bucket": carabela/barco histórico balanceándose en el mar con balde subiendo por cuerda
+  * "continent_flow_and_mountains": continente real (`params.continent`: south_america | north_america | africa | europe | world_globe) con cordillera animada (`params.show_mountains`) y ruta luminosa (`params.reverse_flow`)
+  * "dusk_wave_surfer": ola gigante creciente con espuma y surfista stickman (`params.show_surfer`)
+  * "rocket_orbit_arc": cohete o sonda viajando por órbita luminosa alrededor del planeta
+  * "deep_dive_submersible": batiscafo/sonda científica bajando con foco de luz y sonar
+  * "scale_twin_compare": columnas comparativas gigantes (`params.left_label`, `params.right_label`)
+  * "custom_svg_scene": escena libre ilustrada mediante `custom_svg` (DEBES dibujar en `custom_svg` un grupo `<g>...</g>` rico de 8 a 18 elementos SVG en `x:120..960, y:520..1460` que represente literalmente la escena).
+
+- `callouts`: lista de 0 a 2 rótulos integrados:
+  * `{{"kind": "pill", "text": "60 km", "x": 680, "y": 950, "anchor_x": 450, "anchor_y": 890}}`
+  * `{{"kind": "ruler", "text": "11 km", "x": 740, "y": 980, "height": 260}}`
+  * `{{"kind": "counter", "start": 1, "end": 37, "unit": "min", "x": 540, "y": 1520}}`
+  * `{{"kind": "map_tag", "text": "Pacífico", "x": 220, "y": 1180}}`
+
+Devuelve ÚNICAMENTE un JSON válido:
+{{
+  "title": "Gancho curioso directo (máximo 70 caracteres, 1-2 emojis)",
+  "description": "Explicación breve en 2 líneas + pregunta para comentarios + 5 hashtags incluyendo #enigmaiq",
+  "mode": "components",
+  "style": "story_world",
+  "scenes": [
+    {{
+      "narration": "Frase hablada natural en español neutro (15 a 22 palabras). Escena 1 arranca directo con el dato sorprendente; escena final cierra con frase potente.",
+      "mood": "cold_blue | tech_navy | sun_gold | science_teal | sleep_night",
+      "component": "story_world",
+      "world_theme": "uno de los 7 temas",
+      "prop_rig": "uno de los 8 prop_rig (combina prop_rig nativos cuando encajen con el tema y custom_svg_scene con dibujo rico cuando necesites algo específico)",
+      "cloud_intro": true,
+      "highlight": ["PALABRA1", "CIFRA"],
+      "label": "PÍLDORA OPCIONAL BREVE",
+      "params": {{
+        "continent": "south_america",
+        "show_mountains": true,
+        "reverse_flow": true,
+        "show_surfer": true,
+        "left_label": "ANTES",
+        "right_label": "DESPUÉS",
+        "sail_symbol": "cross"
+      }},
+      "callouts": [
+        {{"kind": "pill", "text": "60 km", "x": 680, "y": 950, "anchor_x": 450, "anchor_y": 890}}
+      ],
+      "custom_svg": "si prop_rig es custom_svg_scene (o para agregar un objeto focal extra), código SVG limpio <g>...</g> dentro de x=140..940 y=540..1420; si no, cadena vacía"
+    }}
+  ]
+}}
+
+REGLAS ESTRICTAS:
+1. Exactamente **8 escenas** (~140 a 165 palabras totales -> duración ideal de **50 a 58 segundos**, ritmo ágil tipo Reel documental).
+2. `cloud_intro` = `true` SOLO en la escena 0 (apertura entre nubes blancas); `false` en las escenas 1 a 7.
+3. Coherencia visual absoluta: elige `world_theme` y `prop_rig` que correspondan **literalmente** a lo que dice `narration` en esa escena. Si el tema no es de ríos ni surfistas, usa `deep_space_horizon` + `rocket_orbit_arc`, `cross_section_earth` + `deep_dive_submersible`, `continent_map` + `continent_flow_and_mountains`, `scale_twin_compare`, o `custom_svg_scene` con SVG rico y detallado (mínimo 8 elementos `<path>/<circle>/<rect>` con gradientes y sombras).
+4. En `highlight`, pon 1 a 2 palabras exactas que aparezcan en `narration` (para el recuadro azul editor).
+5. Números en `narration` escritos en palabras ("sesenta kilómetros", "cuatro metros") para locución natural; en `callouts.text` sí usa cifras cortas ("60 km", "4 m", "1500").
+"""
+
+    for key in api_keys:
+        for model_name in ("gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemini-2.5-flash"):
+            for attempt in range(1, 3):
+                try:
+                    client = genai.Client(api_key=key)
+                    resp = client.models.generate_content(
+                        model=model_name,
+                        contents=prompt,
+                        config=types.GenerateContentConfig(
+                            response_mime_type="application/json",
+                            temperature=0.82,
+                        ),
+                    )
+                    raw = (resp.text or "").strip()
+                    if raw.startswith("```"):
+                        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.S)
+                    data = json.loads(raw)
+                    scenes = data.get("scenes") or []
+                    if not (isinstance(data, dict) and data.get("title") and 6 <= len(scenes) <= 10):
+                        continue
+
+                    for s_i, sc in enumerate(scenes):
+                        sc["component"] = "story_world"
+                        wt = str(sc.get("world_theme") or "").strip()
+                        if wt not in valid_themes:
+                            sc["world_theme"] = "editorial_daylight"
+                        pr = str(sc.get("prop_rig") or "").strip()
+                        if pr not in valid_rigs:
+                            sc["prop_rig"] = "custom_svg_scene"
+                        sc["cloud_intro"] = (s_i == 0)
+                        params = sc.get("params") or {}
+                        if params.get("continent") not in valid_continents:
+                            params["continent"] = "world_globe"
+                        sc["params"] = params
+                        if not isinstance(sc.get("callouts"), list):
+                            sc["callouts"] = []
+                        if sc.get("custom_svg"):
+                            sc["custom_svg"] = _sanitize_svg_fragment(str(sc["custom_svg"]))
+
+                    data["mode"] = "components"
+                    data["style"] = "story_world"
+                    data["title"] = _clean_title(data["title"])
+                    data["pillar"] = pillar_code
+                    data["id"] = f"HF_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}_{pillar_code[:8]}"
+                    return data
+                except Exception as e:
+                    Messenger.warning(f"Gemini story_world ({model_name} intento {attempt}) falló: {e}")
     return None
 
 
@@ -1334,6 +1500,7 @@ def main():
     import argparse
     parser = argparse.ArgumentParser(description="2D Vector Explainer Engine via HyperFrames (PC-free Cloud Automation)")
     parser.add_argument("--topic", type=str, default="", help="Tema específico para generar")
+    parser.add_argument("--style", type=str, default="auto", choices=["auto", "story_world", "components"], help="Estilo visual: story_world (documental 2D), components (SVG+3D), o auto (alterna)")
     parser.add_argument("--episode-json", type=str, default="", help="Ruta a JSON de episodio pre-armado (ej. con imágenes de Flow MCP)")
     parser.add_argument("--episode-id", type=str, default="", help="Re-renderizar un episodio del catálogo")
     parser.add_argument("--fps", type=int, default=30, help="Frame rate (default 30, optional 60)")
@@ -1352,8 +1519,16 @@ def main():
 
     if not ep:
         past = _load_past_titles() + [e.get("title", "") for e in catalog]
-        Messenger.info("🧠 Generando guión + diagramas 2D SVG animados con Gemini...")
-        ep = generate_explainer_episode(past, topic_hint=args.topic.strip())
+        last_style = catalog[-1].get("style", "components") if catalog else "components"
+        use_story_world = args.style == "story_world" or (args.style == "auto" and last_style != "story_world")
+        if use_story_world:
+            Messenger.info("🌍 Generando guión + escenas 2D Story World con Gemini...")
+            ep = generate_story_world_episode(past, topic_hint=args.topic.strip())
+            if not ep:
+                Messenger.warning("⚠️ Story World falló, usando motor components...")
+        if not ep:
+            Messenger.info("🧠 Generando guión + diagramas 2D SVG animados + 3D con Gemini...")
+            ep = generate_explainer_episode(past, topic_hint=args.topic.strip())
         if not ep:
             Messenger.error("❌ No se pudo generar el guión/diagramas 2D con Gemini.")
             sys.exit(1)
