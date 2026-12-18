@@ -978,5 +978,231 @@
     ],
     "pillar": "geografia_naturaleza",
     "id": "HF_20261218_211459_geografi"
+  },
+  {
+    "title": "El misterio del Mar Dulce en el Amazonas 🌊💧",
+    "description": "Descubre cómo el río más grande del mundo vence al océano y cambió su curso por los Andes. ¿Conocías la ola Pororoca? #geografia #amazonas #misterios #ciencia #enigmaiq",
+    "mode": "components",
+    "style": "story_world",
+    "scenes": [
+      {
+        "narration": "En el año mil quinientos, marineros hambrientos hallaron agua dulce en pleno océano, a sesenta kilómetros de la costa brasileña.",
+        "mood": "sun_gold",
+        "component": "story_world",
+        "world_theme": "ocean_day",
+        "prop_rig": "ship_hoist_bucket",
+        "cloud_intro": true,
+        "highlight": [
+          "MIL QUINIENTOS",
+          "DULCE"
+        ],
+        "label": "MAR DULCE",
+        "params": {
+          "sail_symbol": "cross",
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "Año 1500",
+            "x": 300,
+            "y": 700,
+            "anchor_x": 500,
+            "anchor_y": 800
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Al bajar sus baldes, no encontraron sal, sino un fenómeno único: una masa gigante de agua potable flotando sobre el mar.",
+        "mood": "science_teal",
+        "component": "story_world",
+        "world_theme": "topdown_coast_river",
+        "prop_rig": "bucket_dip_closeup",
+        "cloud_intro": false,
+        "highlight": [
+          "AGUA POTABLE",
+          "FLOTANDO"
+        ],
+        "label": "60 KM MAR ADENTRO",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "60 km",
+            "x": 750,
+            "y": 950,
+            "anchor_x": 500,
+            "anchor_y": 1000
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Este fenómeno ocurre porque el río Amazonas descarga tanta fuerza que empuja al océano Atlántico lejos de su gran desembocadura.",
+        "mood": "cold_blue",
+        "component": "story_world",
+        "world_theme": "continent_map",
+        "prop_rig": "river_delta_plume",
+        "cloud_intro": false,
+        "highlight": [
+          "DESCARGA",
+          "FUERZA"
+        ],
+        "label": "EL IMPULSO",
+        "params": {
+          "continent": "south_america"
+        },
+        "callouts": [
+          {
+            "kind": "map_tag",
+            "text": "Atlántico",
+            "x": 800,
+            "y": 1100
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Pero hace millones de años, este gigante fluía en dirección contraria, desembocando sus aguas directamente en el océano Pacífico.",
+        "mood": "tech_navy",
+        "component": "story_world",
+        "world_theme": "continent_map",
+        "prop_rig": "continent_flow_and_mountains",
+        "cloud_intro": false,
+        "highlight": [
+          "PACÍFICO",
+          "CONTRARIA"
+        ],
+        "label": "EL PASADO",
+        "params": {
+          "continent": "south_america",
+          "show_mountains": false,
+          "reverse_flow": false
+        },
+        "callouts": [
+          {
+            "kind": "map_tag",
+            "text": "Hacia el Pacífico",
+            "x": 250,
+            "y": 1150
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "El nacimiento de la Cordillera de los Andes actuó como un muro colosal, bloqueando su camino y creando pantanos internos.",
+        "mood": "sun_gold",
+        "component": "story_world",
+        "world_theme": "cross_section_earth",
+        "prop_rig": "custom_svg_scene",
+        "cloud_intro": false,
+        "highlight": [
+          "ANDES",
+          "MURO"
+        ],
+        "label": "LA BARRERA",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "ruler",
+            "text": "Cresta Andes",
+            "x": 300,
+            "y": 1100,
+            "height": 400
+          }
+        ],
+        "custom_svg": "<g><rect x=\"150\" y=\"1100\" width=\"800\" height=\"400\" fill=\"#4d3319\"/><path d=\"M150 1100 L300 600 L450 1100 Z\" fill=\"#6b4e31\"/><path d=\"M400 1100 L550 540 L700 1100 Z\" fill=\"#5c4026\"/><path d=\"M280 660 L300 600 L320 660 Z\" fill=\"#ffffff\"/><path d=\"M520 630 L550 540 L580 630 Z\" fill=\"#ffffff\"/><circle cx=\"800\" cy=\"900\" r=\"80\" fill=\"#4080ff\" opacity=\"0.5\"/><rect x=\"750\" y=\"880\" width=\"100\" height=\"40\" fill=\"#204080\"/><path d=\"M150 1100 Q 400 1050 950 1100\" stroke=\"#80d0ff\" stroke-width=\"15\" fill=\"none\"/></g>"
+      },
+      {
+        "narration": "La presión fue tal que el río rompió hacia el este, invirtiendo su curso para siempre hacia el lado atlántico actual.",
+        "mood": "science_teal",
+        "component": "story_world",
+        "world_theme": "continent_map",
+        "prop_rig": "continent_flow_and_mountains",
+        "cloud_intro": false,
+        "highlight": [
+          "INVIRTIENDO",
+          "ESTE"
+        ],
+        "label": "EL GIRO",
+        "params": {
+          "continent": "south_america",
+          "show_mountains": true,
+          "reverse_flow": true
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "Ruta Actual",
+            "x": 650,
+            "y": 1050,
+            "anchor_x": 800,
+            "anchor_y": 950
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Hoy, el choque del mar contra el río crea la Pororoca, una ola de cuatro metros que viaja kilómetros río arriba.",
+        "mood": "cold_blue",
+        "component": "story_world",
+        "world_theme": "dusk_river",
+        "prop_rig": "dusk_wave_surfer",
+        "cloud_intro": false,
+        "highlight": [
+          "POROROCA",
+          "CUATRO METROS"
+        ],
+        "label": "LA GRAN OLA",
+        "params": {
+          "show_surfer": true,
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "ruler",
+            "text": "4 m",
+            "x": 400,
+            "y": 1200,
+            "height": 280
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "El Amazonas es un sistema planetario tan brutal que transforma el océano salado en un gigante oasis de agua dulce.",
+        "mood": "tech_navy",
+        "component": "story_world",
+        "world_theme": "deep_space_horizon",
+        "prop_rig": "rocket_orbit_arc",
+        "cloud_intro": false,
+        "highlight": [
+          "PLANETARIO",
+          "OASIS"
+        ],
+        "label": "EL REY RÍO",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "Vida",
+            "x": 540,
+            "y": 900,
+            "anchor_x": 540,
+            "anchor_y": 1080
+          }
+        ],
+        "custom_svg": "<g><path d=\"M400 1200 Q 540 1000 680 1200\" stroke=\"#ffff00\" stroke-width=\"4\" fill=\"none\" opacity=\"0.6\"/><circle cx=\"540\" cy=\"1200\" r=\"150\" fill=\"#2244ff\" opacity=\"0.3\"/><path d=\"M480 1150 Q 540 1120 600 1150\" stroke=\"#ffffff\" stroke-width=\"2\" fill=\"none\"/></g>"
+      }
+    ],
+    "pillar": "historia_espacio_ingenieria",
+    "id": "HF_20261218_212929_historia"
   }
 ]
