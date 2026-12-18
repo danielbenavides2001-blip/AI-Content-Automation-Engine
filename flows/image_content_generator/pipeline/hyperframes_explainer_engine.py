@@ -200,8 +200,28 @@ Devuelve ÚNICAMENTE un JSON válido con formato:
     return len(merged) >= max(1, len(scenes) // 2)
 
 
+def _load_recent_visuals() -> tuple[list[str], list[str]]:
+    if not CATALOG_FILE.exists():
+        return [], []
+    try:
+        cat = json.loads(CATALOG_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return [], []
+    recent_procs: list[str] = []
+    recent_assets: list[str] = []
+    for ep in cat[-2:]:
+        for sc in ep.get("scenes", []):
+            c = str(sc.get("component") or "").strip()
+            a = str(sc.get("asset_id") or "").strip()
+            if c and c != "svg_asset_stage" and c not in recent_procs:
+                recent_procs.append(c)
+            if a and a not in recent_assets:
+                recent_assets.append(a)
+    return recent_procs, recent_assets
+
+
 def generate_explainer_episode(past_titles: list[str], topic_hint: str = "") -> Optional[dict]:
-    """Component-driven Gemini script & visual director using the curated SVG + procedural scene library."""
+    """Component-driven Gemini script & visual director using 56 curated SVGs + 17 procedural scenes with anti-repetition."""
     api_keys = [k.strip() for k in (os.getenv("GEMINI_API_KEY", ""), os.getenv("GEMINI_API_KEY_2", ""), os.getenv("GEMINI_API_KEY_3", "")) if k.strip()]
     if not api_keys:
         return None
@@ -213,26 +233,36 @@ def generate_explainer_episode(past_titles: list[str], topic_hint: str = "") -> 
         return None
 
     manifest = load_svg_manifest()
-    proc_list = "\n".join(f'  - "{k}": {v}' for k, v in PROCEDURAL_COMPONENTS.items())
+    recent_procs, recent_assets = _load_recent_visuals()
+    fresh_procs = {k: v for k, v in PROCEDURAL_COMPONENTS.items() if k not in recent_procs} or PROCEDURAL_COMPONENTS
+    proc_list = "\n".join(f'  - "{k}": {v}' for k, v in fresh_procs.items())
     asset_list = "\n".join(f'  - "{k}": {v["description"]}' for k, v in manifest.items())
 
     pillar_code, pillar_desc = random.choice(EXPLAINER_PILLARS)
     clean_past = TopicValidator.clean_past_titles(past_titles)
     recent_str = "\n".join(f"- {t}" for t in clean_past[-55:]) or "- Ninguno"
-    topic_directive = f"TEMA OBLIGATORIO SOLICITADO: {topic_hint}" if topic_hint else f"Pilar temático de hoy: {pillar_desc} (prioriza cuerpo humano, biología cotidiana, salud visual o física sorprendente que se luzca con anatomía 2D)."
+    topic_directive = f"TEMA OBLIGATORIO SOLICITADO: {topic_hint}" if topic_hint else f"Pilar temático de hoy: {pillar_desc} (prioriza órganos concretos, procesos celulares o hábitos cotidianos — NUNCA repitas temas recientes)."
+
+    avoid_procs_str = ", ".join(recent_procs) if recent_procs else "ninguno"
+    avoid_assets_str = ", ".join(recent_assets[:14]) if recent_assets else "ninguno"
 
     prompt = f"""Eres el guionista y director visual de una cuenta viral educativa en español (estilo animación 2D anatómica/científica vertical 9:16 de altísima retención).
-Tu especialidad: **LO QUE SE NARRA SE MUESTRA** usando nuestra biblioteca de escenas procedurales animadas e ilustraciones SVG médicas/científicas reales.
+Tu especialidad: **LO QUE SE NARRA SE MUESTRA** usando ilustraciones SVG médicas/científicas reales y escenas animadas variadas.
 
 {topic_directive}
 
 PROHIBIDO repetir o parecerse a estos temas recientes:
 {recent_str}
 
-COMPONENTES PROCEDURALES DISPONIBLES (úsalos cuando la escena muestre un proceso, flujo, gráfica o medidor):
+ANTI-REPETICIÓN VISUAL OBLIGATORIA (para que cada video luzca completamente distinto):
+- NO uses estos componentes procedurales recientes: [{avoid_procs_str}]
+- EVITA repetir estas ilustraciones SVG recientes: [{avoid_assets_str}]
+- NUNCA repitas el mismo componente procedural ni el mismo `asset_id` dos veces dentro de este video.
+
+COMPONENTES PROCEDURALES FRESCOS DISPONIBLES (usa máximo 2 o 3 en todo el video):
 {proc_list}
 
-ILUSTRACIONES SVG DISPONIBLES PARA `component: "svg_asset_stage"` (usa exactamente el `asset_id` de esta lista):
+ILUSTRACIONES SVG DISPONIBLES PARA `component: "svg_asset_stage"` (usa 6 a 8 distintas con su `asset_id` exacto):
 {asset_list}
 
 Devuelve ÚNICAMENTE un JSON válido con esta estructura exacta:
@@ -247,13 +277,16 @@ Devuelve ÚNICAMENTE un JSON válido con esta estructura exacta:
       "mood": "sleep_night | cold_blue | skin_warm | medical_red | sun_gold | tech_navy | science_teal | finance_emerald",
       "label": "PÍLDORA INFERIOR EN MAYÚSCULAS (1 a 3 palabras, ej: 'RED NERVIOSA', '75% CULTIVOS', 'SIN OXÍGENO')",
       "highlight": ["PALABRA1", "PALABRA2"],
-      "component": "svg_asset_stage O uno de los componentes procedurales exactos",
+      "component": "svg_asset_stage O uno de los componentes procedurales frescos",
       "asset_id": "solo si component es svg_asset_stage, un asset_id exacto de la lista; si no, ''",
+      "stage_style": "spotlight | hud_radar | glass_card | orbit_ring",
       "fx": "pulse_ring | energy_sparks | scanner_beam | warning_slash",
       "params": {{
         "stat_value": "ej. 75% o ×10 o 2–5",
         "container_label": "ej. CAFÉ o AZÚCAR (máx 8 letras)",
         "weight_label": "ej. PRESIÓN (máx 8 letras)",
+        "left_label": "ej. ANTES (máx 8 letras)",
+        "right_label": "ej. DESPUÉS (máx 8 letras)",
         "warning_slash": false
       }}
     }}
@@ -262,20 +295,24 @@ Devuelve ÚNICAMENTE un JSON válido con esta estructura exacta:
 
 REGLAS ESTRICTAS:
 1. Exactamente **10 escenas** (~165 a 195 palabras totales -> duración ideal entre **62 y 72 segundos** para máxima retención en Facebook Reels).
-2. Regla de oro: combina al menos 4–5 escenas `svg_asset_stage` con ilustraciones exactas de lo narrado + 5–6 escenas procedurales dinámicas (`tissue_cross_section`, `blood_vs_nerve`, `nerve_to_brain`, `radial_gauge`, `oscilloscope_drop`, `cylindrical_container`, `price_curve_chart`, `earth_orbit`, etc.).
+2. Regla de oro de variedad: usa **6 a 8 escenas `svg_asset_stage`** con ilustraciones SVG distintas y variadas entre `spotlight`, `hud_radar`, `glass_card` y `orbit_ring`, y solo **2 a 3 escenas procedurales** frescas (`split_compare`, `timeline_steps`, `cellular_swarm`, `wave_spectrum`, `zoom_anatomy_lens`, etc.).
 3. En `highlight`, pon 1 a 3 palabras exactas QUE APAREZCAN dentro de `narration` de esa misma escena (en MAYÚSCULAS) para encuadrarlas con el recuadro azul estilo referente.
 4. Escribe los números en palabras dentro de `narration` (ej. "setenta y cinco", "dos horas") para pronunciación neural natural; en `label` y `params.stat_value` sí usa dígitos cortos (`75%`, `2–5`).
 """
 
     valid_procs = set(PROCEDURAL_COMPONENTS.keys())
     valid_assets = set(manifest.keys())
-    fallback_asset = next(iter(manifest.keys()), "")
+    fallback_pool = [k for k in valid_assets if k not in recent_assets] or list(valid_assets)
 
-    def _pick_semantic_asset(sc_obj: dict) -> str:
+    def _pick_semantic_asset(sc_obj: dict, used_assets: set[str]) -> str:
         text = f"{sc_obj.get('narration', '')} {sc_obj.get('label', '')}".lower()
         rules = [
-            (("virus", "bacteria", "patógeno", "microbio", "germen", "infección"), "virus_particle"),
-            (("macrófago", "glóbulo", "sangre", "defensa", "leucocito", "anticuerpo", "inmune"), "bloodstream"),
+            (("bacteria", "microbio", "germen"), "bacterium"),
+            (("virus", "patógeno", "infección", "contagio"), "virus_particle"),
+            (("macrófago", "fagocit", "devor"), "macrophage_cell"),
+            (("anticuerpo", "defensa", "protección"), "antibodies_shield"),
+            (("linfocito", "glóbulo blanco", "leucocito"), "lymphocyte_cell"),
+            (("sangre", "circulación", "arteria", "glóbulo"), "blood_flow"),
             (("fiebre", "calor", "temperatura", "grados", "termómetro"), "thermometer"),
             (("ojo", "pupila", "retina", "vista", "luz"), "eye_crosssection"),
             (("cerebro", "neurona", "hipotálamo", "dopamina", "sinapsis", "memoria"), "brain_detailed"),
@@ -283,7 +320,7 @@ REGLAS ESTRICTAS:
             (("pulmón", "respir", "oxígeno", "aire"), "lung"),
             (("estómago", "digestión", "ácido", "tripa"), "stomach"),
             (("hígado", "metabol"), "liver"),
-            (("riñón", "orina", "agua"), "kidney"),
+            (("riñón", "orina", "agua", "vejiga"), "kidney"),
             (("piel", "dermis", "poro", "sudor", "alerg"), "skin_layers"),
             (("diente", "esmalte", "molar", "boca"), "tooth"),
             (("oído", "sonido", "tímpano", "escuch"), "ear"),
@@ -291,12 +328,26 @@ REGLAS ESTRICTAS:
             (("sueño", "dorm", "fatiga", "cansan"), "hi_sleepy"),
             (("adn", "gen", "genét"), "hi_dna"),
             (("músculo", "fibra", "ejercicio"), "muscle_fiber"),
-            (("célula", "receptor", "canal", "proteína"), "receptor_channel"),
+            (("mitocondria", "energía celular", "atp"), "mitochondria_cc0"),
+            (("célula", "receptor", "canal", "proteína", "enzima"), "receptor_channel"),
+            (("fruta", "vitamina", "limón", "naranja", "antioxidante"), "orange_fruit"),
+            (("microscopio", "laboratorio", "estudio"), "microscope"),
         ]
         for kws, cand in rules:
-            if cand in valid_assets and any(kw in text for kw in kws):
+            if cand in valid_assets and cand not in used_assets and any(kw in text for kw in kws):
                 return cand
-        return fallback_asset
+        for cand in fallback_pool:
+            if cand not in used_assets:
+                return cand
+        for cand in valid_assets:
+            if cand not in used_assets:
+                return cand
+        return fallback_pool[0] if fallback_pool else ""
+
+    stage_styles = ("spotlight", "hud_radar", "glass_card", "orbit_ring")
+    fresh_proc_pool = [p for p in ("split_compare", "cellular_swarm", "wave_spectrum", "timeline_steps", "zoom_anatomy_lens", "cylindrical_container", "price_curve_chart", "earth_orbit") if p not in recent_procs]
+    if not fresh_proc_pool:
+        fresh_proc_pool = ["split_compare", "cellular_swarm", "wave_spectrum", "timeline_steps", "zoom_anatomy_lens"]
 
     for key in api_keys:
         for model_name in ("gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemini-2.5-flash"):
@@ -308,7 +359,7 @@ REGLAS ESTRICTAS:
                         contents=prompt,
                         config=types.GenerateContentConfig(
                             response_mime_type="application/json",
-                            temperature=0.82,
+                            temperature=0.88,
                         ),
                     )
                     raw = (resp.text or "").strip()
@@ -318,20 +369,51 @@ REGLAS ESTRICTAS:
                     scenes = data.get("scenes") or []
                     if not (isinstance(data, dict) and data.get("title") and 8 <= len(scenes) <= 12):
                         continue
-                    for sc in scenes:
+
+                    used_procs: set[str] = set()
+                    used_assets: set[str] = set()
+                    recent_proc_carryover = 0
+
+                    for s_i, sc in enumerate(scenes):
                         comp = str(sc.get("component") or "").strip()
                         aid = str(sc.get("asset_id") or "").strip()
+
                         if comp == "svg_asset_stage":
-                            if aid not in valid_assets:
-                                sc["asset_id"] = _pick_semantic_asset(sc)
-                        elif comp not in valid_procs:
-                            if aid in valid_assets:
-                                sc["component"] = "svg_asset_stage"
+                            if aid not in valid_assets or aid in used_assets:
+                                aid = _pick_semantic_asset(sc, used_assets)
+                            sc["asset_id"] = aid
+                            used_assets.add(aid)
+                        elif comp in valid_procs:
+                            is_repeat_same_vid = comp in used_procs
+                            is_repeat_recent = comp in recent_procs
+                            if is_repeat_same_vid or (is_repeat_recent and recent_proc_carryover >= 1):
+                                # Swap over-repeated procedural component to a matching SVG or unused fresh procedural
+                                sem_aid = _pick_semantic_asset(sc, used_assets)
+                                avail_fresh = [p for p in fresh_proc_pool if p not in used_procs]
+                                if avail_fresh and len(used_procs) < 3 and s_i % 3 == 1:
+                                    comp = avail_fresh[0]
+                                    sc["component"] = comp
+                                    sc["asset_id"] = ""
+                                    used_procs.add(comp)
+                                else:
+                                    sc["component"] = "svg_asset_stage"
+                                    sc["asset_id"] = sem_aid
+                                    used_assets.add(sem_aid)
                             else:
-                                sc["component"] = "svg_asset_stage"
-                                sc["asset_id"] = _pick_semantic_asset(sc)
+                                if is_repeat_recent:
+                                    recent_proc_carryover += 1
+                                used_procs.add(comp)
+                        else:
+                            sem_aid = _pick_semantic_asset(sc, used_assets)
+                            sc["component"] = "svg_asset_stage"
+                            sc["asset_id"] = sem_aid
+                            used_assets.add(sem_aid)
+
+                        if sc.get("stage_style") not in stage_styles:
+                            sc["stage_style"] = stage_styles[s_i % len(stage_styles)]
                         if sc.get("fx") not in ("pulse_ring", "energy_sparks", "scanner_beam", "warning_slash"):
-                            sc["fx"] = "pulse_ring"
+                            sc["fx"] = ("pulse_ring", "energy_sparks", "scanner_beam", "pulse_ring")[s_i % 4]
+
                     data["mode"] = "components"
                     data["title"] = _clean_title(data["title"])
                     data["pillar"] = pillar_code

@@ -250,5 +250,89 @@
     "description": "Running human figure",
     "license": "CC0 (Healthicons)",
     "bytes": 1917
+  },
+  "bacterium": {
+    "file": "bacterium.svg",
+    "description": "Detailed bacterium cell interior",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 104793
+  },
+  "macrophage_cell": {
+    "file": "macrophage_cell.svg",
+    "description": "Immune macrophage / dendritic cell engulfing invaders",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 29531
+  },
+  "antibodies_shield": {
+    "file": "antibodies_shield.svg",
+    "description": "Antibodies targeting antigens",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 3559
+  },
+  "lymphocyte_cell": {
+    "file": "lymphocyte_cell.svg",
+    "description": "B lymphocyte immune defender",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 4309
+  },
+  "bladder": {
+    "file": "bladder.svg",
+    "description": "Human urinary bladder cross-section",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 58266
+  },
+  "microscope": {
+    "file": "microscope.svg",
+    "description": "Laboratory optical microscope",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 24548
+  },
+  "syringe_dose": {
+    "file": "syringe_dose.svg",
+    "description": "Medical syringe",
+    "license": "CC0 (Bioicons)",
+    "bytes": 10438
+  },
+  "drug_bottle": {
+    "file": "drug_bottle.svg",
+    "description": "Medicine bottle",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 8400
+  },
+  "blood_flow": {
+    "file": "blood_flow.svg",
+    "description": "Microscopic blood flow inside vessel",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 17147
+  },
+  "golgi_apparatus": {
+    "file": "golgi_apparatus.svg",
+    "description": "Cellular Golgi apparatus 3D",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 26073
+  },
+  "enzyme_molecule": {
+    "file": "enzyme_molecule.svg",
+    "description": "3D metabolic enzyme protein",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 4471
+  },
+  "lemon_citrus": {
+    "file": "lemon_citrus.svg",
+    "description": "Fresh citrus lemon",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 134778
+  },
+  "banana_fruit": {
+    "file": "banana_fruit.svg",
+    "description": "Ripe banana potassium source",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 11148
+  },
+  "tomato_veg": {
+    "file": "tomato_veg.svg",
+    "description": "Fresh tomato antioxidant",
+    "license": "CC BY 3.0 (Servier Medical Art / Bioicons)",
+    "bytes": 16713
   }
 }

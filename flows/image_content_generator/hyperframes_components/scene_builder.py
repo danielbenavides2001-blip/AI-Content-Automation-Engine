@@ -156,6 +156,11 @@ PROCEDURAL_COMPONENTS = {
     "cylindrical_container": "3D cylindrical cup/bottle/jar with custom short text band, steam/liquid motion & optional warning slash",
     "price_curve_chart": "Dark glass exponential surge chart curve shooting up to custom badge (e.g. x10) with rising sparks",
     "earth_orbit": "Rotating shaded 3D Earth globe with continents, clouds and orbital halo ring",
+    "split_compare": "Side-by-side glowing comparison cards (e.g. ANTES vs DESPUÉS / NORMAL vs ALTERADO) with animated contrast shift",
+    "timeline_steps": "3-step vertical causal chain of glowing rings connected by energy tubes with sequential light pulses",
+    "cellular_swarm": "Microscopic dark arena with 18 active glowing cells/particles orbiting, colliding & neutralizing targets",
+    "wave_spectrum": "Animated 9-bar biological hormone/energy spectrum equalizer with sweeping highlight peak",
+    "zoom_anatomy_lens": "Illuminated magnifying reticle sweeping smoothly across a glowing cellular field with scan beams",
 }
 
 
@@ -193,6 +198,20 @@ SVG_CATALOG_DESCRIPTIONS = {
     "carrot_veg": "Carrot vegetable",
     "virus_particle": "Detailed virus interior cross-section",
     "receptor_channel": "Cell membrane ion channel gate",
+    "bacterium": "Detailed bacterium cell interior",
+    "macrophage_cell": "Immune macrophage / dendritic cell engulfing invaders",
+    "antibodies_shield": "Antibodies targeting antigens",
+    "lymphocyte_cell": "B lymphocyte immune defender",
+    "bladder": "Human urinary bladder cross-section",
+    "microscope": "Laboratory optical microscope",
+    "syringe_dose": "Medical syringe",
+    "drug_bottle": "Medicine bottle",
+    "blood_flow": "Microscopic blood flow inside vessel",
+    "golgi_apparatus": "Cellular Golgi apparatus 3D",
+    "enzyme_molecule": "3D metabolic enzyme protein",
+    "lemon_citrus": "Fresh citrus lemon",
+    "banana_fruit": "Ripe banana potassium source",
+    "tomato_veg": "Fresh tomato antioxidant",
     "hi_dna": "DNA double helix",
     "hi_spine": "Human spinal column",
     "hi_skeleton": "Human skeleton",
@@ -496,6 +515,102 @@ def _build_procedural_js(comp: str, params: dict, scene_idx: int, is_first: bool
   sparks.forEach((sp, i) => tl.fromTo(sp, {{ y: 0, opacity: 0 }}, {{ y: -190, opacity: 0.85, duration: 1.2, repeat: 2, ease: "power1.out" }}, 0.5+i*0.25));
 """
 
+    if comp == "split_compare":
+        left_t = str(params.get("left_label") or "ANTES").strip().upper()[:10]
+        right_t = str(params.get("right_label") or "DESPUÉS").strip().upper()[:10]
+        return f"""
+  const rand = mulberry32({seed});
+  const orbs = seedBokeh(svg, rand, "{accent}", 10);
+  const leftCard = el("g", {{}}, worldG);
+  el("rect", {{ x: 165, y: 585, width: 345, height: 390, rx: 30, fill: "rgba(15,23,42,0.86)", stroke: "#34d399", "stroke-width": 3.5 }}, leftCard);
+  const lt = el("text", {{ x: 337, y: 650, "text-anchor": "middle", fill: "#6ee7b7", "font-size": 34, "font-weight": 900 }}, leftCard);
+  lt.textContent = {json.dumps(left_t)};
+  el("circle", {{ cx: 337, cy: 795, r: 78, fill: "rgba(52,211,153,0.18)", stroke: "#34d399", "stroke-width": 5 }}, leftCard);
+  el("path", {{ d: "M300,795 L328,822 L378,765", fill: "none", stroke: "#4ade80", "stroke-width": 10, "stroke-linecap": "round", "stroke-linejoin": "round" }}, leftCard);
+
+  const rightCard = el("g", {{}}, worldG);
+  el("rect", {{ x: 570, y: 585, width: 345, height: 390, rx: 30, fill: "rgba(30,15,25,0.88)", stroke: "#ef4444", "stroke-width": 3.5 }}, rightCard);
+  const rt = el("text", {{ x: 742, y: 650, "text-anchor": "middle", fill: "#fca5a5", "font-size": 34, "font-weight": 900 }}, rightCard);
+  rt.textContent = {json.dumps(right_t)};
+  el("circle", {{ cx: 742, cy: 795, r: 78, fill: "rgba(239,68,68,0.18)", stroke: "#ef4444", "stroke-width": 5 }}, rightCard);
+  el("line", {{ x1: 710, y1: 763, x2: 774, y2: 827, stroke: "#f87171", "stroke-width": 10, "stroke-linecap": "round" }}, rightCard);
+  el("line", {{ x1: 774, y1: 763, x2: 710, y2: 827, stroke: "#f87171", "stroke-width": 10, "stroke-linecap": "round" }}, rightCard);
+
+  const vsBadge = el("circle", {{ cx: 540, cy: 780, r: 34, fill: "{accent}", filter: "url(#soft_glow)" }}, worldG);
+  addCameraAndBokeh(camIn, worldG, orbs, dur, {"true" if is_first else "false"});
+  tl.fromTo(leftCard, {{ x: -60, opacity: 0.3, svgOrigin: "337 780" }}, {{ x: 0, opacity: 1, duration: 0.75, ease: "power3.out" }}, 0.1);
+  tl.fromTo(rightCard, {{ x: 60, opacity: 0.3, svgOrigin: "742 780" }}, {{ x: 0, opacity: 1, duration: 0.75, ease: "power3.out" }}, 0.35);
+  tl.fromTo(leftCard, {{ opacity: 1 }}, {{ opacity: 0.42, duration: 0.9 }}, dur * 0.55);
+  tl.fromTo(vsBadge, {{ scale: 0.85, svgOrigin: "540 780" }}, {{ scale: 1.2, duration: 0.7, yoyo: true, repeat: 4, ease: "sine.inOut" }}, 0.2);
+"""
+
+    if comp == "timeline_steps":
+        return f"""
+  const rand = mulberry32({seed});
+  const orbs = seedBokeh(svg, rand, "{accent}", 10);
+  el("line", {{ x1: 540, y1: 590, x2: 540, y2: 960, stroke: "rgba(255,255,255,0.20)", "stroke-width": 8, "stroke-dasharray": "12 10" }}, worldG);
+  const pulseDot = el("circle", {{ cx: 540, cy: 590, r: 12, fill: "{accent}", filter: "url(#soft_glow)" }}, worldG);
+  const nodes = [[575, "1", "#38bdf8"], [765, "2", "#fbbf24"], [955, "3", "#f43f5e"]].map(([ny, ntxt, nc]) => {{
+    const ng = el("g", {{}}, worldG);
+    el("circle", {{ cx: 540, cy: ny, r: 68, fill: "rgba(15,23,42,0.88)", stroke: nc, "stroke-width": 4.5 }}, ng);
+    const t = el("text", {{ x: 540, y: ny + 18, "text-anchor": "middle", fill: "#ffffff", "font-size": 52, "font-weight": 900 }}, ng);
+    t.textContent = ntxt;
+    return {{ ng, ny }};
+  }});
+  addCameraAndBokeh(camIn, worldG, orbs, dur, {"true" if is_first else "false"});
+  nodes.forEach((n, i) => tl.fromTo(n.ng, {{ scale: 0.65, opacity: 0.35, svgOrigin: `540 ${{n.ny}}` }}, {{ scale: 1.12, opacity: 1, duration: 0.65, ease: "back.out(1.7)" }}, i * 1.1));
+  tl.fromTo(pulseDot, {{ y: 0, opacity: 0.9 }}, {{ y: 365, opacity: 1, duration: 2.2, repeat: 1, ease: "power1.inOut" }}, 0.25);
+"""
+
+    if comp == "cellular_swarm":
+        return f"""
+  const rand = mulberry32({seed});
+  const orbs = seedBokeh(svg, rand, "{accent}", 11);
+  el("circle", {{ cx: 540, cy: 780, r: 270, fill: "rgba(10,18,32,0.62)", stroke: "rgba(255,255,255,0.12)", "stroke-width": 3 }}, worldG);
+  const swarm = [];
+  for (let i = 0; i < 18; i++) {{
+    const ang = (i / 18) * Math.PI * 2;
+    const rr = 60 + (i % 3) * 65;
+    const cx = 540 + Math.cos(ang) * rr, cy = 780 + Math.sin(ang) * rr;
+    const c = el("circle", {{ cx, cy, r: 12 + (i % 4) * 5, fill: i % 3 === 0 ? "#f43f5e" : (i % 2 === 0 ? "{accent}" : "#fde047"), filter: "url(#soft_glow)" }}, worldG);
+    swarm.push({{ c, dx: Math.cos(ang + 1.2) * 75, dy: Math.sin(ang + 1.2) * 75, d: (i % 5) * 0.16 }});
+  }}
+  addCameraAndBokeh(camIn, worldG, orbs, dur, {"true" if is_first else "false"});
+  swarm.forEach(s => tl.fromTo(s.c, {{ x: 0, y: 0, scale: 0.8 }}, {{ x: s.dx, y: s.dy, scale: 1.25, duration: 1.3, yoyo: true, repeat: 3, ease: "sine.inOut" }}, s.d));
+"""
+
+    if comp == "wave_spectrum":
+        return f"""
+  const rand = mulberry32({seed});
+  const orbs = seedBokeh(svg, rand, "{accent}", 10);
+  el("rect", {{ x: 210, y: 560, width: 660, height: 420, rx: 32, fill: "rgba(15,23,42,0.84)", stroke: "rgba(255,255,255,0.14)", "stroke-width": 2.5 }}, worldG);
+  const bars = [];
+  for (let i = 0; i < 9; i++) {{
+    const bx = 275 + i * 62;
+    const bh = 90 + (i % 4) * 48;
+    const b = el("rect", {{ x: bx, y: 890 - bh, width: 34, height: bh, rx: 17, fill: i > 5 ? "#f43f5e" : "{accent}", filter: "url(#soft_glow)" }}, worldG);
+    bars.push({{ b, bx, d: i * 0.11 }});
+  }}
+  addCameraAndBokeh(camIn, worldG, orbs, dur, {"true" if is_first else "false"});
+  bars.forEach(item => tl.fromTo(item.b, {{ scaleY: 0.35, svgOrigin: `${{item.bx + 17}} 890` }}, {{ scaleY: 1.35, duration: 0.75, yoyo: true, repeat: 5, ease: "sine.inOut" }}, item.d));
+"""
+
+    if comp == "zoom_anatomy_lens":
+        return f"""
+  const rand = mulberry32({seed});
+  const orbs = seedBokeh(svg, rand, "{accent}", 10);
+  for (let i = 0; i < 14; i++) {{
+    el("circle", {{ cx: 260 + rand() * 560, cy: 560 + rand() * 440, r: 16 + rand() * 26, fill: i % 2 === 0 ? "{accent}" : "#fb7185", opacity: "0.45" }}, worldG);
+  }}
+  const lens = el("g", {{ id: "comp-lens" }}, worldG);
+  el("circle", {{ cx: 540, cy: 760, r: 155, fill: "rgba(15,23,42,0.55)", stroke: "#e0f2fe", "stroke-width": 12 }}, lens);
+  el("line", {{ x1: 650, y1: 870, x2: 770, y2: 990, stroke: "#cbd5e1", "stroke-width": 26, "stroke-linecap": "round" }}, lens);
+  el("line", {{ x1: 420, y1: 760, x2: 660, y2: 760, stroke: "{accent}", "stroke-width": 4, opacity: "0.85" }}, lens);
+  el("line", {{ x1: 540, y1: 640, x2: 540, y2: 880, stroke: "{accent}", "stroke-width": 4, opacity: "0.85" }}, lens);
+  addCameraAndBokeh(camIn, worldG, orbs, dur, {"true" if is_first else "false"});
+  tl.fromTo(lens, {{ x: -85, y: -35, rotation: -6, svgOrigin: "540 760" }}, {{ x: 85, y: 35, rotation: 6, duration: 2.2, yoyo: true, repeat: 1, ease: "sine.inOut" }}, 0);
+"""
+
     # Default / earth_orbit
     return f"""
   const rand = mulberry32({seed});
@@ -524,8 +639,28 @@ def _build_procedural_js(comp: str, params: dict, scene_idx: int, is_first: bool
 """
 
 
-def _build_oss_svg_stage_js(fx: str, scene_idx: int, is_first: bool, accent: str) -> str:
+def _build_oss_svg_stage_js(fx: str, stage_style: str, scene_idx: int, is_first: bool, accent: str) -> str:
     seed = 500 + scene_idx * 97
+    style = stage_style if stage_style in ("spotlight", "hud_radar", "glass_card", "orbit_ring") else ("spotlight", "hud_radar", "glass_card", "orbit_ring")[scene_idx % 4]
+
+    stage_bg_code = ""
+    if style == "hud_radar":
+        stage_bg_code = f"""
+  const hudRing = el("circle", {{ cx: 540, cy: 770, r: 295, fill: "none", stroke: "{accent}", "stroke-width": 3, "stroke-dasharray": "18 14", opacity: "0.45" }}, worldG);
+  tl.fromTo(hudRing, {{ rotation: 0, svgOrigin: "540 770" }}, {{ rotation: 48, duration: dur, ease: "none" }}, 0);
+"""
+    elif style == "glass_card":
+        stage_bg_code = f"""
+  const gCard = el("rect", {{ x: 205, y: 495, width: 670, height: 550, rx: 44, fill: "rgba(15,23,42,0.52)", stroke: "rgba(255,255,255,0.16)", "stroke-width": 2.5 }}, worldG);
+  tl.fromTo(gCard, {{ scale: 0.94, svgOrigin: "540 770" }}, {{ scale: 1.02, duration: dur, ease: "sine.inOut" }}, 0);
+"""
+    elif style == "orbit_ring":
+        stage_bg_code = f"""
+  const orbEll = el("g", {{}}, worldG);
+  el("ellipse", {{ cx: 540, cy: 770, rx: 330, ry: 120, transform: "rotate(-18 540 770)", fill: "none", stroke: "{accent}", "stroke-width": 3.5, "stroke-dasharray": "14 10", opacity: "0.55" }}, orbEll);
+  tl.fromTo(orbEll, {{ rotation: -12, svgOrigin: "540 770" }}, {{ rotation: 18, duration: dur, ease: "sine.inOut" }}, 0);
+"""
+
     fx_code = ""
     if fx == "warning_slash":
         fx_code = """
@@ -557,6 +692,7 @@ def _build_oss_svg_stage_js(fx: str, scene_idx: int, is_first: bool, accent: str
   const rand = mulberry32({seed});
   const orbs = seedBokeh(svg, rand, "{accent}", 11);
   el("circle", {{ cx: 540, cy: 770, r: 280, fill: "url(#glow_accent)", opacity: "0.45" }}, worldG);
+{stage_bg_code}
   addCameraAndBokeh(camIn, worldG, orbs, dur, {"true" if is_first else "false"});
   const ossImg = document.getElementById(svg.id.replace("-svg", "-oss-img"));
   if (ossImg) {{
@@ -716,6 +852,7 @@ def build_component_hyperframes_project(
         asset_id = str(sc.get("asset_id") or "").strip()
         params = sc.get("params") or {}
         fx = str(sc.get("fx") or "pulse_ring").strip()
+        stage_style = str(sc.get("stage_style") or "").strip()
 
         oss_html = ""
         if comp == "svg_asset_stage" or (comp not in PROCEDURAL_COMPONENTS and asset_id in manifest):
@@ -725,7 +862,7 @@ def build_component_hyperframes_project(
                 src_svg = ASSETS_SVG_DIR / manifest[asset_id]["file"]
                 shutil.copy2(src_svg, svg_dir / manifest[asset_id]["file"])
                 oss_html = f'<div class="oss-stage"><img id="{sid}-oss-img" class="oss-img" src="assets/svg/{manifest[asset_id]["file"]}" alt="{asset_id}" /></div>'
-            scene_js = _build_oss_svg_stage_js(fx, idx, idx == 0, accent)
+            scene_js = _build_oss_svg_stage_js(fx, stage_style, idx, idx == 0, accent)
         else:
             scene_js = _build_procedural_js(comp, params, idx, idx == 0, accent)
 
