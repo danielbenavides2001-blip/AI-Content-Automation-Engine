@@ -368,5 +368,195 @@
     ],
     "pillar": "microbiologia_defensas",
     "id": "HF_20261218_201143_microbio"
+  },
+  {
+    "title": "¿Cómo lucha tu cuerpo contra una invasión invisible? 🛡️🦠",
+    "description": "Descubre la guerra microscópica que ocurre dentro de tus venas cada vez que te enfrentas a un virus o una alergia. ¿Confías plenamente en tus defensas naturales? Cuéntanos tu experiencia. #biologia #salud #ciencia #cuerpohumano #enigmaiq",
+    "hook_badge": "GUERRA CELULAR",
+    "mode": "components",
+    "scenes": [
+      {
+        "narration": "¿Sabías que un simple grano de polen puede desatar una guerra interna masiva y brutal dentro de tu cuerpo?",
+        "mood": "medical_red",
+        "label": "GUERRA INTERNA",
+        "highlight": [
+          "GUERRA",
+          "INTERNA"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "virus_particle",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "",
+          "container_label": "",
+          "weight_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "En el momento en que el invasor toca tu mucosa, los sensores de seguridad activan la alarma de inmediato.",
+        "mood": "science_teal",
+        "label": "ALARMA CELULAR",
+        "highlight": [
+          "SENSORES",
+          "ALARMA"
+        ],
+        "component": "tissue_cross_section",
+        "asset_id": "",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "",
+          "container_label": "",
+          "weight_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Células especializadas llamadas mastocitos liberan una sustancia llamada histamina, la principal culpable de todos tus síntomas más molestos.",
+        "mood": "skin_warm",
+        "label": "HISTAMINA",
+        "highlight": [
+          "HISTAMINA",
+          "SÍNTOMAS"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "skin_layers",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "",
+          "container_label": "",
+          "weight_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "La histamina hace que tus vasos sanguíneos se expandan, permitiendo que las tropas de defensa viajen rápido hacia el combate.",
+        "mood": "medical_red",
+        "label": "FLUJO SANGUÍNEO",
+        "highlight": [
+          "VASOS",
+          "SANGUÍNEOS"
+        ],
+        "component": "blood_vs_nerve",
+        "asset_id": "",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "",
+          "container_label": "",
+          "weight_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Este proceso provoca una hinchazón visible y enrojecimiento, un fenómeno que conocemos científicamente como la respuesta inflamatoria celular.",
+        "mood": "medical_red",
+        "label": "INFLAMACIÓN 100%",
+        "highlight": [
+          "INFLAMACIÓN",
+          "CELULAR"
+        ],
+        "component": "radial_gauge",
+        "asset_id": "",
+        "fx": "warning_slash",
+        "params": {
+          "stat_value": "100%",
+          "container_label": "",
+          "weight_label": "PRESIÓN",
+          "warning_slash": true
+        }
+      },
+      {
+        "narration": "Los glóbulos blancos, soldados de élite, llegan para neutralizar la amenaza antes de que se extienda más por tu sistema.",
+        "mood": "science_teal",
+        "label": "CÉLULAS ELITE",
+        "highlight": [
+          "GLÓBULOS",
+          "BLANCOS"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "bloodstream",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "",
+          "container_label": "",
+          "weight_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Si el invasor es un virus, este intentará secuestrar tu propio ADN para replicarse millones de veces sin descanso.",
+        "mood": "medical_red",
+        "label": "ATAQUE AL ADN",
+        "highlight": [
+          "VIRUS",
+          "ADN"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "hi_dna",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "",
+          "container_label": "",
+          "weight_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Pero tu cuerpo crea anticuerpos a medida, llaves biológicas perfectas que bloquean y desactivan cada una de las partículas virales.",
+        "mood": "science_teal",
+        "label": "ANTICUERPOS",
+        "highlight": [
+          "ANTICUERPOS",
+          "PARTÍCULAS"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "receptor_channel",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "",
+          "container_label": "",
+          "weight_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Cuando la batalla termina, el dial de recuperación se activa, reparando el tejido dañado y restaurando tu equilibrio interno.",
+        "mood": "science_teal",
+        "label": "RECUPERACIÓN",
+        "highlight": [
+          "RECUPERACIÓN",
+          "EQUILIBRIO"
+        ],
+        "component": "recovery_dial",
+        "asset_id": "",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "",
+          "container_label": "",
+          "weight_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Ahora que conoces cómo lucha tu cuerpo cada segundo, ¿crees que tu sistema inmune está ganando hoy la batalla?",
+        "mood": "medical_red",
+        "label": "¿ESTÁS PROTEGIDO?",
+        "highlight": [
+          "SISTEMA",
+          "INMUNE"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "human_heart_detailed",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "",
+          "container_label": "",
+          "weight_label": "",
+          "warning_slash": false
+        }
+      }
+    ],
+    "pillar": "microbiologia_defensas",
+    "id": "HF_20261218_201932_microbio"
   }
 ]
