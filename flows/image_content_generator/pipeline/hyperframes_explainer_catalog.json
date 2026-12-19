@@ -1414,5 +1414,321 @@
     ],
     "pillar": "microbiologia_defensas",
     "id": "HF_20261219_053808_microbio"
+  },
+  {
+    "title": "Los 8 países que dominan el mundo: ¿Está el tuyo? 🌍✈️",
+    "description": "Descubre los destinos más visitados del planeta, desde el secreto de París hasta el país más solitario del mar. ¿Cuál visitarías tú? #Viajes #Curiosidades #enigmaiq #Geografia #Turismo",
+    "mode": "components",
+    "style": "world_atlas",
+    "scenes": [
+      {
+        "narration": "Mientras escuchas esto, millones de personas están cruzando fronteras buscando el destino más espectacular de su vida en este planeta.",
+        "mood": "tech_navy",
+        "component": "atlas_globe_arcs",
+        "country_iso": "FR",
+        "country_name": "EL MUNDO",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "bars": [],
+        "highlight": [
+          "MILLONES",
+          "PLANETA"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Pero antes del ranking, mira a Tuvalu. Este paraíso solo recibe a tres mil setecientos turistas al año por su aislamiento.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "TV",
+        "country_name": "TUVALU",
+        "rank": "",
+        "stat_value": "3.700",
+        "stat_unit": "visitas",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "tuvalu_atoll",
+        "bars": [],
+        "highlight": [
+          "TUVALU",
+          "AISLAMIENTO"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "En el puesto número ocho está Japón, recibiendo a cuarenta y un millones de personas que aman su tecnología y cerezos.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "JP",
+        "country_name": "JAPÓN",
+        "rank": "8",
+        "stat_value": "41.7",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "bars": [],
+        "highlight": [
+          "JAPÓN",
+          "TECNOLOGÍA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "FR"
+      },
+      {
+        "narration": "El séptimo lugar es para México, donde cuarenta y dos millones de viajeros disfrutan de sus playas turquesas y pirámides antiguas.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "MX",
+        "country_name": "MÉXICO",
+        "rank": "7",
+        "stat_value": "42.1",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "cancun_beach_pyramid",
+        "bars": [],
+        "highlight": [
+          "MÉXICO",
+          "PLAYAS"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "China ocupa el sexto puesto con sesenta y cinco millones de visitas anuales de personas que desean caminar su muralla infinita.",
+        "mood": "tech_navy",
+        "component": "atlas_landmark_scene",
+        "country_iso": "CN",
+        "country_name": "CHINA",
+        "rank": "6",
+        "stat_value": "65.7",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "great_wall_china",
+        "bars": [],
+        "highlight": [
+          "CHINA",
+          "MURALLA"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Italia se queda con el quinto puesto, atrayendo a setenta y dos millones de amantes de la historia, el arte y la pizza.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "IT",
+        "country_name": "ITALIA",
+        "rank": "5",
+        "stat_value": "72.4",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "colosseum_rome",
+        "bars": [],
+        "highlight": [
+          "ITALIA",
+          "HISTORIA"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Turquía es la cuarta potencia mundial con cincuenta millones de turistas que llenan los cielos de Capadocia con globos de colores.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "TR",
+        "country_name": "TURQUÍA",
+        "rank": "4",
+        "stat_value": "50.4",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "cappadocia_balloons",
+        "bars": [],
+        "highlight": [
+          "TURQUÍA",
+          "GLOBOS"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Estados Unidos se lleva la medalla de bronce con setenta y nueve millones de visitas atraídas por sus luces y rascacielos.",
+        "mood": "cold_blue",
+        "component": "atlas_landmark_scene",
+        "country_iso": "US",
+        "country_name": "EE.UU.",
+        "rank": "3",
+        "stat_value": "79.3",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "statue_liberty_ny",
+        "bars": [],
+        "highlight": [
+          "ESTADOS UNIDOS",
+          "RASCACIELOS"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "España conquista el segundo lugar con ochenta y cinco millones de turistas que se enamoran de su sol y monumentos únicos.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "ES",
+        "country_name": "ESPAÑA",
+        "rank": "2",
+        "stat_value": "85.1",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "bars": [],
+        "highlight": [
+          "ESPAÑA",
+          "SOL"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "JP"
+      },
+      {
+        "narration": "Y el rey absoluto es Francia, superando los cien millones de visitantes, un número que supera su propia población total.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "FR",
+        "country_name": "FRANCIA",
+        "rank": "1",
+        "stat_value": "100",
+        "stat_unit": "millones",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "bars": [],
+        "highlight": [
+          "FRANCIA",
+          "CIEN MILLONES"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "ES"
+      },
+      {
+        "narration": "El gran secreto de Francia es la Torre Eiffel, que esconde un apartamento privado en su cima diseñado por Gustave Eiffel.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "FR",
+        "country_name": "FRANCIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "eiffel_paris",
+        "bars": [],
+        "highlight": [
+          "SECRETO",
+          "APARTAMENTO"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Observa la diferencia brutal: Francia recibe treinta mil veces más turistas al año que la solitaria y pequeña nación de Tuvalu.",
+        "mood": "cold_blue",
+        "component": "atlas_bars_3d",
+        "country_iso": "FR",
+        "country_name": "COMPARATIVA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": false,
+        "landmark": "",
+        "bars": [
+          {
+            "country_iso": "FR",
+            "label": "Francia",
+            "value": 100,
+            "display": "100M",
+            "color": "#3b82f6"
+          },
+          {
+            "country_iso": "ES",
+            "label": "España",
+            "value": 85,
+            "display": "85M",
+            "color": "#ef4444"
+          },
+          {
+            "country_iso": "TV",
+            "label": "Tuvalu",
+            "value": 0.1,
+            "display": "3.7K",
+            "color": "#10b981"
+          }
+        ],
+        "highlight": [
+          "TREINTA MIL",
+          "DIFERENCIA"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Desde las calles de París hasta los atolones del Pacífico, el mundo es demasiado grande para verlo desde el sofá.",
+        "mood": "tech_navy",
+        "component": "atlas_landmark_scene",
+        "country_iso": "FR",
+        "country_name": "PARÍS",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "arc_crowd_paris",
+        "bars": [],
+        "highlight": [
+          "MUNDO",
+          "GRANDE"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Si pudieras comprar un billete ahora mismo sin preocuparte por el dinero, ¿a cuál de estos países volarías mañana mismo?",
+        "mood": "sun_gold",
+        "component": "atlas_globe_arcs",
+        "country_iso": "FR",
+        "country_name": "DESTINO",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "bars": [],
+        "highlight": [
+          "BILLETE",
+          "MAÑANA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "FR"
+      }
+    ],
+    "pillar": "atlas_geografia_mundial",
+    "id": "HF_20261219_171359_atlas"
   }
 ]
