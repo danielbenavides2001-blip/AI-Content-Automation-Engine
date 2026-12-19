@@ -28,6 +28,10 @@ from flows.image_content_generator.hyperframes_components.scene_builder import (
     build_component_hyperframes_project,
     load_svg_manifest,
 )
+from flows.image_content_generator.hyperframes_components.world_atlas import (
+    LANDMARK_CATALOG,
+    load_countries_compact,
+)
 
 HF_PROJECT_DIR = BASE_DIR / "flows" / "image_content_generator" / "hyperframes_project"
 CATALOG_FILE = BASE_DIR / "flows" / "image_content_generator" / "pipeline" / "hyperframes_explainer_catalog.json"
@@ -592,6 +596,141 @@ REGLAS ESTRICTAS:
                     return data
                 except Exception as e:
                     Messenger.warning(f"Gemini story_world ({model_name} intento {attempt}) falló: {e}")
+    return None
+
+
+def generate_world_atlas_episode(past_titles: list[str], topic_hint: str = "") -> Optional[dict]:
+    """Generates a 3D World Atlas + Real Country Silhouettes & Landmarks documentary episode."""
+    api_keys = [k.strip() for k in (os.getenv("GEMINI_API_KEY", ""), os.getenv("GEMINI_API_KEY_2", ""), os.getenv("GEMINI_API_KEY_3", "")) if k.strip()]
+    if not api_keys:
+        return None
+    try:
+        from google import genai
+        from google.genai import types
+    except Exception as e:
+        Messenger.warning(f"google-genai no disponible: {e}")
+        return None
+
+    countries = load_countries_compact()
+    clean_past = TopicValidator.clean_past_titles(past_titles)
+    recent_str = "\n".join(f"- {t}" for t in clean_past[-55:]) or "- Ninguno"
+    landmark_list = "\n".join(f'  - "{k}": {v}' for k, v in LANDMARK_CATALOG.items())
+
+    topic_directive = (
+        f"TEMA OBLIGATORIO SOLICITADO: {topic_hint}"
+        if topic_hint
+        else (
+            "Elige un tema documental fascinante estilo ranking geográfico o comparativa mundial "
+            "(ej: 'Los 8 países más...', 'Por qué estos países...', 'Los países con más...') que sea NUEVO y distinto a los recientes."
+        )
+    )
+
+    prompt = f"""Eres el guionista y director de una cuenta documental viral de geografía y curiosidades del mundo en español (formato vertical 9:16 de alta retención, 90 a 125 segundos).
+Tu sello visual: **Globo Terráqueo 3D real con siluetas geográficas exactas rellenas con la bandera de cada país + arcos de vuelo + escenas de monumentos icónicos identificables + barras comparativas 3D**.
+
+{topic_directive}
+
+PROHIBIDO repetir o parecerse a estos temas recientes:
+{recent_str}
+
+TIPOS DE ESCENA DISPONIBLES (`component`):
+1. `"atlas_globe_arcs"`: Globo terráqueo 3D fotorrealista en el espacio con arcos luminosos y aviones convergiendo hacia `country_iso`. Ideal para la apertura (escena 1) y cierre.
+2. `"atlas_country_focus"`: Cámara 3D vuela sobre la Tierra hasta el país `country_iso` (silueta geográfica REAL 50m + bandera real recortada en sus fronteras o `"gold_glow"`), mostrando `rank` ("8", "7"...) + `country_name` + `stat_value` + `stat_unit` (ej: "42.7" / "millones").
+3. `"atlas_landmark_scene"`: Escena ilustrada a pantalla completa del país `country_iso` con monumento identificable (`landmark`) y bandera real al pie.
+   Monumentos disponibles en `landmark`:
+{landmark_list}
+4. `"atlas_bars_3d"`: Columnas comparativas 3D isométricas con banderas reales y cifras grandes (`bars`: 2 o 3 objetos `{{"country_iso":"US","label":"EE.UU.","value":37.9,"display":"37.9","color":"#38bdf8"}}`).
+
+Devuelve ÚNICAMENTE un JSON válido:
+{{
+  "title": "Gancho curioso geográfico directo (máximo 72 caracteres, 1-2 emojis)",
+  "description": "Descripción breve en 2 líneas + pregunta para debate + 5 hashtags incluyendo #Viajes #Curiosidades #enigmaiq",
+  "mode": "components",
+  "style": "world_atlas",
+  "scenes": [
+    {{
+      "narration": "Frase hablada natural en español neutro (14 a 22 palabras).",
+      "mood": "tech_navy | cold_blue | sleep_night | sun_gold",
+      "component": "atlas_globe_arcs | atlas_country_focus | atlas_landmark_scene | atlas_bars_3d",
+      "country_iso": "Código ISO-2 real en mayúsculas (ej. JP, MX, CN, IT, TR, US, ES, FR, TV, BR, IN, CO, AR, EG)",
+      "country_name": "Nombre del país en español (ej. JAPÓN)",
+      "rank": "Número del puesto si aplica (ej. '8', '7') o cadena vacía ''",
+      "stat_value": "Cifra destacada corta (ej. '42.7', '97', '102') o ''",
+      "stat_unit": "Unidad corta (ej. 'millones', 'visitas') o ''",
+      "highlight_mode": "flag | gold_glow",
+      "zoom_level": "far | wide | country",
+      "show_arcs": false,
+      "landmark": "Uno de los landmark disponibles si component es atlas_landmark_scene; si no, ''",
+      "bars": [],
+      "highlight": ["PALABRA_CLAVE"],
+      "custom_svg": "Solo si landmark es custom_landmark, dibujo SVG <g>...</g> dentro de x=150..930 y=520..1460; si no, ''"
+    }}
+  ]
+}}
+
+REGLAS ESTRICTAS:
+1. Entre **12 y 16 escenas** (~210 a 265 palabras totales -> duración ideal de **85 a 115 segundos**, perfecta para máxima retención y RPM en Facebook).
+2. Flujo visual cinematográfico obligatorio:
+   - Escena 0: `"atlas_globe_arcs"` (intro gancho con aviones viajando al destino principal).
+   - Para cada país principal del ranking/historia: alterna `"atlas_country_focus"` (zoom 3D al país con su silueta/bandera real + puesto `rank` + cifra `stat_value`) seguido de `"atlas_landmark_scene"` (monumento icónico real del país) o `"atlas_bars_3d"` (comparativa de datos).
+   - Cierra con una comparación o regreso épico en `"atlas_globe_arcs"`.
+3. Números dentro de `narration` escritos EN PALABRAS ("cuarenta y dos coma siete millones", "en el ocho") para locución natural; en `rank`, `stat_value` y `bars.display` sí usa dígitos exactos ("8", "42.7", "102").
+4. `country_iso` DEBE ser un código ISO-2 válido de dos letras (`JP`, `MX`, `CN`, `IT`, `TR`, `US`, `ES`, `FR`, `TV`, `DE`, `GB`, `BR`, etc.).
+5. En `highlight`, pon 1 a 2 palabras exactas en MAYÚSCULAS que aparezcan en `narration` de esa misma escena.
+"""
+
+    valid_comps = {"atlas_globe_arcs", "atlas_country_focus", "atlas_landmark_scene", "atlas_bars_3d"}
+    for key in api_keys:
+        for model_name in ("gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemini-2.5-flash"):
+            for attempt in range(1, 3):
+                try:
+                    client = genai.Client(api_key=key)
+                    resp = client.models.generate_content(
+                        model=model_name,
+                        contents=prompt,
+                        config=types.GenerateContentConfig(
+                            response_mime_type="application/json",
+                            temperature=0.78,
+                        ),
+                    )
+                    raw = (resp.text or "").strip()
+                    if raw.startswith("```"):
+                        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.S)
+                    data = json.loads(raw)
+                    scenes = data.get("scenes") or []
+                    if not (isinstance(data, dict) and data.get("title") and 8 <= len(scenes) <= 18):
+                        continue
+
+                    last_iso = ""
+                    for s_i, sc in enumerate(scenes):
+                        comp = str(sc.get("component") or "atlas_country_focus").strip()
+                        if comp not in valid_comps:
+                            comp = "atlas_country_focus"
+                        sc["component"] = comp
+                        iso = str(sc.get("country_iso") or "FR").upper().strip()
+                        if iso not in countries:
+                            iso = "FR"
+                        sc["country_iso"] = iso
+                        if last_iso and comp in ("atlas_globe_arcs", "atlas_country_focus"):
+                            sc["prev_country_iso"] = last_iso
+                        if comp in ("atlas_globe_arcs", "atlas_country_focus"):
+                            last_iso = iso
+                        if comp == "atlas_landmark_scene":
+                            lm = str(sc.get("landmark") or "custom_landmark").strip().lower()
+                            if lm not in LANDMARK_CATALOG:
+                                lm = "custom_landmark"
+                            sc["landmark"] = lm
+                        if sc.get("custom_svg"):
+                            sc["custom_svg"] = _sanitize_svg_fragment(str(sc["custom_svg"]))
+
+                    data["mode"] = "components"
+                    data["style"] = "world_atlas"
+                    data["title"] = _clean_title(data["title"])
+                    data["pillar"] = "atlas_geografia_mundial"
+                    data["id"] = f"HF_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}_atlas"
+                    return data
+                except Exception as e:
+                    Messenger.warning(f"Gemini world_atlas ({model_name} intento {attempt}) falló: {e}")
     return None
 
 
@@ -1501,7 +1640,7 @@ def main():
     import argparse
     parser = argparse.ArgumentParser(description="2D Vector Explainer Engine via HyperFrames (PC-free Cloud Automation)")
     parser.add_argument("--topic", type=str, default="", help="Tema específico para generar")
-    parser.add_argument("--style", type=str, default="auto", choices=["auto", "story_world", "components"], help="Estilo visual: story_world (documental 2D), components (SVG+3D), o auto (alterna)")
+    parser.add_argument("--style", type=str, default="auto", choices=["auto", "world_atlas", "story_world", "components"], help="Estilo visual: world_atlas (Globo 3D+países+monumentos), story_world (documental 2D), components (SVG+3D), o auto (rota los 3)")
     parser.add_argument("--episode-json", type=str, default="", help="Ruta a JSON de episodio pre-armado (ej. con imágenes de Flow MCP)")
     parser.add_argument("--episode-id", type=str, default="", help="Re-renderizar un episodio del catálogo")
     parser.add_argument("--fps", type=int, default=30, help="Frame rate (default 30, optional 60)")
@@ -1521,8 +1660,16 @@ def main():
     if not ep:
         past = _load_past_titles() + [e.get("title", "") for e in catalog]
         last_style = catalog[-1].get("style", "components") if catalog else "components"
-        use_story_world = args.style == "story_world" or (args.style == "auto" and last_style != "story_world")
-        if use_story_world:
+        cycle = {"components": "story_world", "story_world": "world_atlas", "world_atlas": "components"}
+        chosen_style = cycle.get(last_style, "world_atlas") if args.style == "auto" else args.style
+
+        if chosen_style == "world_atlas":
+            Messenger.info("🌐 Generando guión + Globo 3D + siluetas reales de países con Gemini...")
+            ep = generate_world_atlas_episode(past, topic_hint=args.topic.strip())
+            if not ep:
+                Messenger.warning("⚠️ world_atlas falló, probando story_world...")
+                chosen_style = "story_world"
+        if not ep and chosen_style == "story_world":
             Messenger.info("🌍 Generando guión + escenas 2D Story World con Gemini...")
             ep = generate_story_world_episode(past, topic_hint=args.topic.strip())
             if not ep:

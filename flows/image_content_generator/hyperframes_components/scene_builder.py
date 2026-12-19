@@ -12,8 +12,20 @@ from pathlib import Path
 
 try:
     from .story_worlds import build_story_world_scene_js
+    from .world_atlas import (
+        build_world_atlas_scene_js,
+        get_atlas_scene_extra_html,
+        get_world_atlas_head_tags,
+        stage_world_atlas_assets,
+    )
 except ImportError:
     from story_worlds import build_story_world_scene_js
+    from world_atlas import (
+        build_world_atlas_scene_js,
+        get_atlas_scene_extra_html,
+        get_world_atlas_head_tags,
+        stage_world_atlas_assets,
+    )
 
 COMP_DIR = Path(__file__).resolve().parent
 ASSETS_SVG_DIR = COMP_DIR / "assets_svg"
@@ -956,6 +968,9 @@ def build_component_hyperframes_project(
     scenes = ep["scenes"]
     total_r = round(total_dur, 3)
 
+    if ep.get("style") == "world_atlas" or any(str(s.get("component") or "").startswith("atlas_") for s in scenes):
+        stage_world_atlas_assets(proj_dir, scenes)
+
     # Calculate non-overlapping caption chunks scoped strictly inside each scene
     cursor = 0.0
     scene_windows: list[tuple[float, float]] = []
@@ -1083,7 +1098,15 @@ def build_component_hyperframes_project(
 
         oss_html = ""
         gl_html = ""
-        if comp == "story_world":
+        svg_z = ""
+        is_atlas = comp.startswith("atlas_")
+        if is_atlas:
+            sc["_dur"] = dur
+            gl_html = get_atlas_scene_extra_html(sc, sid)
+            scene_js = build_world_atlas_scene_js(sc, sid, idx == 0, accent)
+            if comp in ("atlas_globe_arcs", "atlas_country_focus"):
+                svg_z = ' style="z-index: 2;"'
+        elif comp == "story_world":
             scene_js = build_story_world_scene_js(sc, idx, idx == 0, accent)
         elif comp in THREEJS_COMPONENTS:
             gl_html = f'    <canvas id="{sid}-gl" width="1080" height="1920" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:5;"></canvas>'
@@ -1099,7 +1122,7 @@ def build_component_hyperframes_project(
         else:
             scene_js = _build_procedural_js(comp, params, idx, idx == 0, accent)
 
-        show_pill = bool(pill) and not (comp == "story_world" and sc.get("callouts"))
+        show_pill = bool(pill) and not is_atlas and not (comp == "story_world" and sc.get("callouts"))
         pill_top_style = ' style="top: 1520px;"' if comp == "story_world" else ""
         pill_start = 0.0 if idx == 0 else 0.28
         pill_dur = round(max(0.5, dur - pill_start - 0.1), 3)
@@ -1123,7 +1146,7 @@ def build_component_hyperframes_project(
     <div id="{sid}-bg" class="bg-stage"></div>
 {gl_html}
 {oss_html}
-    <svg id="{sid}-svg" class="hero-svg" viewBox="0 0 1080 1920" data-layout-allow-overflow xmlns="http://www.w3.org/2000/svg">
+    <svg id="{sid}-svg" class="hero-svg"{svg_z} viewBox="0 0 1080 1920" data-layout-allow-overflow xmlns="http://www.w3.org/2000/svg">
 {SHARED_SVG_DEFS.format(accent=accent)}
       <g id="{sid}-cam"><g id="{sid}-world"></g></g>
     </svg>
@@ -1167,7 +1190,7 @@ def build_component_hyperframes_project(
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <script src="assets/js/three.min.js"></script>
-    <style>
+{get_world_atlas_head_tags(ep)}    <style>
       @font-face {{ font-family: 'Montserrat'; src: url('assets/fonts/Montserrat-Bold.ttf') format('truetype'); font-weight: 700 900; font-style: normal; }}
       @font-face {{ font-family: 'Montserrat'; src: url('assets/fonts/Montserrat-Medium.ttf') format('truetype'); font-weight: 400 600; font-style: normal; }}
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}

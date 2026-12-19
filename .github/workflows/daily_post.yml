@@ -22,7 +22,7 @@ on:
         type: string
         default: '1'
       force_style:
-        description: 'auto (alterna) | story_world (documental 2D) | components (SVG+3D)'
+        description: 'auto (rota) | world_atlas (Globo 3D+países) | story_world (documental 2D) | components (SVG+3D)'
         required: false
         type: string
         default: 'auto'
