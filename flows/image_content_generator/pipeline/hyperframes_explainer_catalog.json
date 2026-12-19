@@ -1730,5 +1730,418 @@
     ],
     "pillar": "atlas_geografia_mundial",
     "id": "HF_20261219_171359_atlas"
+  },
+  {
+    "title": "Los 8 Países más Visitados del Mundo 🌍✈️",
+    "description": "Descubre qué países dominan el turismo mundial y el secreto oculto de la Torre Eiffel. ¿Está tu país en la lista?\n\n¿Cuál de estos visitarías primero? 👇\n#Viajes #Curiosidades #enigmaiq #Geografia #Turismo",
+    "mode": "components",
+    "style": "world_atlas",
+    "scenes": [
+      {
+        "narration": "Mientras tú planeas tus próximas vacaciones, millones de personas ya están aterrizando en estos ocho destinos que dominan el mapa global.",
+        "mood": "tech_navy",
+        "component": "atlas_globe_arcs",
+        "country_iso": "FR",
+        "country_name": "FRANCIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "MAPA",
+          "GLOBAL"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Pero antes, mira el contraste: Tuvalu apenas recibe tres mil turistas al año, mientras que el primer puesto lo supera masivamente.",
+        "mood": "cold_blue",
+        "component": "atlas_bars_3d",
+        "country_iso": "TV",
+        "country_name": "TUVALU",
+        "rank": "",
+        "stat_value": "3",
+        "stat_unit": "mil",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [
+          {
+            "country_iso": "TV",
+            "label": "Tuvalu",
+            "value": 3,
+            "display": "3 mil",
+            "color": "#38bdf8"
+          },
+          {
+            "country_iso": "FR",
+            "label": "Francia",
+            "value": 100,
+            "display": "100M",
+            "color": "#facc15"
+          }
+        ],
+        "highlight": [
+          "CONTRASTE",
+          "TUVALU"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "En el puesto ocho, Japón atrae a veinticinco millones de personas con su mezcla perfecta de tecnología futurista y templos milenarios.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "JP",
+        "country_name": "JAPÓN",
+        "rank": "8",
+        "stat_value": "25",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "TECNOLOGÍA",
+          "MILENARIOS"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "FR"
+      },
+      {
+        "narration": "Los visitantes quedan hipnotizados por la elegancia del Monte Fuji y la belleza de los cerezos en flor durante la primavera.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "JP",
+        "country_name": "JAPÓN",
+        "rank": "8",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "fuji_sakura",
+        "media_query": "Mount Fuji cherry blossoms Japan traditional architecture",
+        "bars": [],
+        "highlight": [
+          "MONTE",
+          "FUJI"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "México ocupa el séptimo lugar con treinta y ocho millones de turistas que buscan el sol del Caribe y su historia maya.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "MX",
+        "country_name": "MÉXICO",
+        "rank": "7",
+        "stat_value": "38",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "SOL",
+          "CARIBE"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "JP"
+      },
+      {
+        "narration": "Sus playas de Cancún y la majestuosa pirámide de Chichén Itzá lo mantienen como el gran gigante turístico de toda Latinoamérica.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "MX",
+        "country_name": "MÉXICO",
+        "rank": "7",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "cancun_beach_pyramid",
+        "media_query": "Chichen Itza pyramid Yucatan Mexico sunny day",
+        "bars": [],
+        "highlight": [
+          "CHICHÉN",
+          "ITZÁ"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "China llega al sexto puesto con cuarenta y siete millones de visitas, impulsado por su asombrosa Gran Muralla y ciudades modernas.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "CN",
+        "country_name": "CHINA",
+        "rank": "6",
+        "stat_value": "47",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "GRAN",
+          "MURALLA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "MX"
+      },
+      {
+        "narration": "Italia es el número cinco, con casi cincuenta millones de personas recorriendo sus calles llenas de arte, historia y gastronomía única.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "IT",
+        "country_name": "ITALIA",
+        "rank": "5",
+        "stat_value": "50",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "ARTE",
+          "HISTORIA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "CN"
+      },
+      {
+        "narration": "El Coliseo de Roma sigue siendo el imán principal para quienes desean caminar por donde alguna vez lucharon los gladiadores.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "IT",
+        "country_name": "ITALIA",
+        "rank": "5",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "colosseum_rome",
+        "media_query": "Colosseum Rome Italy cinematic sunset",
+        "bars": [],
+        "highlight": [
+          "COLISEO",
+          "ROMA"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Turquía sorprende en el cuarto lugar con cincuenta y un millones, gracias a los mágicos paisajes de Capadocia y su cultura vibrante.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "TR",
+        "country_name": "TURQUÍA",
+        "rank": "4",
+        "stat_value": "51",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "MÁGICOS",
+          "PAISAJES"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "IT"
+      },
+      {
+        "narration": "Estados Unidos se queda con el bronce, recibiendo a cincuenta y ocho millones de viajeros en ciudades como Nueva York o Miami.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "US",
+        "country_name": "ESTADOS UNIDOS",
+        "rank": "3",
+        "stat_value": "58",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "ESTADOS",
+          "UNIDOS"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "TR"
+      },
+      {
+        "narration": "España escala al segundo puesto con ochenta y cinco millones de turistas que aman su clima mediterráneo y la arquitectura de Gaudí.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "ES",
+        "country_name": "ESPAÑA",
+        "rank": "2",
+        "stat_value": "85",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "CLIMA",
+          "MEDITERRÁNEO"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "US"
+      },
+      {
+        "narration": "Pero el rey indiscutible es Francia, que rompe todos los récords con cien millones de visitantes cada año.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "FR",
+        "country_name": "FRANCIA",
+        "rank": "1",
+        "stat_value": "100",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "REY",
+          "FRANCIA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "ES"
+      },
+      {
+        "narration": "Su gran joya es la Torre Eiffel, pero pocos saben que en su cima hay un apartamento secreto diseñado por Gustavo Eiffel.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "FR",
+        "country_name": "FRANCIA",
+        "rank": "1",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "eiffel_paris",
+        "media_query": "Eiffel Tower Paris sunset golden hour",
+        "bars": [],
+        "highlight": [
+          "APARTAMENTO",
+          "SECRETO"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Este refugio privado era el lugar donde el ingeniero recibía a mentes brillantes como Tomás Edison, lejos del ruido de París.",
+        "mood": "sleep_night",
+        "component": "atlas_landmark_scene",
+        "country_iso": "FR",
+        "country_name": "FRANCIA",
+        "rank": "1",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "arc_crowd_paris",
+        "media_query": "Paris city lights aerial view night",
+        "bars": [],
+        "highlight": [
+          "MENTES",
+          "BRILLANTES"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Francia recibe hoy treinta y tres mil veces más turistas que Tuvalu, demostrando que su magnetismo es simplemente imparable.",
+        "mood": "tech_navy",
+        "component": "atlas_bars_3d",
+        "country_iso": "FR",
+        "country_name": "FRANCIA",
+        "rank": "",
+        "stat_value": "100",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [
+          {
+            "country_iso": "TV",
+            "label": "Tuvalu",
+            "value": 3,
+            "display": "3k",
+            "color": "#38bdf8"
+          },
+          {
+            "country_iso": "ES",
+            "label": "España",
+            "value": 85,
+            "display": "85M",
+            "color": "#fbbf24"
+          },
+          {
+            "country_iso": "FR",
+            "label": "Francia",
+            "value": 100,
+            "display": "100M",
+            "color": "#ef4444"
+          }
+        ],
+        "highlight": [
+          "MAGNETISMO",
+          "IMPARABLE"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "El mundo es inmenso y está lleno de maravillas. ¿Cuál de estos ocho países es tu próximo destino soñado?",
+        "mood": "tech_navy",
+        "component": "atlas_globe_arcs",
+        "country_iso": "FR",
+        "country_name": "MUNDO",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "DESTINO",
+          "SOÑADO"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "FR"
+      }
+    ],
+    "pillar": "atlas_geografia_mundial",
+    "id": "HF_20261219_183844_atlas"
   }
 ]
