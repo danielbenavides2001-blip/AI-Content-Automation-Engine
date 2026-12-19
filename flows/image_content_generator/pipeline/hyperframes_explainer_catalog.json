@@ -1204,5 +1204,215 @@
     ],
     "pillar": "historia_espacio_ingenieria",
     "id": "HF_20261218_212929_historia"
+  },
+  {
+    "title": "¿Por qué tu cuerpo se ataca a sí mismo por error? 🛡️🤧",
+    "description": "Descubre cómo una simple partícula de polen desata una guerra química total dentro de tus células. ¿Eres alérgico a algo extraño? Cuéntanos abajo. #ciencia #salud #biologia #curiosidades #enigmaiq",
+    "hook_badge": "ALERTA CELULAR",
+    "mode": "components",
+    "scenes": [
+      {
+        "narration": "Imagina que una simple mota de polen entra en tu nariz y tu cuerpo activa un CÓDIGO ROJO de inmediato.",
+        "mood": "science_teal",
+        "label": "INVASIÓN EXTERNA",
+        "highlight": [
+          "CÓDIGO ROJO"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "magnifying_glass",
+        "stage_style": "spotlight",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "1",
+          "container_label": "POLEN",
+          "weight_label": "RIESGO",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Tu sistema inmune confunde una partícula inofensiva con un VIRUS LETAL, desatando una respuesta defensiva violenta y exagerada.",
+        "mood": "medical_red",
+        "label": "ERROR CRÍTICO",
+        "highlight": [
+          "VIRUS LETAL"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "virus_particle",
+        "stage_style": "glass_card",
+        "fx": "warning_slash",
+        "params": {
+          "stat_value": "×100",
+          "container_label": "ALARMA",
+          "weight_label": "AMENAZA",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": true
+        }
+      },
+      {
+        "narration": "En este instante, los canales de tus células se abren para liberar señales químicas que viajan por todo el organismo.",
+        "mood": "tech_navy",
+        "label": "MEMBRANA ACTIVA",
+        "highlight": [
+          "SEÑALES QUÍMICAS"
+        ],
+        "component": "threejs_cell_membrane",
+        "asset_id": "",
+        "stage_style": "orbit_ring",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "100%",
+          "container_label": "FLUJO",
+          "weight_label": "CANAL",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Los MACRÓFAGOS, verdaderos tanques biológicos, se desplazan para engullir cualquier rastro de estos supuestos invasores en tus tejidos.",
+        "mood": "science_teal",
+        "label": "DEFENSA CELULAR",
+        "highlight": [
+          "MACRÓFAGOS"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "macrophage_cell",
+        "stage_style": "hud_radar",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "24/7",
+          "container_label": "RADAR",
+          "weight_label": "PATRULLA",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Se lanzan millones de ANTICUERPOS que actúan como misiles teledirigidos, marcando cada mota de polen para su eliminación.",
+        "mood": "cold_blue",
+        "label": "ATAQUE MASIVO",
+        "highlight": [
+          "ANTICUERPOS"
+        ],
+        "component": "cellular_swarm",
+        "asset_id": "",
+        "stage_style": "spotlight",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "×10",
+          "container_label": "MISILES",
+          "weight_label": "BLANCO",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Esto provoca una INFLAMACIÓN celular masiva, ensanchando tus vasos para que las defensas lleguen en pocos segundos al foco.",
+        "mood": "medical_red",
+        "label": "INFLAMACIÓN",
+        "highlight": [
+          "INFLAMACIÓN"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "skin_layers",
+        "stage_style": "orbit_ring",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "39°C",
+          "container_label": "CALOR",
+          "weight_label": "PRESIÓN",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Dentro de tus arterias, el flujo se acelera mientras los glóbulos blancos patrullan cada rincón buscando la AMENAZA INVISIBLE.",
+        "mood": "science_teal",
+        "label": "FLUJO RÁPIDO",
+        "highlight": [
+          "AMENAZA INVISIBLE"
+        ],
+        "component": "threejs_blood_tunnel",
+        "asset_id": "",
+        "stage_style": "glass_card",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "80",
+          "container_label": "PULSO",
+          "weight_label": "FLUJO",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "El resultado es una cascada de estornudos y picor, una DEFENSA EXAGERADA intentando expulsar a un enemigo que no existe.",
+        "mood": "skin_warm",
+        "label": "ESTADO ALÉRGICO",
+        "highlight": [
+          "DEFENSA EXAGERADA"
+        ],
+        "component": "split_compare",
+        "asset_id": "",
+        "stage_style": "glass_card",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "1:1",
+          "container_label": "ESTADO",
+          "weight_label": "BALANCE",
+          "left_label": "SANO",
+          "right_label": "ALERGIA",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Incluso tu cerebro recibe señales de estrés mientras todo tu organismo se agota en esta BATALLA sin un rival real.",
+        "mood": "tech_navy",
+        "label": "CONTROL CENTRAL",
+        "highlight": [
+          "BATALLA"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "brain_detailed",
+        "stage_style": "glass_card",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "95%",
+          "container_label": "ESTRÉS",
+          "weight_label": "SISTEMA",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "¿Sufres de alergias estacionales o tu CUERPO es un guardián tranquilo? Cuéntanos tu experiencia y síguenos para más ciencia.",
+        "mood": "science_teal",
+        "label": "TU OPINIÓN",
+        "highlight": [
+          "CUERPO"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "antibodies_shield",
+        "stage_style": "spotlight",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "✓",
+          "container_label": "LISTO",
+          "weight_label": "SALUD",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      }
+    ],
+    "pillar": "microbiologia_defensas",
+    "id": "HF_20261219_053808_microbio"
   }
 ]
