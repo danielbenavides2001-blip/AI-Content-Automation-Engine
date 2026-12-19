@@ -96,6 +96,127 @@ def _clean_title(title: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+def _fetch_page_top_performers(limit: int = 20) -> list[str]:
+    """Queries recent Facebook Page videos to identify the top-performing viral hooks."""
+    pid = os.getenv("FACEBOOK_PAGE_ID", "").strip()
+    tok = os.getenv("FACEBOOK_PAGE_ACCESS_TOKEN", "").strip()
+    if not pid or not tok:
+        return []
+    try:
+        import requests
+        r = requests.get(
+            f"https://graph.facebook.com/v21.0/{pid}/videos",
+            params={
+                "fields": "title,views,likes.summary(true),comments.summary(true),length",
+                "limit": limit,
+                "access_token": tok,
+            },
+            timeout=6,
+        )
+        if r.status_code != 200:
+            return []
+        rows = r.json().get("data") or []
+        scored: list[tuple[int, str]] = []
+        for v in rows:
+            ttl = _clean_title(v.get("title") or "")
+            if not ttl:
+                continue
+            views = int(v.get("views") or 0)
+            likes = int(v.get("likes", {}).get("summary", {}).get("total_count", 0))
+            coms = int(v.get("comments", {}).get("summary", {}).get("total_count", 0))
+            if views < 20:
+                continue
+            score = views + likes * 25 + coms * 60
+            scored.append((score, f"{ttl} ({views} vistas, {likes} likes)"))
+        scored.sort(key=lambda x: x[0], reverse=True)
+        return [item[1] for item in scored[:4]]
+    except Exception:
+        return []
+
+
+def _select_viral_concept(style: str, past_titles: list[str], top_examples: list[str]) -> tuple[str, str, str]:
+    """Uses Gemini to brainstorm 5 candidates, score virality/retention, and pick the #1 unrepeated concept."""
+    api_keys = [k.strip() for k in (os.getenv("GEMINI_API_KEY", ""), os.getenv("GEMINI_API_KEY_2", ""), os.getenv("GEMINI_API_KEY_3", "")) if k.strip()]
+    if not api_keys:
+        return "", "", ""
+    try:
+        from google import genai
+        from google.genai import types
+    except Exception:
+        return "", "", ""
+
+    clean_past = TopicValidator.clean_past_titles(past_titles)
+    recent_str = "\n".join(f"- {t}" for t in clean_past[-55:]) or "- Ninguno"
+    winners_str = "\n".join(f"- {t}" for t in top_examples) if top_examples else "- Sin histórico previo"
+
+    if style == "world_atlas":
+        archetypes = (
+            "1. Rankings globales sorprendentes de países (Los 7 u 8 países más ricos / más seguros / con más multimillonarios / donde es más barato vivir / más difíciles de invadir / con fronteras absurdas)\n"
+            "2. Comparativas de escala entre países pequeños y gigantes (cómo un país diminuto supera a potencias en riqueza, turismo, territorio o recursos)\n"
+            "3. Misterios geográficos nacionales (por qué nadie vive en el 80% de este país, el país con más islas o zonas horarias del mundo)"
+        )
+    elif style == "story_world":
+        archetypes = (
+            "1. Experimentos mentales extremos ('Qué pasaría si la Tierra se detuviera 1 segundo', 'Qué pasaría si se secara todo el océano')\n"
+            "2. Récords planetarios o espaciales con escala visual chocante (el lugar más profundo del mar, la montaña más alta bajo el agua, el objeto más veloz creado por el humano)\n"
+            "3. Hazañas de ingeniería imposible o historia oculta verificable con cifras impactantes"
+        )
+    else:
+        archetypes = (
+            "1. Misterios cotidianos del cuerpo humano que todos han sentido ('Por qué sientes que te caes al dormir', 'Por qué el hipo no para', 'Qué hace el estrés a tu estómago')\n"
+            "2. Efectos ocultos en 60 segundos de hábitos diarios (luz azul de noche, falta de agua, azúcar en sangre, postura al dormir, café en ayunas)\n"
+            "3. Mecanismos extremos de defensa del cuerpo y cerebro (memoria falsa, adrenalina sobrehumana, regeneración del hígado, microbiota)"
+        )
+
+    prompt = f"""Eres el Director de Crecimiento Viral (algoritmo de Facebook Reels en español) para una página educativa monetizada.
+Estilo visual que toca hoy: "{style}".
+
+EJEMPLOS REALES QUE MEJOR FUNCIONARON EN ESTA PÁGINA:
+{winners_str}
+
+TEMAS PROHIBIDOS (ya publicados o muy parecidos):
+{recent_str}
+
+ARQUETIPOS VIRALES PARA "{style}":
+{archetypes}
+
+TAREA:
+1. Propón 5 ideas concretas NUEVAS y 100% distintas a los temas prohibidos.
+2. Evalúa cada una de 1 a 10 en:
+   - curiosity_gap (¿detiene el scroll en los primeros 2 segundos?)
+   - debate_potential (¿hace que la gente comente su país, experiencia u opinión?)
+   - visual_clarity (¿se puede mostrar literalmente con mapas/monumentos o diagramas paso a paso?)
+3. Elige la ganadora absoluta (#1) y redacta un primer comentario corto para fijar/encender el debate.
+
+Devuelve ÚNICAMENTE JSON válido:
+{{
+  "winner_topic": "Tema específico completo de la idea ganadora con enfoque viral",
+  "hook_3s": "Gancho inicial de impacto (máximo 13 palabras, directo al choque o paradoja, sin saludos)",
+  "first_comment": "Pregunta corta directa para encender comentarios en Facebook (máximo 18 palabras con 1-2 emojis)"
+}}"""
+
+    for key in api_keys:
+        for model_name in ("gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemini-2.5-flash"):
+            try:
+                client = genai.Client(api_key=key)
+                resp = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.85),
+                )
+                raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", (resp.text or "").strip(), flags=re.S)
+                data = json.loads(raw)
+                topic = _clean_title(str(data.get("winner_topic") or ""))
+                hook = _clean_title(str(data.get("hook_3s") or ""))
+                cmt = str(data.get("first_comment") or "").strip()
+                if topic:
+                    Messenger.info(f"🎯 Director Viral ({style}): {topic}")
+                    return topic, hook, cmt
+            except Exception:
+                continue
+    return "", "", ""
+
+
 def _sanitize_svg_fragment(frag: str) -> str:
     if not frag or not isinstance(frag, str):
         return ""
@@ -281,11 +402,12 @@ Devuelve ÚNICAMENTE un JSON válido con esta estructura exacta:
 {{
   "title": "Pregunta o gancho viral directo (máximo 70 caracteres, 1-2 emojis al final)",
   "description": "Explicación breve en 2 líneas + pregunta directa para debate en comentarios + 5 hashtags relevantes incluyendo #enigmaiq",
+  "first_comment": "Pregunta corta polarizante o participativa para que la audiencia responda en comentarios (1-2 emojis)",
   "hook_badge": "PALABRA CLAVE CORTA (2-3 PALABRAS)",
   "mode": "components",
   "scenes": [
     {{
-      "narration": "Frase hablada natural en español neutro (14 a 20 palabras). Escena 1 abre con paradoja/pregunta directa; escena 10 cierra con pregunta al espectador.",
+      "narration": "Frase hablada natural en español neutro (14 a 20 palabras). Escena 1 abre en <3s con paradoja/choque sin rodeos; escena 5 abre un bucle de misterio; escena 10 cierra con pregunta directa al espectador.",
       "mood": "sleep_night | cold_blue | skin_warm | medical_red | sun_gold | tech_navy | science_teal | finance_emerald",
       "label": "PÍLDORA INFERIOR EN MAYÚSCULAS (1 a 3 palabras, ej: 'RED NERVIOSA', '75% CULTIVOS', 'SIN OXÍGENO')",
       "highlight": ["PALABRA1", "PALABRA2"],
@@ -512,11 +634,12 @@ Devuelve ÚNICAMENTE un JSON válido:
 {{
   "title": "Gancho curioso directo (máximo 70 caracteres, 1-2 emojis)",
   "description": "Explicación breve en 2 líneas + pregunta para comentarios + 5 hashtags incluyendo #enigmaiq",
+  "first_comment": "Pregunta corta participativa para que la audiencia comente (1-2 emojis)",
   "mode": "components",
   "style": "story_world",
   "scenes": [
     {{
-      "narration": "Frase hablada natural en español neutro (15 a 22 palabras). Escena 1 arranca directo con el dato sorprendente; escena final cierra con frase potente.",
+      "narration": "Frase hablada natural en español neutro (15 a 22 palabras). Escena 1 arranca en <3s con el dato más increíble; escena 4 crea intriga hacia el final; escena final cierra con pregunta potente.",
       "mood": "cold_blue | tech_navy | sun_gold | science_teal | sleep_night",
       "component": "story_world",
       "world_theme": "uno de los 7 temas",
@@ -645,6 +768,7 @@ Devuelve ÚNICAMENTE un JSON válido:
 {{
   "title": "Gancho curioso geográfico directo (máximo 72 caracteres, 1-2 emojis)",
   "description": "Descripción breve en 2 líneas + pregunta para debate + 5 hashtags incluyendo #Viajes #Curiosidades #enigmaiq",
+  "first_comment": "Pregunta corta participativa (ej. ¿Desde qué país ves esto o cuál país agregarías? 👇)",
   "mode": "components",
   "style": "world_atlas",
   "scenes": [
@@ -1666,23 +1790,34 @@ def main():
         cycle = {"components": "story_world", "story_world": "world_atlas", "world_atlas": "components"}
         chosen_style = cycle.get(last_style, "world_atlas") if args.style == "auto" else args.style
 
+        topic_req = args.topic.strip()
+        viral_comment = ""
+        if not topic_req:
+            top_examples = _fetch_page_top_performers()
+            v_topic, v_hook, v_cmt = _select_viral_concept(chosen_style, past, top_examples)
+            if v_topic:
+                topic_req = f"{v_topic} (Gancho de apertura obligatorio <3s: {v_hook})" if v_hook else v_topic
+                viral_comment = v_cmt
+
         if chosen_style == "world_atlas":
             Messenger.info("🌐 Generando guión + Globo 3D + siluetas reales de países con Gemini...")
-            ep = generate_world_atlas_episode(past, topic_hint=args.topic.strip())
+            ep = generate_world_atlas_episode(past, topic_hint=topic_req)
             if not ep:
                 Messenger.warning("⚠️ world_atlas falló, probando story_world...")
                 chosen_style = "story_world"
         if not ep and chosen_style == "story_world":
             Messenger.info("🌍 Generando guión + escenas 2D Story World con Gemini...")
-            ep = generate_story_world_episode(past, topic_hint=args.topic.strip())
+            ep = generate_story_world_episode(past, topic_hint=topic_req)
             if not ep:
                 Messenger.warning("⚠️ Story World falló, usando motor components...")
         if not ep:
             Messenger.info("🧠 Generando guión + diagramas 2D SVG animados + 3D con Gemini...")
-            ep = generate_explainer_episode(past, topic_hint=args.topic.strip())
+            ep = generate_explainer_episode(past, topic_hint=topic_req)
         if not ep:
             Messenger.error("❌ No se pudo generar el guión/diagramas 2D con Gemini.")
             sys.exit(1)
+        if not ep.get("first_comment") and viral_comment:
+            ep["first_comment"] = viral_comment
         catalog.append(ep)
         CATALOG_FILE.write_text(json.dumps(catalog, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -1698,6 +1833,11 @@ def main():
         )
         res_id = fb.upload_reel(file_path=out_mp4, title=ep["title"], description=ep.get("description", ""))
         Messenger.success(f"🎉 HyperFrames Explainer publicado en Facebook! Video ID: {res_id}")
+        first_cmt = (ep.get("first_comment") or "").strip() or "¿Qué opinas de este dato? 👇 Comenta abajo"
+        try:
+            fb.add_comment(res_id, first_cmt)
+        except Exception as ce:
+            Messenger.warning(f"⚠️ No se pudo publicar el primer comentario: {ce}")
         today = datetime.date.today().isoformat()
         with open(HISTORY_FILE, "a", encoding="utf-8") as hf:
             hf.write(f"{today},video,{ep['title'].replace(',', ' - ')}\n")

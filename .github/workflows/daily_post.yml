@@ -2,9 +2,9 @@ name: Daily Content Automation (HyperFrames 2D Components)
 
 on:
   schedule:
-    # 2 Reels diarios automáticos en horarios Prime (EE. UU. Hispano / México / Colombia / España)
-    - cron: '30 17 * * *'  # 12:30 PM GMT-5 (6:30 PM España) - Reel Mediodía Prime
-    - cron: '30 0 * * *'   # 07:30 PM GMT-5 (6:30 PM México) - Reel Noche Prime
+    # 2 Reels diarios automáticos en horarios Prime (minutos impares para evitar colas de GitHub en :00/:30 y 00:00 UTC)
+    - cron: '19 16 * * *'  # 11:19 AM GMT-5 (10:19 AM México / 5:19 PM España) - Reel Mediodía Prime
+    - cron: '41 23 * * *'  # 06:41 PM GMT-5 (05:41 PM México) - Reel Noche Prime (evita retraso de medianoche UTC)
   workflow_dispatch:
     inputs:
       manual_override:

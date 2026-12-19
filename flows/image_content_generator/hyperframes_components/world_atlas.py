@@ -226,7 +226,7 @@ def get_atlas_scene_extra_html(sc: dict, sid: str) -> str:
             )
             rank_html = (
                 f'    <div id="{sid}-rank" class="clip" data-layout-ignore data-start="0.22" data-duration="{round(max(0.5, dur - 0.25), 3)}" '
-                f'style="position:absolute;left:95px;top:480px;display:flex;align-items:center;gap:24px;pointer-events:none;z-index:18;">'
+                f'style="position:absolute;left:90px;top:480px;display:flex;align-items:center;gap:28px;pointer-events:none;z-index:18;">'
                 f'{rank_span}'
                 f'<span style="font-size:66px;font-weight:900;color:#ffffff;letter-spacing:1.5px;text-shadow:0 5px 18px rgba(0,0,0,0.95),0 2px 6px rgba(0,0,0,0.95);">{cname}</span>'
                 f'</div>'
@@ -624,6 +624,24 @@ def _build_globe_js(sc: dict, sid: str, is_first: bool) -> str:
 """
 
 
+def _shade_hex(hex_col: str, factor: float) -> str:
+    """Scales an #RRGGBB hex color cleanly without channel overflow or hue drift."""
+    c = (hex_col or "#38bdf8").strip().lstrip("#")
+    if len(c) == 3:
+        c = "".join(ch * 2 for ch in c)
+    if len(c) != 6:
+        return "#0284c7" if factor < 1.0 else "#7dd3fc"
+    try:
+        rgb = [int(c[i:i+2], 16) for i in (0, 2, 4)]
+    except ValueError:
+        return "#0284c7" if factor < 1.0 else "#7dd3fc"
+    if factor >= 1.0:
+        out = [min(255, int(round(v + (255 - v) * min(0.85, factor - 1.0)))) for v in rgb]
+    else:
+        out = [max(0, int(round(v * max(0.15, factor)))) for v in rgb]
+    return f"#{out[0]:02x}{out[1]:02x}{out[2]:02x}"
+
+
 def _build_bars_3d_js(sc: dict, sid: str) -> str:
     """Isometric 3D comparison bars animated via SVG clipPath (never squashes flags!)."""
     bars = (sc.get("bars") or [])[:3]
@@ -655,8 +673,8 @@ def _build_bars_3d_js(sc: dict, sid: str) -> str:
         val = float(b.get("value", 1))
         val_txt = str(b.get("display") or (int(val) if val.is_integer() else round(val, 1)))
         col = str(b.get("color") or ("#38bdf8" if bi == 0 else ("#fbbf24" if bi == 1 else "#34d399")))
-        dark = "#0284c7" if col == "#38bdf8" else ("#b45309" if col == "#fbbf24" else "#047857")
-        top_c = "#7dd3fc" if col == "#38bdf8" else ("#fde047" if col == "#fbbf24" else "#6ee7b7")
+        dark = _shade_hex(col, 0.62)
+        top_c = _shade_hex(col, 1.38)
         bx = x0 + bi * (bw + gap)
         ratio = (val / max_v) ** 0.34 if use_power else (val / max_v)
         bh = max(135, round(ratio * max_h))
