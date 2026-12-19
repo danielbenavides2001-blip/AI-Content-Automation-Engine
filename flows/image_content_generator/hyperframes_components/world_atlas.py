@@ -1,19 +1,21 @@
-"""World Atlas 3D Globe, Real Natural Earth Silhouettes & Country Landmarks Engine.
+"""World Atlas 3D Globe, Real Natural Earth Silhouettes & HD Landmark Engine (v2).
 
-Provides 100% offline/CI-deterministic 1080x1920 HyperFrames scenes:
-- `atlas_globe_arcs`: Real 3D Three.js Earth globe + curved flight arcs & planes converging on a hub.
-- `atlas_country_focus`: Real 3D Three.js Earth flying to real 50m Natural Earth country borders
+Provides 100% deterministic 1080x1920 HyperFrames scenes:
+- `atlas_globe_arcs`: Cloudless 3D Three.js Earth + thin glowing cyan arcs + swept-wing 3D jets.
+- `atlas_country_focus`: Rapid 0.55s 3D camera lock-on to real 50m Natural Earth country borders
   with real national SVG flag clipped inside + glowing outline + rank & stat overlays.
-- `atlas_bars_3d`: Isometric 3D comparison bars with real flags & animated stat counters.
-- `atlas_landmark_scene`: Curated 2D illustrated country landmark stages (Eiffel Tower, Arc de Triomphe
-  + crowd, Cappadocia balloons, Fuji + sakura, Mayan pyramid + Cancun coast, Colosseum, Great Wall,
-  Statue of Liberty, Sagrada Familia, Tuvalu atoll, Taj Mahal, Christ the Redeemer, or custom).
+- `atlas_bars_3d`: Isometric 3D comparison bars animated via clipPath (zero flag squashing).
+- `atlas_landmark_scene`: Real HD landmark photography (Pexels / Wikimedia Commons) staged
+  locally with continuous Ken Burns motion, atmospheric scrims, flag crest, and stat HUD.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import shutil
+import urllib.parse
+import urllib.request
 from pathlib import Path
 from typing import Optional
 
@@ -31,19 +33,34 @@ except ImportError:
 _COUNTRIES_CACHE: Optional[dict] = None
 
 LANDMARK_CATALOG = {
-    "fuji_sakura": "Monte Fuji nevado, puerta torii japonesa y pétalos de cerezo",
-    "cancun_beach_pyramid": "Playa turquesa del Caribe mexicano, palmeras y pirámide maya",
-    "great_wall_china": "Gran Muralla China serpenteando sobre montañas al atardecer",
-    "colosseum_rome": "Coliseo Romano iluminado en hora dorada con cipreses",
-    "cappadocia_balloons": "Chimeneas de hadas en Capadocia y decenas de globos aerostáticos al amanecer",
-    "statue_liberty_ny": "Estatua de la Libertad y rascacielos de Nueva York en la bahía",
-    "sagrada_mediterranean": "Basílica de la Sagrada Familia frente al mar Mediterráneo y sol",
-    "eiffel_paris": "Torre Eiffel de celosía metálica en París con edificios haussmanianos",
-    "arc_crowd_paris": "Avenida de los Campos Elíseos hacia el Arco del Triunfo llena de turistas con maletas",
-    "tuvalu_atoll": "Diminuto atolón de coral y palmeras en mitad del océano Pacífico",
-    "taj_mahal_india": "Taj Mahal con cúpulas y espejo de agua al amanecer",
-    "christ_rio": "Cristo Redentor sobre el Pan de Azúcar en Río de Janeiro",
-    "custom_landmark": "Escenario atmosférico del país con bandera real e ilustración SVG personalizada",
+    "fuji_sakura": "Monte Fuji nevado, cerezos en flor y arquitectura tradicional en Japón",
+    "cancun_beach_pyramid": "Pirámide maya de Chichén Itzá o playa turquesa del Caribe en México",
+    "great_wall_china": "Gran Muralla China sobre montañas verdes y atardecer",
+    "colosseum_rome": "Coliseo Romano histórico al atardecer en Roma, Italia",
+    "cappadocia_balloons": "Globos aerostáticos volando sobre Capadocia al amanecer en Turquía",
+    "statue_liberty_ny": "Estatua de la Libertad y rascacielos de Nueva York en Estados Unidos",
+    "sagrada_mediterranean": "Basílica de la Sagrada Familia en Barcelona y costa mediterránea de España",
+    "eiffel_paris": "Torre Eiffel en París al atardecer en Francia",
+    "arc_crowd_paris": "Arco del Triunfo y avenida Campos Elíseos en París, Francia",
+    "tuvalu_atoll": "Pequeño atolón tropical de coral rodeado de océano turquesa en Tuvalu",
+    "taj_mahal_india": "Taj Mahal reflejado en el agua al amanecer en la India",
+    "christ_rio": "Cristo Redentor y bahía de Río de Janeiro en Brasil",
+    "custom_landmark": "Paisaje o monumento emblemático real del país narrado",
+}
+
+LANDMARK_DEFAULT_QUERIES = {
+    "fuji_sakura": "Mount Fuji cherry blossoms Japan landscape",
+    "cancun_beach_pyramid": "Chichen Itza pyramid Mexico Cancun turquoise beach",
+    "great_wall_china": "Great Wall of China mountains sunset",
+    "colosseum_rome": "Colosseum Rome Italy golden hour",
+    "cappadocia_balloons": "Cappadocia hot air balloons sunrise Turkey",
+    "statue_liberty_ny": "Statue of Liberty New York skyline",
+    "sagrada_mediterranean": "Sagrada Familia Barcelona Spain",
+    "eiffel_paris": "Eiffel Tower Paris sunset",
+    "arc_crowd_paris": "Arc de Triomphe Champs Elysees Paris",
+    "tuvalu_atoll": "tropical coral island atoll aerial turquoise ocean",
+    "taj_mahal_india": "Taj Mahal sunrise reflection India",
+    "christ_rio": "Christ the Redeemer Rio de Janeiro Brazil",
 }
 
 
@@ -57,20 +74,88 @@ def load_countries_compact() -> dict:
     return _COUNTRIES_CACHE
 
 
+def _download_landmark_image(query: str, dest: Path) -> bool:
+    """Fetches a real HD vertical/high-res landmark photo from Pexels or Wikimedia Commons."""
+    q = (query or "").strip()
+    if not q:
+        return False
+
+    pexels_key = os.getenv("PEXELS_API_KEY", "").strip()
+    if pexels_key:
+        for orient in ("portrait", ""):
+            try:
+                params = {"query": q, "per_page": 6}
+                if orient:
+                    params["orientation"] = orient
+                url = "https://api.pexels.com/v1/search?" + urllib.parse.urlencode(params)
+                req = urllib.request.Request(url, headers={"Authorization": pexels_key, "User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=15) as r:
+                    data = json.loads(r.read().decode("utf-8"))
+                for photo in data.get("photos", []):
+                    src = photo.get("src") or {}
+                    img_u = src.get("large2x") or src.get("large") or src.get("original")
+                    if img_u:
+                        ireq = urllib.request.Request(img_u, headers={"User-Agent": "Mozilla/5.0"})
+                        with urllib.request.urlopen(ireq, timeout=20) as ir:
+                            raw = ir.read()
+                        if len(raw) > 25000:
+                            dest.write_bytes(raw)
+                            return True
+            except Exception:
+                pass
+
+    # Fallback: Wikimedia Commons API (free, exact landmark search)
+    try:
+        wparams = {
+            "action": "query",
+            "format": "json",
+            "generator": "search",
+            "gsrnamespace": 6,
+            "gsrsearch": q,
+            "gsrlimit": 6,
+            "prop": "imageinfo",
+            "iiprop": "url|mime|size",
+            "iiurlwidth": 1280,
+        }
+        wurl = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(wparams)
+        req = urllib.request.Request(wurl, headers={"User-Agent": "HyperFramesAtlasBot/1.0"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            wdata = json.loads(r.read().decode("utf-8"))
+        pages = list((wdata.get("query") or {}).get("pages", {}).values())
+        for pg in pages:
+            ii = (pg.get("imageinfo") or [{}])[0]
+            mime = str(ii.get("mime") or "")
+            if "jpeg" not in mime and "png" not in mime:
+                continue
+            img_u = ii.get("thumburl") or ii.get("url")
+            if img_u:
+                ireq = urllib.request.Request(img_u, headers={"User-Agent": "HyperFramesAtlasBot/1.0"})
+                with urllib.request.urlopen(ireq, timeout=20) as ir:
+                    raw = ir.read()
+                if len(raw) > 25000:
+                    dest.write_bytes(raw)
+                    return True
+    except Exception:
+        pass
+    return False
+
+
 def stage_world_atlas_assets(proj_dir: Path, scenes: list[dict]) -> None:
-    """Copies only Earth texture, referenced SVG flags, and referenced country polygons into proj_dir."""
+    """Stages Earth texture, referenced SVG flags, country polygons, and real HD landmark photos."""
     countries = load_countries_compact()
     img_dir = proj_dir / "assets" / "img"
     flags_out = proj_dir / "assets" / "flags"
+    lm_out = proj_dir / "assets" / "landmarks"
     js_dir = proj_dir / "assets" / "js"
-    for d in (img_dir, flags_out, js_dir):
+    for d in (img_dir, flags_out, lm_out, js_dir):
         d.mkdir(parents=True, exist_ok=True)
 
     if EARTH_TEXTURE.exists():
         shutil.copy2(EARTH_TEXTURE, img_dir / "earth_day.jpg")
 
     needed_isos: set[str] = set()
-    for sc in scenes:
+    for idx, sc in enumerate(scenes):
+        sid = f"sc{idx+1:02d}"
         for key in ("country_iso", "prev_country_iso"):
             val = str(sc.get(key) or "").upper().strip()
             if val:
@@ -79,10 +164,18 @@ def stage_world_atlas_assets(proj_dir: Path, scenes: list[dict]) -> None:
             val = str(item.get("country_iso") or "").upper().strip()
             if val:
                 needed_isos.add(val)
-        for pt in sc.get("arc_origins") or []:
-            val = str(pt.get("country_iso") or "").upper().strip()
-            if val:
-                needed_isos.add(val)
+
+        if str(sc.get("component") or "").strip() == "atlas_landmark_scene":
+            lm = str(sc.get("landmark") or "custom_landmark").strip().lower()
+            iso = str(sc.get("country_iso") or "").upper().strip()
+            cname = str(sc.get("country_name") or countries.get(iso, {}).get("name") or iso).strip()
+            query = str(sc.get("media_query") or LANDMARK_DEFAULT_QUERIES.get(lm) or f"{cname} famous landmark").strip()
+            dest = lm_out / f"{sid}.jpg"
+            if dest.exists() or _download_landmark_image(query, dest):
+                sc["_lm_photo"] = f"assets/landmarks/{sid}.jpg"
+            elif lm in LANDMARK_DEFAULT_QUERIES and query != LANDMARK_DEFAULT_QUERIES[lm]:
+                if _download_landmark_image(LANDMARK_DEFAULT_QUERIES[lm], dest):
+                    sc["_lm_photo"] = f"assets/landmarks/{sid}.jpg"
 
     subset: dict = {}
     for iso in sorted(needed_isos):
@@ -99,7 +192,6 @@ def stage_world_atlas_assets(proj_dir: Path, scenes: list[dict]) -> None:
 
 
 def get_world_atlas_head_tags(ep: dict) -> str:
-    """Includes atlas_countries.js in index.html only when needed."""
     has_atlas = ep.get("style") == "world_atlas" or any(
         str(sc.get("component") or "").startswith("atlas_") for sc in ep.get("scenes", [])
     )
@@ -109,9 +201,10 @@ def get_world_atlas_head_tags(ep: dict) -> str:
 
 
 def get_atlas_scene_extra_html(sc: dict, sid: str) -> str:
-    """Returns hidden preload <img> tags (Earth + Flags) + WebGL canvas + Screen-space Rank/Stat overlays."""
+    """Returns preload <img> tags, WebGL canvas / HD landmark photo, and Screen-space HUD overlays."""
     comp = str(sc.get("component") or "").strip()
     countries = load_countries_compact()
+    dur = float(sc.get("_dur", 4.0))
 
     if comp in ("atlas_globe_arcs", "atlas_country_focus"):
         iso = str(sc.get("country_iso") or "FR").upper().strip()
@@ -127,25 +220,25 @@ def get_atlas_scene_extra_html(sc: dict, sid: str) -> str:
         rank_html = ""
         if rank or (comp == "atlas_country_focus" and cname):
             rank_span = (
-                f'<span style="font-size:126px;font-weight:900;line-height:0.95;background:linear-gradient(180deg,#fff9c4 0%,#fde047 48%,#d97706 100%);'
-                f'-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 14px rgba(0,0,0,0.85));">{rank}</span>'
+                f'<span style="font-size:128px;font-weight:900;line-height:0.95;background:linear-gradient(180deg,#fff9c4 0%,#fde047 48%,#d97706 100%);'
+                f'-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 14px rgba(0,0,0,0.9));">{rank}</span>'
                 if rank else ""
             )
             rank_html = (
-                f'    <div id="{sid}-rank" class="clip" data-layout-ignore data-start="0.18" data-duration="{round(max(0.5, float(sc.get("_dur", 4.0)) - 0.22), 3)}" '
-                f'style="position:absolute;left:95px;top:490px;display:flex;align-items:center;gap:24px;pointer-events:none;z-index:18;">'
+                f'    <div id="{sid}-rank" class="clip" data-layout-ignore data-start="0.22" data-duration="{round(max(0.5, dur - 0.25), 3)}" '
+                f'style="position:absolute;left:95px;top:480px;display:flex;align-items:center;gap:24px;pointer-events:none;z-index:18;">'
                 f'{rank_span}'
-                f'<span style="font-size:64px;font-weight:900;color:#ffffff;letter-spacing:1.5px;text-shadow:0 5px 18px rgba(0,0,0,0.9),0 2px 4px rgba(0,0,0,0.95);">{cname}</span>'
+                f'<span style="font-size:66px;font-weight:900;color:#ffffff;letter-spacing:1.5px;text-shadow:0 5px 18px rgba(0,0,0,0.95),0 2px 6px rgba(0,0,0,0.95);">{cname}</span>'
                 f'</div>'
             )
 
         stat_html = ""
         if stat_val:
             stat_html = (
-                f'    <div id="{sid}-stat" class="clip" data-layout-ignore data-start="0.45" data-duration="{round(max(0.5, float(sc.get("_dur", 4.0)) - 0.5), 3)}" '
-                f'style="position:absolute;left:120px;right:120px;top:1240px;display:flex;justify-content:center;pointer-events:none;z-index:18;">'
-                f'<div style="display:inline-flex;align-items:baseline;gap:16px;padding:18px 40px;border-radius:24px;background:rgba(15,23,42,0.78);'
-                f'border:2px solid rgba(125,211,252,0.38);box-shadow:0 18px 44px rgba(0,0,0,0.62);">'
+                f'    <div id="{sid}-stat" class="clip" data-layout-ignore data-start="0.38" data-duration="{round(max(0.5, dur - 0.42), 3)}" '
+                f'style="position:absolute;left:120px;right:120px;top:1265px;display:flex;justify-content:center;pointer-events:none;z-index:18;">'
+                f'<div style="display:inline-flex;align-items:baseline;gap:16px;padding:18px 42px;border-radius:24px;background:rgba(10,16,32,0.82);'
+                f'border:2px solid rgba(125,211,252,0.45);box-shadow:0 18px 44px rgba(0,0,0,0.68);">'
                 f'<span style="font-size:74px;font-weight:900;color:#7dd3fc;text-shadow:0 0 22px rgba(56,189,248,0.65);">{stat_val}</span>'
                 f'<span style="font-size:38px;font-weight:800;color:#e0f2fe;">{stat_unit}</span>'
                 f'</div></div>'
@@ -172,28 +265,52 @@ def get_atlas_scene_extra_html(sc: dict, sid: str) -> str:
 
     if comp == "atlas_landmark_scene":
         iso = str(sc.get("country_iso") or "").upper().strip()
+        cname = str(sc.get("country_name") or countries.get(iso, {}).get("name") or iso).strip().upper()
+        lm_photo = sc.get("_lm_photo", "")
+        stat_val = str(sc.get("stat_value") or "").strip()
+        stat_unit = str(sc.get("stat_unit") or "").strip()
+
+        photo_html = ""
+        if lm_photo:
+            photo_html = (
+                f'    <div style="position:absolute;inset:0;overflow:hidden;z-index:2;pointer-events:none;">\n'
+                f'      <img id="{sid}-lm-photo" src="{lm_photo}" alt="" style="position:absolute;left:-70px;top:-90px;width:1220px;height:2100px;object-fit:cover;transform-origin:center center;" />\n'
+                f'      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,20,0.72) 0%,rgba(6,10,20,0.12) 28%,rgba(6,10,20,0.10) 68%,rgba(6,10,20,0.88) 100%);"></div>\n'
+                f'    </div>'
+            )
+
+        flag_pill = ""
         if iso and (FLAGS_DIR / f"{iso}.svg").exists():
-            return f'    <img id="{sid}-lflag" src="assets/flags/{iso}.svg" alt="" style="position:fixed;left:-9999px;top:-9999px;visibility:hidden;pointer-events:none;" />'
+            stat_seg = f'<span style="color:#fde047;margin-left:10px;">· {stat_val} {stat_unit}</span>' if stat_val else ""
+            flag_pill = (
+                f'    <div id="{sid}-lcrest" class="clip" data-layout-ignore data-start="0.18" data-duration="{round(max(0.5, dur - 0.22), 3)}" '
+                f'style="position:absolute;left:100px;right:100px;top:1485px;display:flex;justify-content:center;pointer-events:none;z-index:18;">'
+                f'<div style="display:inline-flex;align-items:center;gap:18px;padding:16px 34px;border-radius:22px;background:rgba(10,16,32,0.84);border:2px solid rgba(255,255,255,0.22);box-shadow:0 16px 40px rgba(0,0,0,0.65);">'
+                f'<img src="assets/flags/{iso}.svg" alt="" style="width:66px;height:46px;object-fit:cover;border-radius:8px;border:2px solid rgba(255,255,255,0.7);" />'
+                f'<span style="font-size:38px;font-weight:900;color:#ffffff;letter-spacing:1.2px;">{cname}{stat_seg}</span>'
+                f'</div></div>'
+            )
+
+        return f'{photo_html}\n{flag_pill}'
+
     return ""
 
 
 def _build_globe_js(sc: dict, sid: str, is_first: bool) -> str:
-    """Builds Three.js 3D spinning/flying Earth Globe with real Natural Earth borders + SVG flags + flight arcs."""
+    """Cloudless 3D Earth with swept-wing jets, fast 0.55s country lock-on, and 50m SVG flags."""
     comp = str(sc.get("component") or "atlas_country_focus")
     iso = str(sc.get("country_iso") or "FR").upper().strip()
-    prev_iso = str(sc.get("prev_country_iso") or "").upper().strip()
     hl_mode = str(sc.get("highlight_mode") or "flag").strip()
     show_arcs = bool(sc.get("show_arcs", comp == "atlas_globe_arcs"))
     zoom_level = str(sc.get("zoom_level") or ("far" if comp == "atlas_globe_arcs" else "country")).strip()
 
     ui_anim = ""
     if sc.get("rank") or comp == "atlas_country_focus":
-        ui_anim += f'  const rEl = document.getElementById("{sid}-rank"); if (rEl) tl.fromTo(rEl, {{ y: 24, opacity: 0, scale: 0.9 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }}, 0.18);\n'
+        ui_anim += f'  const rEl = document.getElementById("{sid}-rank"); if (rEl) tl.fromTo(rEl, {{ y: 20, opacity: 0, scale: 0.92 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.36, ease: "back.out(1.5)" }}, 0.22);\n'
     if sc.get("stat_value"):
-        ui_anim += f'  const sEl = document.getElementById("{sid}-stat"); if (sEl) tl.fromTo(sEl, {{ y: 28, opacity: 0, scale: 0.92 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.5)" }}, 0.42);\n'
+        ui_anim += f'  const sEl = document.getElementById("{sid}-stat"); if (sEl) tl.fromTo(sEl, {{ y: 24, opacity: 0, scale: 0.94 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.4)" }}, 0.38);\n'
 
     return f"""
-  // Starfield backdrop behind Three.js Earth
   const rand = mulberry32({700 + (abs(hash(sid + iso)) % 900)});
   for (let i = 0; i < 95; i++) {{
     const st = el("circle", {{ cx: rand() * 1080, cy: rand() * 1920, r: 1.2 + rand() * 2.8, fill: i % 5 === 0 ? "#fde047" : "#e2e8f0", opacity: (0.35 + rand() * 0.65).toFixed(2) }}, worldG);
@@ -205,7 +322,6 @@ def _build_globe_js(sc: dict, sid: str, is_first: bool) -> str:
   const flagImg = document.getElementById("{sid}-flag-img");
   const cMap = window.ATLAS_COUNTRIES || {{}};
   const cData = cMap[{json.dumps(iso)}] || null;
-  const pData = cMap[{json.dumps(prev_iso)}] || null;
 
   function latLonToVec3(lat, lon, radius) {{
     const phi = (lon + 180) * Math.PI / 180;
@@ -217,19 +333,43 @@ def _build_globe_js(sc: dict, sid: str, is_first: bool) -> str:
     );
   }}
 
+  function createJetMesh() {{
+    const s = new THREE.Shape();
+    s.moveTo(0, 0.085);
+    s.lineTo(0.014, 0.032);
+    s.lineTo(0.078, -0.018);
+    s.lineTo(0.078, -0.034);
+    s.lineTo(0.014, -0.012);
+    s.lineTo(0.012, -0.056);
+    s.lineTo(0.036, -0.074);
+    s.lineTo(0.036, -0.084);
+    s.lineTo(0, -0.070);
+    s.lineTo(-0.036, -0.084);
+    s.lineTo(-0.036, -0.074);
+    s.lineTo(-0.012, -0.056);
+    s.lineTo(-0.014, -0.012);
+    s.lineTo(-0.078, -0.034);
+    s.lineTo(-0.078, -0.018);
+    s.lineTo(-0.014, 0.032);
+    s.closePath();
+    const g = new THREE.ExtrudeGeometry(s, {{ depth: 0.012, bevelEnabled: false }});
+    g.center();
+    return new THREE.Mesh(g, new THREE.MeshBasicMaterial({{ color: 0xffffff, side: THREE.DoubleSide }}));
+  }}
+
   if (window.THREE && glCanvas) {{
     try {{
       const renderer = new THREE.WebGLRenderer({{ canvas: glCanvas, alpha: true, antialias: true, preserveDrawingBuffer: true }});
       renderer.setPixelRatio(1);
       renderer.setSize(1080, 1920, false);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
+      renderer.toneMappingExposure = 1.16;
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.1, 100);
 
-      const amb = new THREE.AmbientLight(0xffffff, 1.15);
-      const sun = new THREE.DirectionalLight(0xfffbeb, 0.85);
+      const amb = new THREE.AmbientLight(0xffffff, 1.22);
+      const sun = new THREE.DirectionalLight(0xfffbeb, 0.78);
       const rim = new THREE.DirectionalLight(0x60a5fa, 0.55);
       scene.add(amb, sun, rim);
 
@@ -248,7 +388,7 @@ def _build_globe_js(sc: dict, sid: str, is_first: bool) -> str:
       const syncEarthTex = () => {{
         if (earthImg && earthImg.complete && earthImg.naturalWidth > 0) {{
           eCtx.save();
-          eCtx.filter = "contrast(1.18) saturate(1.38) brightness(0.95)";
+          eCtx.filter = "contrast(1.26) saturate(1.42) brightness(0.84)";
           eCtx.drawImage(earthImg, 0, 0, 2048, 1024);
           eCtx.restore();
           earthTex.needsUpdate = true;
@@ -263,12 +403,10 @@ def _build_globe_js(sc: dict, sid: str, is_first: bool) -> str:
       }});
       globeGroup.add(new THREE.Mesh(earthGeo, earthMat));
 
-      // Glowing blue atmospheric halo shell
       const atmoGeo = new THREE.SphereGeometry(R * 1.045, 56, 40);
-      const atmoMat = new THREE.MeshBasicMaterial({{ color: 0x38bdf8, transparent: true, opacity: 0.20, side: THREE.BackSide }});
+      const atmoMat = new THREE.MeshBasicMaterial({{ color: 0x38bdf8, transparent: true, opacity: 0.22, side: THREE.BackSide }});
       globeGroup.add(new THREE.Mesh(atmoGeo, atmoMat));
 
-      // High-resolution regional Spherical Patch for real 50m country polygon + clipped SVG flag!
       let patchMesh = null;
       let syncPatchTex = null;
       if (cData && cData.polys && cData.polys.length && "{comp}" === "atlas_country_focus") {{
@@ -281,7 +419,6 @@ def _build_globe_js(sc: dict, sid: str, is_first: bool) -> str:
           while (v - cLon < -180) v += 360;
           return v;
         }};
-        // Keep polygons near the country core so distant islands don't stretch the flag/camera
         const nearPolys = cData.polys.filter(poly => {{
           if (!poly || !poly[0] || !poly[0].length) return false;
           let sumX = 0, sumY = 0;
@@ -317,7 +454,6 @@ def _build_globe_js(sc: dict, sid: str, is_first: bool) -> str:
         const patchTex = new THREE.CanvasTexture(pCan);
         syncPatchTex = () => {{
           ctx.clearRect(0, 0, 2048, 2048);
-          // 1. Soft outer golden/white glow aura
           ctx.save();
           ctx.beginPath();
           activePolys.forEach(poly => poly.forEach(ring => {{
@@ -334,7 +470,6 @@ def _build_globe_js(sc: dict, sid: str, is_first: bool) -> str:
           ctx.stroke();
           ctx.restore();
 
-          // 2. Clip inside real country borders (mainland + islands) and draw national flag or gold glow
           ctx.save();
           ctx.beginPath();
           activePolys.forEach(poly => poly.forEach(ring => {{
@@ -363,7 +498,6 @@ def _build_globe_js(sc: dict, sid: str, is_first: bool) -> str:
           }}
           ctx.restore();
 
-          // 3. Crisp top country outline border
           ctx.save();
           ctx.beginPath();
           activePolys.forEach(poly => poly.forEach(ring => {{
@@ -379,7 +513,6 @@ def _build_globe_js(sc: dict, sid: str, is_first: bool) -> str:
           ctx.stroke();
           ctx.restore();
 
-          // Tiny-island beacon fallback (e.g., Tuvalu TV) so microstates glow unmistakably
           if ((maxLon - minLon) < 3.0 && (maxLat - minLat) < 3.0) {{
             const [cxp, cyp] = toPx(cData.cx, cData.cy);
             ctx.strokeStyle = "#fde047";
@@ -402,7 +535,6 @@ def _build_globe_js(sc: dict, sid: str, is_first: bool) -> str:
         globeGroup.add(patchMesh);
       }}
 
-      // Glowing 3D flight arcs converging onto target hub (when show_arcs is true)
       const targetLat = cData ? cData.cy : 46.7;
       const targetLon = cData ? cData.cx : 2.55;
       const flightPlanes = [];
@@ -411,12 +543,11 @@ def _build_globe_js(sc: dict, sid: str, is_first: bool) -> str:
           [40.7, -74.0], [-23.5, -46.6], [19.4, -99.1], [35.7, 139.7],
           [-33.8, 151.2], [25.2, 55.3], [-1.3, 36.8], [41.9, 12.5]
         ];
-        const arcMat = new THREE.MeshBasicMaterial({{ color: 0xbae6fd, transparent: true, opacity: 0.85 }});
-        const planeGeo = new THREE.ConeGeometry(0.045, 0.14, 4);
-        const planeMat = new THREE.MeshBasicMaterial({{ color: 0xffffff }});
+        const arcCoreMat = new THREE.MeshBasicMaterial({{ color: 0xe0f2fe, transparent: true, opacity: 0.9 }});
+        const arcGlowMat = new THREE.MeshBasicMaterial({{ color: 0x38bdf8, transparent: true, opacity: 0.25 }});
         const hubPt = latLonToVec3(targetLat, targetLon, R * 1.015);
         if ("{comp}" === "atlas_globe_arcs") {{
-          const hubBeacon = new THREE.Mesh(new THREE.RingGeometry(0.06, 0.11, 28), new THREE.MeshBasicMaterial({{ color: 0xfde047, side: THREE.DoubleSide }}));
+          const hubBeacon = new THREE.Mesh(new THREE.RingGeometry(0.055, 0.10, 32), new THREE.MeshBasicMaterial({{ color: 0xfde047, side: THREE.DoubleSide }}));
           hubBeacon.position.copy(hubPt);
           hubBeacon.lookAt(hubPt.clone().multiplyScalar(2));
           globeGroup.add(hubBeacon);
@@ -427,51 +558,54 @@ def _build_globe_js(sc: dict, sid: str, is_first: bool) -> str:
           const p0 = latLonToVec3(olat, olon, R * 1.012);
           const mid = p0.clone().add(hubPt).multiplyScalar(0.5);
           const arcDist = p0.distanceTo(hubPt);
-          mid.normalize().multiplyScalar(R + 0.25 + arcDist * 0.22);
+          mid.normalize().multiplyScalar(R + 0.22 + arcDist * 0.20);
           const curve = new THREE.QuadraticBezierCurve3(p0, mid, hubPt);
-          const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 36, 0.011, 6, false), arcMat);
-          globeGroup.add(tube);
-          const pl = new THREE.Mesh(planeGeo, planeMat);
+          globeGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.0055, 6, false), arcCoreMat));
+          globeGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.015, 6, false), arcGlowMat));
+          const pl = createJetMesh();
           globeGroup.add(pl);
           flightPlanes.push({{ curve, pl, off: idx * 0.12 }});
         }});
       }}
 
-      // Camera flight: rapidly arrive over target country by u=0.45, then gentle hero zoom!
-      const startLat = pData ? pData.cy : (targetLat + 12);
-      const startLon = pData ? pData.cx : (targetLon - 34);
-      const dStart = "{zoom_level}" === "far" ? 7.6 : 6.6;
-      const dEnd = "{zoom_level}" === "far" ? 6.1 : ("{zoom_level}" === "wide" ? 5.3 : 4.55);
+      // Fast 0.55s lock-on onto the target country so camera is ALWAYS synced with narration!
+      const startLat = targetLat + ("{zoom_level}" === "far" ? 8 : 4.5);
+      const startLon = targetLon - ("{zoom_level}" === "far" ? 28 : 13.0);
+      const dStart = "{zoom_level}" === "far" ? 7.4 : 5.35;
+      const dEnd = "{zoom_level}" === "far" ? 5.95 : ("{zoom_level}" === "wide" ? 4.95 : 4.30);
 
       const glState = {{ t: 0 }};
       const renderFrame = (t) => {{
         const u = Math.min(1, Math.max(0, t / Math.max(0.1, dur)));
-        const uFly = Math.min(1, u / 0.45);
+        const flyDur = "{zoom_level}" === "far" ? dur : Math.min(0.60, dur * 0.25);
+        const uFly = Math.min(1, t / Math.max(0.1, flyDur));
         const ease = 1 - Math.pow(1 - uFly, 3);
         const curLat = startLat + (targetLat - startLat) * ease;
         let dLon = targetLon - startLon;
         while (dLon > 180) dLon -= 360;
         while (dLon < -180) dLon += 360;
         const curLon = startLon + dLon * ease;
-        const dist = dStart + (dEnd - dStart) * Math.min(1, u * 1.15);
+        const dist = dStart + (dEnd - dStart) * u;
 
         const dir = latLonToVec3(curLat - 1.5, curLon, 1).normalize();
         camera.position.copy(dir.clone().multiplyScalar(dist));
         camera.lookAt(0, -0.05, 0);
 
-        // Keep sun lighting illuminating the camera-facing hemisphere gracefully
         sun.position.copy(dir.clone().multiplyScalar(8).add(new THREE.Vector3(2, 4, 2)));
         rim.position.copy(dir.clone().multiplyScalar(-5).add(new THREE.Vector3(-3, 2, 0)));
 
         if (patchMesh) {{
-          patchMesh.material.opacity = Math.min(1, u * 3.5 + 0.45);
+          patchMesh.material.opacity = Math.min(1, u * 4.5 + 0.65);
         }}
         flightPlanes.forEach(fp => {{
           const p = (u * 1.45 + fp.off) % 1;
           const pos = fp.curve.getPointAt(p);
-          const tan = fp.curve.getTangentAt(p);
+          const tan = fp.curve.getTangentAt(p).normalize();
+          const upN = pos.clone().normalize();
+          const right = new THREE.Vector3().crossVectors(tan, upN).normalize();
+          const mat4 = new THREE.Matrix4().makeBasis(right, tan, upN);
           fp.pl.position.copy(pos);
-          fp.pl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tan.normalize());
+          fp.pl.quaternion.setFromRotationMatrix(mat4);
         }});
 
         renderer.render(scene, camera);
@@ -491,17 +625,21 @@ def _build_globe_js(sc: dict, sid: str, is_first: bool) -> str:
 
 
 def _build_bars_3d_js(sc: dict, sid: str) -> str:
-    """Isometric 3D comparison bars with real national flags and bold outlined numbers."""
+    """Isometric 3D comparison bars animated via SVG clipPath (never squashes flags!)."""
     bars = (sc.get("bars") or [])[:3]
     if not bars:
         bars = [
-            {"country_iso": "US", "label": "EE.UU.", "value": 37.9, "color": "#38bdf8"},
-            {"country_iso": "FR", "label": "FRANCIA", "value": 57, "color": "#fbbf24"},
+            {"country_iso": "US", "label": "EE.UU.", "value": 68.3, "display": "68.3 M", "color": "#38bdf8"},
+            {"country_iso": "FR", "label": "FRANCIA", "value": 102, "display": "102 M", "color": "#fbbf24"},
         ]
-    max_v = max(0.001, max(float(b.get("value", 1)) for b in bars))
+    vals = [max(0.001, float(b.get("value", 1))) for b in bars]
+    max_v = max(vals)
+    min_v = min(vals)
+    use_power = (max_v / max(0.001, min_v)) > 15.0
+
     n = len(bars)
-    bw = 195 if n == 2 else 155
-    gap = 75 if n == 2 else 45
+    bw = 210 if n == 2 else 170
+    gap = 85 if n == 2 else 55
     total_w = n * bw + (n - 1) * gap
     x0 = (1080 - total_w) / 2
     base_y = 1480
@@ -509,365 +647,83 @@ def _build_bars_3d_js(sc: dict, sid: str) -> str:
 
     lines = [
         f'  const rand = mulberry32({850 + n});',
-        f'  for (let i = 0; i < 60; i++) {{ el("circle", {{ cx: rand()*1080, cy: rand()*1650, r: 1.5+rand()*2.5, fill: "#e2e8f0", opacity: (0.3+rand()*0.5).toFixed(2) }}, worldG); }}',
-        f'  el("ellipse", {{ cx: 540, cy: {base_y + 20}, rx: 380, ry: 42, fill: "#020617", opacity: "0.75", filter: "url(#soft_glow)" }}, worldG);',
+        f'  const defs = svg.querySelector("defs");',
+        f'  for (let i = 0; i < 65; i++) {{ el("circle", {{ cx: rand()*1080, cy: rand()*1680, r: 1.5+rand()*2.5, fill: "#e2e8f0", opacity: (0.3+rand()*0.5).toFixed(2) }}, worldG); }}',
+        f'  el("ellipse", {{ cx: 540, cy: {base_y + 22}, rx: 410, ry: 44, fill: "#020617", opacity: "0.78", filter: "url(#soft_glow)" }}, worldG);',
     ]
     for bi, b in enumerate(bars):
         val = float(b.get("value", 1))
         val_txt = str(b.get("display") or (int(val) if val.is_integer() else round(val, 1)))
-        col = str(b.get("color") or ("#38bdf8" if bi == 0 else "#fbbf24"))
-        dark = "#0284c7" if col == "#38bdf8" else ("#b45309" if col == "#fbbf24" else "#1e293b")
-        top_c = "#7dd3fc" if col == "#38bdf8" else ("#fde047" if col == "#fbbf24" else col)
+        col = str(b.get("color") or ("#38bdf8" if bi == 0 else ("#fbbf24" if bi == 1 else "#34d399")))
+        dark = "#0284c7" if col == "#38bdf8" else ("#b45309" if col == "#fbbf24" else "#047857")
+        top_c = "#7dd3fc" if col == "#38bdf8" else ("#fde047" if col == "#fbbf24" else "#6ee7b7")
         bx = x0 + bi * (bw + gap)
-        bh = max(140, round((val / max_v) * max_h))
+        ratio = (val / max_v) ** 0.34 if use_power else (val / max_v)
+        bh = max(135, round(ratio * max_h))
         by = base_y - bh
         biso = str(b.get("country_iso") or "").upper().strip()
         lbl = str(b.get("label") or biso).upper()[:12]
-        delay = bi * 0.28
+        delay = bi * 0.18
 
         lines.append(f"""
-  const barG_{bi} = el("g", {{ id: "{sid}-bar-{bi}" }}, worldG);
-  // 3D front face, right perspective bevel & top bevel
+  const bClip_{bi} = el("clipPath", {{ id: "{sid}-bc-{bi}" }}, defs);
+  const bClipRect_{bi} = el("rect", {{ x: {bx - 20}, y: {base_y}, width: {bw + 70}, height: 0 }}, bClip_{bi});
+  const barG_{bi} = el("g", {{ "clip-path": "url(#{sid}-bc-{bi})" }}, worldG);
   el("rect", {{ x: {bx}, y: {by}, width: {bw}, height: {bh}, fill: "{col}", rx: 4 }}, barG_{bi});
   el("polygon", {{ points: "{bx + bw},{by} {bx + bw + 32},{by - 18} {bx + bw + 32},{base_y - 18} {bx + bw},{base_y}", fill: "{dark}" }}, barG_{bi});
   el("polygon", {{ points: "{bx},{by} {bx + 32},{by - 18} {bx + bw + 32},{by - 18} {bx + bw},{by}", fill: "{top_c}" }}, barG_{bi});
-  // Value label floating above 3D bar
-  const vt_{bi} = el("text", {{ x: {bx + bw / 2 + 12}, y: {by - 48}, "text-anchor": "middle", fill: "{top_c}", stroke: "#020617", "stroke-width": 10, "paint-order": "stroke", "font-size": 76, "font-weight": 900, "data-layout-allow-safe-zone": "" }}, barG_{bi});
-  vt_{bi}.textContent = {json.dumps(val_txt)};
-  // Country label below
-  const bl_{bi} = el("text", {{ x: {bx + bw / 2}, y: {base_y + 62}, "text-anchor": "middle", fill: "#e2e8f0", "font-size": 32, "font-weight": 800, "data-layout-allow-safe-zone": "" }}, worldG);
+  const bl_{bi} = el("text", {{ x: {bx + bw / 2}, y: {base_y + 64}, "text-anchor": "middle", fill: "#ffffff", "font-size": 34, "font-weight": 900, "data-layout-allow-safe-zone": "" }}, worldG);
   bl_{bi}.textContent = {json.dumps(lbl)};
-  tl.fromTo(barG_{bi}, {{ scaleY: 0.08, opacity: 0.2, svgOrigin: "{bx + bw / 2} {base_y}" }}, {{ scaleY: 1, opacity: 1, duration: 0.95, ease: "power3.out" }}, {delay});
+  const vt_{bi} = el("text", {{ x: {bx + bw / 2 + 10}, y: {by - 44}, "text-anchor": "middle", fill: "{top_c}", stroke: "#020617", "stroke-width": 10, "paint-order": "stroke", "font-size": 66, "font-weight": 900, opacity: "0", "data-layout-allow-safe-zone": "" }}, worldG);
+  vt_{bi}.textContent = {json.dumps(val_txt)};
+  tl.fromTo(bClipRect_{bi}, {{ attr: {{ y: {base_y}, height: 0 }} }}, {{ attr: {{ y: {by - 28}, height: {bh + 36} }}, duration: 0.65, ease: "power3.out" }}, {delay});
+  tl.fromTo(vt_{bi}, {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }}, {delay + 0.35});
 """)
         if biso:
+            fw = bw - 48
+            fh = round(fw * 0.68)
+            fy = round(by + max(18, (bh - fh) * 0.45))
             lines.append(f"""
-  const bf_{bi} = el("image", {{ href: "assets/flags/{biso}.svg", x: {bx + 24}, y: {by + bh * 0.38}, width: {bw - 48}, height: {(bw - 48) * 0.68}, preserveAspectRatio: "xMidYMid slice" }}, barG_{bi});
-  el("rect", {{ x: {bx + 24}, y: {by + bh * 0.38}, width: {bw - 48}, height: {(bw - 48) * 0.68}, fill: "none", stroke: "rgba(255,255,255,0.65)", "stroke-width": 3 }}, barG_{bi});
+  el("image", {{ href: "assets/flags/{biso}.svg", x: {bx + 24}, y: {fy}, width: {fw}, height: {fh}, preserveAspectRatio: "xMidYMid slice" }}, barG_{bi});
+  el("rect", {{ x: {bx + 24}, y: {fy}, width: {fw}, height: {fh}, fill: "none", stroke: "rgba(255,255,255,0.75)", "stroke-width": 3 }}, barG_{bi});
 """)
     return "\n".join(lines)
 
 
 def _build_landmark_scene_js(sc: dict, sid: str, accent: str) -> str:
-    """Renders detailed unmistakable country landmarks + optional real country flag crest."""
-    lm = str(sc.get("landmark") or "custom_landmark").strip().lower()
-    iso = str(sc.get("country_iso") or "").upper().strip()
+    """Animates real HD landmark photography with continuous Ken Burns zoom/pan + flag crest."""
+    seed = 510 + (abs(hash(sid)) % 900)
     custom_svg = sanitize_svg_fragment(str(sc.get("custom_svg") or ""))
-    seed = 510 + (abs(hash(sid + lm)) % 900)
+    has_photo = bool(sc.get("_lm_photo"))
+    dx = -34 if (seed % 2 == 0) else 34
 
-    body = ""
-    if lm == "eiffel_paris":
-        body = """
-  // Paris sunset sky + Eiffel Tower steel X-lattice + Haussmann buildings + trees
-  const sky = el("linearGradient", { id: "lm_sky", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, defs);
-  el("stop", { offset: "0%", "stop-color": "#1e3a8a" }, sky);
-  el("stop", { offset: "55%", "stop-color": "#7c5295" }, sky);
-  el("stop", { offset: "88%", "stop-color": "#f4978e" }, sky);
-  el("stop", { offset: "100%", "stop-color": "#fde68a" }, sky);
-  el("rect", { x: -120, y: -120, width: 1320, height: 1750, fill: "url(#lm_sky)" }, worldG);
-  el("circle", { cx: 140, cy: 1340, r: 240, fill: "#fef3c7", opacity: "0.55", filter: "url(#soft_glow)" }, worldG);
-  el("rect", { x: -120, y: 1510, width: 1320, height: 520, fill: "#80b955" }, worldG);
-  // Haussmann apartments in background
-  [[40,1410,160,110],[220,1430,140,90],[730,1415,150,105],[900,1395,160,125]].forEach(([bx,by,bw,bh]) => {
-    el("rect", { x: bx, y: by, width: bw, height: bh, fill: "#e2e8f0" }, worldG);
-    el("polygon", { points: `${bx-6},${by} ${bx+bw+6},${by} ${bx+bw-12},${by-28} ${bx+12},${by-28}`, fill: "#475569" }, worldG);
-    for (let r = 0; r < 3; r++) el("rect", { x: bx+14, y: by+16+r*26, width: bw-28, height: 10, fill: "#334155", opacity: "0.6" }, worldG);
-  });
-  // Detailed Eiffel Tower steel structure (540 center)
-  const tw = el("g", { id: "lm-eiffel" }, worldG);
-  // Outer sweeping legs + spire
-  el("path", { d: "M536,360 L544,360 L546,455 L562,462 L568,785 L622,1085 L775,1525 L710,1525 L595,1160 L540,1160 L485,1160 L370,1525 L305,1525 L458,1085 L512,785 L518,462 L534,455 Z", fill: "none", stroke: "#8f6b47", "stroke-width": 14, "stroke-linejoin": "round" }, tw);
-  // Inner arch legs
-  el("path", { d: "M370,1525 Q540,1235 710,1525", fill: "none", stroke: "#735334", "stroke-width": 18 }, tw);
-  // Programmatic X-lattice truss bracing across all 3 tiers!
-  for (let y = 520; y < 1490; y += 52) {
-    const t = (y - 520) / 970;
-    const hw = 24 + Math.pow(t, 1.55) * 185;
-    el("line", { x1: 540 - hw, y1: y, x2: 540 + hw, y2: y + 48, stroke: "#8f6b47", "stroke-width": 4.2, opacity: "0.88" }, tw);
-    el("line", { x1: 540 + hw, y1: y, x2: 540 - hw, y2: y + 48, stroke: "#8f6b47", "stroke-width": 4.2, opacity: "0.88" }, tw);
-  }
-  // 3 observation decks
-  el("rect", { x: 422, y: 1230, width: 236, height: 26, rx: 4, fill: "#a47e56" }, tw);
-  el("rect", { x: 472, y: 985, width: 136, height: 22, rx: 4, fill: "#a47e56" }, tw);
-  el("rect", { x: 512, y: 550, width: 56, height: 18, rx: 4, fill: "#a47e56" }, tw);
-  // Park trees flanking foreground
-  [60, 145, 225, 855, 935, 1020].forEach((tx, idx) => {
-    el("rect", { x: tx-7, y: 1470, width: 14, height: 65, fill: "#5c3317" }, worldG);
-    el("circle", { cx: tx, cy: 1445, r: 42 + (idx % 2)*10, fill: "#16a34a" }, worldG);
-    el("circle", { cx: tx-12, cy: 1432, r: 24, fill: "#4ade80", opacity: "0.55" }, worldG);
-  });
-  tl.fromTo(tw, { y: 40, scale: 0.96, svgOrigin: "540 1520" }, { y: 0, scale: 1.03, duration: dur, ease: "sine.inOut" }, 0);
+    if has_photo:
+        kb_js = f"""
+  const lmImg = document.getElementById("{sid}-lm-photo");
+  if (lmImg) {{
+    tl.fromTo(lmImg, {{ scale: 1.02, x: 0, y: 0 }}, {{ scale: 1.13, x: {dx}, y: -26, duration: dur, ease: "none" }}, 0);
+  }}
+  const lCrest = document.getElementById("{sid}-lcrest");
+  if (lCrest) {{
+    tl.fromTo(lCrest, {{ y: 26, opacity: 0, scale: 0.94 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.42, ease: "back.out(1.5)" }}, 0.18);
+  }}
 """
-    elif lm == "arc_crowd_paris":
-        body = """
-  // Champs-Élysées perspective boulevard + Arc de Triomphe + animated tourist crowd
-  const sky = el("linearGradient", { id: "lm_arc", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, defs);
-  el("stop", { offset: "0%", "stop-color": "#1e295b" }, sky);
-  el("stop", { offset: "55%", "stop-color": "#8b6f8e" }, sky);
-  el("stop", { offset: "100%", "stop-color": "#f6bd98" }, sky);
-  el("rect", { x: -120, y: -120, width: 1320, height: 1200, fill: "url(#lm_arc)" }, worldG);
-  el("circle", { cx: 740, cy: 640, r: 85, fill: "#fef3c7", opacity: "0.7", filter: "url(#soft_glow)" }, worldG);
-  el("rect", { x: -120, y: 1020, width: 1320, height: 1020, fill: "#64697d" }, worldG);
-  // Perspective avenue buildings left & right
-  el("polygon", { points: "-40,260 280,580 280,1040 -40,1260", fill: "#3e4663" }, worldG);
-  el("polygon", { points: "1120,260 800,580 800,1040 1120,1260", fill: "#3e4663" }, worldG);
-  // Arc de Triomphe center landmark
-  const arc = el("g", {}, worldG);
-  el("rect", { x: 355, y: 690, width: 370, height: 350, fill: "#d6cab8", stroke: "#b8aa96", "stroke-width": 4 }, arc);
-  el("rect", { x: 342, y: 675, width: 396, height: 34, fill: "#e7decb" }, arc);
-  el("path", { d: "M465,1040 L465,875 A75,75 0 0,1 615,875 L615,1040 Z", fill: "#948aa8" }, arc);
-  // Avenue trees
-  for (let i = 0; i < 6; i++) {
-    const t = i / 5;
-    const lx = 330 - t * 290, rx = 750 + t * 290, ty = 980 + t * 140, rr = 22 + t * 38;
-    el("circle", { cx: lx, cy: ty, r: rr, fill: "#2e8b3c" }, worldG);
-    el("circle", { cx: rx, cy: ty, r: rr, fill: "#2e8b3c" }, worldG);
-  }
-  // Yellow dashed road center + animated tourist crowd with suitcases
-  for (let k = 0; k < 5; k++) el("rect", { x: 528, y: 1120 + k * 150, width: 24, height: 85, fill: "#facc15" }, worldG);
-  const packCols = ["#38bdf8","#ef4444","#eab308","#22c55e","#a855f7","#f97316"];
-  for (let p = 0; p < 55; p++) {
-    const row = p / 55;
-    const py = 1050 + row * 790;
-    const spread = 140 + row * 410;
-    const px = 540 + (rand() - 0.5) * 2 * spread;
-    const scP = 0.25 + row * 0.95;
-    const pg = el("g", { transform: `translate(${px},${py}) scale(${scP})` }, worldG);
-    el("circle", { cx: 0, cy: -52, r: 16, fill: "#1e1b24" }, pg);
-    el("rect", { x: -16, y: -32, width: 32, height: 48, rx: 10, fill: packCols[p % 6] }, pg);
-    el("rect", { x: 18, y: -12, width: 16, height: 28, rx: 4, fill: packCols[(p + 2) % 6] }, pg);
-    tl.fromTo(pg, { y: 18 }, { y: -18, duration: 1.4, yoyo: true, repeat: 2, ease: "sine.inOut" }, (p % 5) * 0.15);
-  }
-"""
-    elif lm == "cappadocia_balloons":
-        body = """
-  // Cappadocia sunrise + fairy chimney rock cones + 22 colorful rising hot air balloons!
-  const sky = el("linearGradient", { id: "lm_cap", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, defs);
-  el("stop", { offset: "0%", "stop-color": "#1e3a8a" }, sky);
-  el("stop", { offset: "48%", "stop-color": "#9333ea" }, sky);
-  el("stop", { offset: "85%", "stop-color": "#fb923c" }, sky);
-  el("stop", { offset: "100%", "stop-color": "#fde68a" }, sky);
-  el("rect", { x: -120, y: -120, width: 1320, height: 1400, fill: "url(#lm_cap)" }, worldG);
-  el("circle", { cx: 540, cy: 1040, r: 220, fill: "#fef3c7", opacity: "0.75", filter: "url(#soft_glow)" }, worldG);
-  el("rect", { x: -120, y: 1060, width: 1320, height: 980, fill: "#b08968" }, worldG);
-  // Distant rock pillars
-  for (let i = 0; i < 12; i++) {
-    const rx = 50 + i * 92, rh = 140 + (i % 4) * 55, ry = 1090;
-    el("polygon", { points: `${rx-28},${ry} ${rx+28},${ry} ${rx+16},${ry-rh} ${rx-16},${ry-rh}`, fill: "#7f6a56" }, worldG);
-    el("polygon", { points: `${rx-22},${ry-rh} ${rx+22},${ry-rh} ${rx},${ry-rh-26}`, fill: "#4a3728" }, worldG);
-  }
-  // Rising colorful hot-air balloons
-  const bCols = [["#ef4444","#fde047"],["#3b82f6","#ffffff"],["#22c55e","#f8fafc"],["#a855f7","#fb923c"]];
-  for (let b = 0; b < 20; b++) {
-    const bx = 90 + rand() * 900, by = 680 + rand() * 680, br = 22 + (b % 4) * 14;
-    const [c1, c2] = bCols[b % 4];
-    const bg = el("g", {}, worldG);
-    el("circle", { cx: bx, cy: by, r: br, fill: c1 }, bg);
-    el("ellipse", { cx: bx, cy: by, rx: br * 0.45, ry: br, fill: c2 }, bg);
-    el("rect", { x: bx - br * 0.18, y: by + br + 5, width: br * 0.36, height: br * 0.28, fill: "#451a03" }, bg);
-    tl.fromTo(bg, { y: 40 }, { y: -65 - (b % 3) * 30, duration: dur, ease: "sine.inOut" }, 0);
-  }
-  // Foreground towering fairy chimneys framing sides
-  el("polygon", { points: "-40,1880 260,1880 140,860 15,860", fill: "#6e5c4a" }, worldG);
-  el("polygon", { points: "-5,865 165,865 75,770", fill: "#3e2723" }, worldG);
-  el("polygon", { points: "820,1880 1120,1880 1055,890 935,890", fill: "#6e5c4a" }, worldG);
-  el("polygon", { points: "915,895 1080,895 995,795", fill: "#3e2723" }, worldG);
-"""
-    elif lm == "fuji_sakura":
-        body = """
-  // Mount Fuji + crimson Torii gate + drifting sakura cherry blossoms
-  const sky = el("linearGradient", { id: "lm_fj", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, defs);
-  el("stop", { offset: "0%", "stop-color": "#1e3a5f" }, sky);
-  el("stop", { offset: "58%", "stop-color": "#f472b6" }, sky);
-  el("stop", { offset: "100%", "stop-color": "#fde68a" }, sky);
-  el("rect", { x: -120, y: -120, width: 1320, height: 1450, fill: "url(#lm_fj)" }, worldG);
-  el("circle", { cx: 540, cy: 840, r: 175, fill: "#ef4444", opacity: "0.88" }, worldG);
-  // Mount Fuji silhouette + white snow cap
-  el("polygon", { points: "40,1260 440,720 640,720 1040,1260", fill: "#1e293b" }, worldG);
-  el("polygon", { points: "440,720 640,720 715,820 640,795 570,835 510,795 445,830 375,808", fill: "#f8fafc" }, worldG);
-  // Lake + reflection + foreground bank
-  el("rect", { x: -120, y: 1260, width: 1320, height: 760, fill: "#1e3a5f" }, worldG);
-  // Crimson Torii gate on foreground shore
-  const tor = el("g", {}, worldG);
-  el("rect", { x: 380, y: 1120, width: 28, height: 390, fill: "#dc2626" }, tor);
-  el("rect", { x: 672, y: 1120, width: 28, height: 390, fill: "#dc2626" }, tor);
-  el("path", { d: "M305,1100 Q540,1135 775,1100 L760,1138 Q540,1168 320,1138 Z", fill: "#991b1b" }, tor);
-  el("rect", { x: 350, y: 1205, width: 380, height: 22, fill: "#dc2626" }, tor);
-  // Drifting pink sakura petals
-  for (let i = 0; i < 36; i++) {
-    const px = rand() * 1080, py = 320 + rand() * 1100;
-    const pt = el("ellipse", { cx: px, cy: py, rx: 12, ry: 7, fill: "#fbcfe8", opacity: "0.88" }, worldG);
-    tl.fromTo(pt, { x: -40, y: -30, rotation: 0 }, { x: 75, y: 95, rotation: 160, duration: dur, ease: "none" }, (i % 5) * 0.15);
-  }
-"""
-    elif lm == "cancun_beach_pyramid":
-        body = """
-  // Caribbean turquoise coastline spit + Mayan stepped Chichen Itza pyramid + coconut palms
-  const sky = el("linearGradient", { id: "lm_mx", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, defs);
-  el("stop", { offset: "0%", "stop-color": "#1d4ed8" }, sky);
-  el("stop", { offset: "100%", "stop-color": "#7dd3fc" }, sky);
-  el("rect", { x: -120, y: -120, width: 1320, height: 850, fill: "url(#lm_mx)" }, worldG);
-  el("rect", { x: -120, y: 720, width: 1320, height: 1320, fill: "#0284c7" }, worldG);
-  // Curved turquoise reef + sandy beach peninsula
-  el("path", { d: "M120,1960 Q280,1280 560,960 Q790,780 940,730 L1060,730 Q920,860 770,1120 Q620,1450 560,1960 Z", fill: "#2dd4bf" }, worldG);
-  el("path", { d: "M190,1960 Q330,1310 580,995 Q790,810 925,745 L1005,745 Q875,880 735,1140 Q595,1470 510,1960 Z", fill: "#fef08a" }, worldG);
-  el("path", { d: "M240,1960 Q365,1345 595,1030 Q790,840 915,760 L965,760 Q845,895 705,1155 Q575,1485 465,1960 Z", fill: "#65a30d" }, worldG);
-  // Mayan stepped pyramid (Chichen Itza)
-  const pyr = el("g", {}, worldG);
-  for (let st = 0; st < 7; st++) {
-    const w = 440 - st * 48, h = 44, x = 540 - w / 2, y = 1360 - st * h;
-    el("rect", { x, y, width: w, height: h, fill: st % 2 === 0 ? "#d6cbb8" : "#c2b59b", stroke: "#78716c", "stroke-width": 2 }, pyr);
-  }
-  el("rect", { x: 485, y: 1005, width: 110, height: 52, fill: "#b8aa90" }, pyr);
-  el("rect", { x: 520, y: 1022, width: 40, height: 35, fill: "#292524" }, pyr);
-  // Center staircase
-  el("polygon", { points: "495,1055 585,1055 625,1404 455,1404", fill: "#e7e0cf", stroke: "#78716c", "stroke-width": 2 }, pyr);
-  // Palm trees & tourists
-  [260, 320, 740, 810].forEach(px => {
-    el("path", { d: `M${px},1560 Q${px+12},1440 ${px},1350`, fill: "none", stroke: "#78350f", "stroke-width": 16 }, worldG);
-    [-40,-18,18,40].forEach(ang => el("ellipse", { cx: px+ang, cy: 1345, rx: 42, ry: 12, transform: `rotate(${ang*0.7} ${px} 1345)`, fill: "#16a34a" }, worldG));
-  });
-  tl.fromTo(pyr, { y: 20, scale: 0.96, svgOrigin: "540 1350" }, { y: 0, scale: 1.03, duration: dur, ease: "sine.inOut" }, 0);
-"""
-    elif lm == "colosseum_rome":
-        body = """
-  // Roman Colosseum curved arches at golden hour
-  const sky = el("linearGradient", { id: "lm_rm", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, defs);
-  el("stop", { offset: "0%", "stop-color": "#1e3a8a" }, sky);
-  el("stop", { offset: "65%", "stop-color": "#f59e0b" }, sky);
-  el("stop", { offset: "100%", "stop-color": "#fef3c7" }, sky);
-  el("rect", { x: -120, y: -120, width: 1320, height: 1500, fill: "url(#lm_rm)" }, worldG);
-  el("rect", { x: -120, y: 1340, width: 1320, height: 700, fill: "#365314" }, worldG);
-  const col = el("g", {}, worldG);
-  el("path", { d: "M160,1360 L160,840 Q320,760 540,780 L540,870 Q760,880 920,960 L920,1360 Z", fill: "#d6b88d", stroke: "#785a38", "stroke-width": 4 }, col);
-  // 3 tiers of glowing Roman arches
-  for (let row = 0; row < 3; row++) {
-    const ry = 885 + row * 145;
-    for (let c = 0; c < 9; c++) {
-      const cx = 205 + c * 82;
-      if (row === 0 && c > 4) continue;
-      el("path", { d: `M${cx},${ry+110} L${cx},${ry+42} A26,26 0 0,1 ${cx+52},${ry+42} L${cx+52},${ry+110} Z`, fill: "#451a03", opacity: "0.78" }, col);
-    }
-  }
-  tl.fromTo(col, { scale: 0.96, svgOrigin: "540 1320" }, { scale: 1.03, duration: dur, ease: "sine.inOut" }, 0);
-"""
-    elif lm == "great_wall_china":
-        body = """
-  // Great Wall of China winding across misty mountain ridges
-  const sky = el("linearGradient", { id: "lm_gw", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, defs);
-  el("stop", { offset: "0%", "stop-color": "#0f172a" }, sky);
-  el("stop", { offset: "60%", "stop-color": "#b45309" }, sky);
-  el("stop", { offset: "100%", "stop-color": "#fde68a" }, sky);
-  el("rect", { x: -120, y: -120, width: 1320, height: 2160, fill: "url(#lm_gw)" }, worldG);
-  el("circle", { cx: 760, cy: 620, r: 165, fill: "#fef3c7", opacity: "0.75", filter: "url(#soft_glow)" }, worldG);
-  el("path", { d: "M-80,1260 L260,820 L620,1080 L940,780 L1180,1180 L1180,2020 L-80,2020 Z", fill: "#1e3a2f" }, worldG);
-  el("path", { d: "M-80,1480 Q320,1080 620,1260 T1180,1160 L1180,2020 L-80,2020 Z", fill: "#14532d" }, worldG);
-  // Winding stone Great Wall with watchtowers
-  const wallD = "M-40,1420 Q240,1260 440,1120 Q620,990 790,940 Q940,895 1120,860";
-  el("path", { d: wallD, fill: "none", stroke: "#57534e", "stroke-width": 52, "stroke-linecap": "round" }, worldG);
-  el("path", { d: wallD, fill: "none", stroke: "#d6d3d1", "stroke-width": 26, "stroke-dasharray": "18 10" }, worldG);
-  [[240,1260],[570,1030],[920,900]].forEach(([wx, wy]) => {
-    el("rect", { x: wx-42, y: wy-75, width: 84, height: 85, fill: "#a8a29e", stroke: "#44403c", "stroke-width": 4 }, worldG);
-    el("polygon", { points: `${wx-52},${wy-75} ${wx+52},${wy-75} ${wx},${wy-108}`, fill: "#57534e" }, worldG);
-  });
-"""
-    elif lm == "statue_liberty_ny":
-        body = """
-  // NY Manhattan twilight skyline + Statue of Liberty holding glowing torch
-  const sky = el("linearGradient", { id: "lm_ny", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, defs);
-  el("stop", { offset: "0%", "stop-color": "#09152e" }, sky);
-  el("stop", { offset: "65%", "stop-color": "#1d4ed8" }, sky);
-  el("stop", { offset: "100%", "stop-color": "#7dd3fc" }, sky);
-  el("rect", { x: -120, y: -120, width: 1320, height: 1520, fill: "url(#lm_ny)" }, worldG);
-  el("rect", { x: -120, y: 1360, width: 1320, height: 680, fill: "#0f2c59" }, worldG);
-  [[60,960,110,410],[185,840,95,530],[295,1020,120,350],[720,900,115,470],[855,780,105,590],[975,980,100,390]].forEach(([x,y,w,h]) => {
-    el("rect", { x, y, width: w, height: h, fill: "#1e293b" }, worldG);
-  });
-  // Statue of Liberty center
-  el("polygon", { points: "440,1420 640,1420 605,1180 475,1180", fill: "#64748b" }, worldG);
-  el("path", { d: "M485,1180 L595,1180 L570,830 L510,830 Z", fill: "#2dd4bf" }, worldG);
-  el("circle", { cx: 540, cy: 790, r: 34, fill: "#2dd4bf" }, worldG);
-  // Upraised torch arm + glowing flame
-  el("line", { x1: 565, y1: 860, x2: 635, y2: 675, stroke: "#2dd4bf", "stroke-width": 26, "stroke-linecap": "round" }, worldG);
-  el("circle", { cx: 640, cy: 645, r: 42, fill: "#fde047", opacity: "0.85", filter: "url(#soft_glow)" }, worldG);
-  el("polygon", { points: "624,660 656,660 640,605", fill: "#fbbf24" }, worldG);
-"""
-    elif lm == "tuvalu_atoll":
-        body = """
-  // Tiny Tuvalu coral atoll ring in vast deep Pacific Ocean
-  el("rect", { x: -120, y: -120, width: 1320, height: 2160, fill: "#0c4a6e" }, worldG);
-  el("path", { d: "M240,980 C240,740 840,740 840,980 C840,1240 240,1240 240,980 Z", fill: "#0284c7", stroke: "#38bdf8", "stroke-width": 28 }, worldG);
-  el("path", { d: "M250,940 C310,770 760,770 820,940", fill: "none", stroke: "#fef08a", "stroke-width": 22, "stroke-linecap": "round" }, worldG);
-  el("path", { d: "M270,940 C330,785 740,785 800,940", fill: "none", stroke: "#22c55e", "stroke-width": 12, "stroke-linecap": "round" }, worldG);
-  const pulse = el("circle", { cx: 540, cy: 960, r: 160, fill: "none", stroke: "#fde047", "stroke-width": 6, opacity: "0.85" }, worldG);
-  tl.fromTo(pulse, { scale: 0.7, opacity: 0.9, svgOrigin: "540 960" }, { scale: 1.85, opacity: 0, duration: 2.0, repeat: 2 }, 0);
-"""
-    else:
-        # sagrada_mediterranean, taj_mahal_india, christ_rio, or custom_landmark
-        body = """
-  const sky = el("linearGradient", { id: "lm_gen", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, defs);
-  el("stop", { offset: "0%", "stop-color": "#0f294a" }, sky);
-  el("stop", { offset: "65%", "stop-color": "#2563eb" }, sky);
-  el("stop", { offset: "100%", "stop-color": "#93c5fd" }, sky);
-  el("rect", { x: -120, y: -120, width: 1320, height: 1450, fill: "url(#lm_gen)" }, worldG);
-  el("rect", { x: -120, y: 1290, width: 1320, height: 750, fill: "#0369a1" }, worldG);
-  el("circle", { cx: 540, cy: 980, r: 240, fill: "#fde047", opacity: "0.28", filter: "url(#soft_glow)" }, worldG);
-"""
-        if lm == "sagrada_mediterranean":
-            body += """
-  // Sagrada Familia towers & sunny Mediterranean coast
-  el("rect", { x: 350, y: 1080, width: 380, height: 260, fill: "#e7d4ba" }, worldG);
-  [[385,680],[465,580],[540,510],[615,580],[695,680]].forEach(([tx,ty]) => {
-    el("polygon", { points: `${tx-26},1100 ${tx+26},1100 ${tx+10},${ty} ${tx-10},${ty}`, fill: "#d6b88d", stroke: "#92400e", "stroke-width": 2 }, worldG);
-    el("circle", { cx: tx, cy: ty-14, r: 14, fill: "#fde047" }, worldG);
-  });
-"""
-        elif lm == "taj_mahal_india":
-            body += """
-  el("rect", { x: 310, y: 1060, width: 460, height: 240, fill: "#f8fafc" }, worldG);
-  el("path", { d: "M420,1060 C420,860 660,860 660,1060 Z", fill: "#ffffff" }, worldG);
-  el("rect", { x: 534, y: 805, width: 12, height: 75, fill: "#fde047" }, worldG);
-  [255, 825].forEach(mx => el("rect", { x: mx-16, y: 890, width: 32, height: 410, fill: "#e2e8f0" }, worldG));
-"""
-        elif lm == "christ_rio":
-            body += """
-  el("polygon", { points: "120,1450 540,940 960,1450", fill: "#14532d" }, worldG);
-  el("rect", { x: 518, y: 690, width: 44, height: 260, fill: "#f8fafc" }, worldG);
-  el("rect", { x: 405, y: 745, width: 270, height: 34, fill: "#f8fafc" }, worldG);
-  el("circle", { cx: 540, cy: 675, r: 24, fill: "#f8fafc" }, worldG);
+        return f"""
+  const rand = mulberry32({seed});
+{kb_js}
 """
 
-    custom_inject = ""
-    if custom_svg:
-        custom_inject = f"""
-  const customWrap = el("g", {{ id: "{sid}-lm-custom" }}, worldG);
-  try {{
-    const tmp = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    tmp.setAttribute("viewBox", "0 0 1080 1920");
-    tmp.innerHTML = {json.dumps(custom_svg)};
-    while (tmp.firstChild) customWrap.appendChild(tmp.firstChild);
-  }} catch (e) {{}}
-"""
-
-    flag_badge = ""
-    if iso:
-        flag_badge = f"""
-  const fCrest = el("g", {{ id: "{sid}-fcrest" }}, worldG);
-  el("rect", {{ x: 465, y: 1560, width: 150, height: 102, rx: 14, fill: "#0f172a", stroke: "#ffffff", "stroke-width": 4 }}, fCrest);
-  el("image", {{ href: "assets/flags/{iso}.svg", x: 470, y: 1565, width: 140, height: 92 }}, fCrest);
-"""
-
+    # Clean fallback atmospheric bokeh if offline
     return f"""
   const rand = mulberry32({seed});
-  const defs = svg.querySelector("defs");
-{body}
-{custom_inject}
-{flag_badge}
-  tl.fromTo(worldG, {{ scale: 1.0, y: 0, svgOrigin: "540 960" }}, {{ scale: 1.05, y: -12, duration: dur, ease: "sine.inOut" }}, 0);
+  const orbs = seedBokeh(svg, rand, "{accent}", 12);
+  addCameraAndBokeh(camIn, worldG, orbs, dur, {"true" if sid == "sc01" else "false"});
+  const lCrest = document.getElementById("{sid}-lcrest");
+  if (lCrest) tl.fromTo(lCrest, {{ y: 26, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.4 }}, 0.18);
 """
 
 
 def build_world_atlas_scene_js(sc: dict, sid: str, is_first: bool, accent: str) -> str:
-    """Dispatches `atlas_globe_arcs`, `atlas_country_focus`, `atlas_bars_3d`, or `atlas_landmark_scene`."""
     comp = str(sc.get("component") or "").strip()
     if comp in ("atlas_globe_arcs", "atlas_country_focus"):
         return _build_globe_js(sc, sid, is_first)

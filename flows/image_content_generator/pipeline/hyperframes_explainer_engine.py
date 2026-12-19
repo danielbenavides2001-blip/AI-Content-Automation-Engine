@@ -636,8 +636,8 @@ PROHIBIDO repetir o parecerse a estos temas recientes:
 TIPOS DE ESCENA DISPONIBLES (`component`):
 1. `"atlas_globe_arcs"`: Globo terráqueo 3D fotorrealista en el espacio con arcos luminosos y aviones convergiendo hacia `country_iso`. Ideal para la apertura (escena 1) y cierre.
 2. `"atlas_country_focus"`: Cámara 3D vuela sobre la Tierra hasta el país `country_iso` (silueta geográfica REAL 50m + bandera real recortada en sus fronteras o `"gold_glow"`), mostrando `rank` ("8", "7"...) + `country_name` + `stat_value` + `stat_unit` (ej: "42.7" / "millones").
-3. `"atlas_landmark_scene"`: Escena ilustrada a pantalla completa del país `country_iso` con monumento identificable (`landmark`) y bandera real al pie.
-   Monumentos disponibles en `landmark`:
+3. `"atlas_landmark_scene"`: Escena a pantalla completa con fotografía HD REAL en movimiento de un monumento o paisaje emblemático del país (`landmark` + `media_query` exacta en inglés para buscar la foto real del lugar) + bandera real al pie.
+   Monumentos base disponibles en `landmark`:
 {landmark_list}
 4. `"atlas_bars_3d"`: Columnas comparativas 3D isométricas con banderas reales y cifras grandes (`bars`: 2 o 3 objetos `{{"country_iso":"US","label":"EE.UU.","value":37.9,"display":"37.9","color":"#38bdf8"}}`).
 
@@ -661,19 +661,21 @@ Devuelve ÚNICAMENTE un JSON válido:
       "zoom_level": "far | wide | country",
       "show_arcs": false,
       "landmark": "Uno de los landmark disponibles si component es atlas_landmark_scene; si no, ''",
+      "media_query": "Solo si component es atlas_landmark_scene: consulta corta y precisa en inglés para la foto real (ej. 'Mount Fuji cherry blossoms Japan', 'Eiffel Tower Paris sunset', 'Colosseum Rome Italy')",
       "bars": [],
       "highlight": ["PALABRA_CLAVE"],
-      "custom_svg": "Solo si landmark es custom_landmark, dibujo SVG <g>...</g> dentro de x=150..930 y=520..1460; si no, ''"
+      "custom_svg": ""
     }}
   ]
 }}
 
-REGLAS ESTRICTAS:
-1. Entre **12 y 16 escenas** (~210 a 265 palabras totales -> duración ideal de **85 a 115 segundos**, perfecta para máxima retención y RPM en Facebook).
-2. Flujo visual cinematográfico obligatorio:
+REGLAS ESTRICTAS DE SINCRONIZACIÓN Y VISUAL:
+1. Entre **14 y 18 escenas** (~220 a 280 palabras totales -> **85 a 115 segundos**).
+2. Regla de oro 1:1 (CERO desfase):
    - Escena 0: `"atlas_globe_arcs"` (intro gancho con aviones viajando al destino principal).
-   - Para cada país principal del ranking/historia: alterna `"atlas_country_focus"` (zoom 3D al país con su silueta/bandera real + puesto `rank` + cifra `stat_value`) seguido de `"atlas_landmark_scene"` (monumento icónico real del país) o `"atlas_bars_3d"` (comparativa de datos).
-   - Cierra con una comparación o regreso épico en `"atlas_globe_arcs"`.
+   - Para los países del ranking: usa `"atlas_country_focus"` cuando la narración presenta el país, su puesto y su cifra (`"En el ocho Japón con cuarenta y dos millones..."`), y `"atlas_landmark_scene"` cuando la narración describe su monumento o atracción (`"Van por sus templos y el Monte Fuji..."`), asegurándote de que la mayoría de países del ranking muestren primero su **silueta real con bandera en el globo 3D** (`atlas_country_focus`).
+   - En `"atlas_bars_3d"`, compara máximo 2 o 3 países con cifras proporcionales claras (ej: EE.UU. 68.3M vs Francia 102M).
+   - Cierra con una escena `"atlas_globe_arcs"` de impacto global.
 3. Números dentro de `narration` escritos EN PALABRAS ("cuarenta y dos coma siete millones", "en el ocho") para locución natural; en `rank`, `stat_value` y `bars.display` sí usa dígitos exactos ("8", "42.7", "102").
 4. `country_iso` DEBE ser un código ISO-2 válido de dos letras (`JP`, `MX`, `CN`, `IT`, `TR`, `US`, `ES`, `FR`, `TV`, `DE`, `GB`, `BR`, etc.).
 5. En `highlight`, pon 1 a 2 palabras exactas en MAYÚSCULAS que aparezcan en `narration` de esa misma escena.
@@ -776,7 +778,7 @@ def synthesize_explainer_audio(scenes: list[dict], work_dir: Path, out_voice_wav
             if ok:
                 break
 
-        pad = 0.16 if idx < len(scenes) - 1 else 0.40
+        pad = 0.08 if idx < len(scenes) - 1 else 0.28
         trim_start = max(0.0, raw_words[0]["start"] - 0.02) if raw_words else 0.0
         trim_end = (raw_words[-1]["end"] + 0.04) if raw_words else None
         atrim = f"atrim=start={trim_start:.3f}:end={trim_end:.3f}," if trim_end else f"atrim=start={trim_start:.3f},"
@@ -798,7 +800,7 @@ def synthesize_explainer_audio(scenes: list[dict], work_dir: Path, out_voice_wav
         if raw_words:
             for rw in raw_words:
                 ws = max(0.0, rw["start"] - trim_start)
-                we = min(dur - 0.03, max(ws + 0.06, rw["end"] - trim_start))
+                we = min(dur - 0.02, max(ws + 0.06, rw["end"] - trim_start))
                 all_words.append({"word": rw["word"], "start": cursor + ws, "end": cursor + we})
         else:
             toks = [t.strip(".,;:!?¿¡") for t in text.split() if t.strip(".,;:!?¿¡")]
@@ -815,7 +817,8 @@ def synthesize_explainer_audio(scenes: list[dict], work_dir: Path, out_voice_wav
     concat_txt.write_text("\n".join(f"file '{w.resolve().as_posix()}'" for w in clean_wavs) + "\n", encoding="utf-8")
     raw_voice = work_dir / "voice_raw.wav"
     subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c:a", "pcm_s16le", str(raw_voice)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    subprocess.run(["ffmpeg", "-y", "-i", str(raw_voice), "-af", "loudnorm=I=-14:TP=-1.5:LRA=8", "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(out_voice_wav)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    # Use sample-exact volume + alimiter instead of 2-pass loudnorm so timestamps never drift across 14+ scenes
+    subprocess.run(["ffmpeg", "-y", "-i", str(raw_voice), "-af", "volume=1.35,alimiter=limit=0.92:attack=5:release=50", "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(out_voice_wav)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     total_dur = _probe_duration(out_voice_wav)
     return scene_durs, total_dur, all_words
 

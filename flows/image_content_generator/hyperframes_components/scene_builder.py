@@ -1034,10 +1034,10 @@ def build_component_hyperframes_project(
     captions_html = f"""<template>
   <style>
     #root {{ position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; }}
-    .cap-group {{ position: absolute; left: 115px; width: 850px; top: 270px; display: flex; justify-content: center; text-align: center; overflow: visible; }}
-    .cap-inner {{ display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; font-size: 54px; font-weight: 800; line-height: 1.24; color: rgba(255,255,255,0.48); text-shadow: 0 4px 18px rgba(0,0,0,0.85), 0 1px 4px rgba(0,0,0,0.9); }}
+    .cap-group {{ position: absolute; left: 95px; width: 890px; top: 235px; display: flex; justify-content: center; text-align: center; overflow: visible; }}
+    .cap-inner {{ display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; font-size: 54px; font-weight: 900; line-height: 1.24; color: rgba(226,232,240,0.82); -webkit-text-stroke: 2.2px rgba(2,6,23,0.92); paint-order: stroke fill; text-shadow: 0 4px 16px rgba(0,0,0,0.95), 0 1px 4px rgba(0,0,0,0.95); }}
     .cw {{ display: inline-block; padding: 2px 6px; }}
-    .kw-focus {{ position: relative; border: 2.5px solid #3b82f6; background: rgba(37,99,235,0.22); border-radius: 3px; padding: 2px 10px; box-shadow: 0 0 16px rgba(59,130,246,0.38); }}
+    .kw-focus {{ position: relative; border: 2.5px solid #3b82f6; background: rgba(15,23,42,0.48); border-radius: 4px; padding: 2px 10px; box-shadow: 0 0 16px rgba(59,130,246,0.45); }}
     .kw-focus::before, .kw-focus::after {{ content: ""; position: absolute; width: 10px; height: 10px; background: #ffffff; border: 2px solid #2563eb; border-radius: 50%; }}
     .kw-focus::before {{ top: -6px; left: -6px; }}
     .kw-focus::after {{ bottom: -6px; right: -6px; }}
@@ -1050,7 +1050,7 @@ def build_component_hyperframes_project(
     const CAP_META = {json.dumps(cap_meta)};
     for (const [gid, s, e, ws] of CAP_META) {{
       tl.fromTo("#" + gid + "-in", {{ opacity: 0, y: 12, scale: 0.96 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }}, s);
-      ws.forEach((wt, wi) => tl.fromTo("#" + gid + "-w" + wi, {{ color: "rgba(255,255,255,0.42)" }}, {{ color: "#ffffff", duration: 0.08, ease: "none" }}, wt));
+      ws.forEach((wt, wi) => tl.fromTo("#" + gid + "-w" + wi, {{ color: "rgba(226,232,240,0.82)" }}, {{ color: "#ffffff", duration: 0.06, ease: "none" }}, wt));
       tl.to("#" + gid + "-in", {{ opacity: 0, duration: 0.09, ease: "power2.in" }}, Math.max(s + 0.06, e - 0.09));
       tl.set("#" + gid + "-in", {{ opacity: 0, visibility: "hidden" }}, e);
     }}
