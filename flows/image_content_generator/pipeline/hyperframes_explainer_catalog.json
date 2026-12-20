@@ -2364,5 +2364,225 @@
     ],
     "pillar": "nutricion_metabolismo",
     "id": "HF_20261220_022214_nutricio"
+  },
+  {
+    "title": "Punto Nemo: El cementerio espacial 🚀🌊",
+    "description": "Descubre el rincón más aislado del planeta donde mueren las naves espaciales. ¿Sabías que los astronautas son sus vecinos más cercanos? #PuntoNemo #NASA #MisteriosMarinos #Espacio #EnigmaIQ",
+    "first_comment": "¿Sabías que la Estación Espacial Internacional también terminará aquí en 2031? 🛰️💀",
+    "mode": "components",
+    "style": "story_world",
+    "scenes": [
+      {
+        "narration": "El lugar más solitario del mundo donde la NASA entierra sus naves espaciales. Bienvenidos al misterioso Punto Nemo en el Pacífico.",
+        "mood": "tech_navy",
+        "component": "story_world",
+        "world_theme": "deep_space_horizon",
+        "prop_rig": "rocket_orbit_arc",
+        "cloud_intro": true,
+        "highlight": [
+          "PUNTO NEMO"
+        ],
+        "label": "POLO DE INACCESIBILIDAD",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "NASA",
+            "x": 540,
+            "y": 800,
+            "anchor_x": 540,
+            "anchor_y": 700
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Situado a más de dos mil seiscientos kilómetros de la tierra más cercana, es el punto más remoto de todo el planeta.",
+        "mood": "cold_blue",
+        "component": "story_world",
+        "world_theme": "continent_map",
+        "prop_rig": "continent_flow_and_mountains",
+        "cloud_intro": false,
+        "highlight": [
+          "REMOTO"
+        ],
+        "label": "DISTANCIA EXTREMA",
+        "params": {
+          "continent": "world_globe",
+          "show_mountains": false,
+          "reverse_flow": false
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "2,688 km",
+            "x": 750,
+            "y": 1100,
+            "anchor_x": 540,
+            "anchor_y": 1050
+          },
+          {
+            "kind": "map_tag",
+            "text": "OCÉANO PACÍFICO",
+            "x": 300,
+            "y": 1200
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Tan aislado está, que los humanos más próximos son los astronautas de la Estación Espacial cuando pasan justo por encima del sitio.",
+        "mood": "science_teal",
+        "component": "story_world",
+        "world_theme": "deep_space_horizon",
+        "prop_rig": "custom_svg_scene",
+        "cloud_intro": false,
+        "highlight": [
+          "ASTRONAUTAS"
+        ],
+        "label": "ISS ORBITANDO",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "400 km",
+            "x": 500,
+            "y": 700,
+            "anchor_x": 500,
+            "anchor_y": 850
+          }
+        ],
+        "custom_svg": "<g><rect x=\"400\" y=\"800\" width=\"120\" height=\"40\" fill=\"#aaa\"/><rect x=\"430\" y=\"750\" width=\"10\" height=\"140\" fill=\"#666\"/><rect x=\"350\" y=\"780\" width=\"20\" height=\"80\" fill=\"#4488ff\"/><rect x=\"550\" y=\"780\" width=\"20\" height=\"80\" fill=\"#4488ff\"/><circle cx=\"460\" cy=\"820\" r=\"10\" fill=\"#fff\"/><path d=\"M400 800 L380 780\" stroke=\"#fff\"/><path d=\"M520 800 L540 780\" stroke=\"#fff\"/><rect x=\"410\" y=\"810\" width=\"100\" height=\"5\" fill=\"#333\"/></g>"
+      },
+      {
+        "narration": "Aquí descansan los restos de satélites y estaciones que terminaron su misión, convertidos en chatarra espacial bajo miles de metros de agua.",
+        "mood": "cold_blue",
+        "component": "story_world",
+        "world_theme": "cross_section_earth",
+        "prop_rig": "custom_svg_scene",
+        "cloud_intro": false,
+        "highlight": [
+          "CHATARRA"
+        ],
+        "label": "ZONA DE IMPACTO",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "4,000 m",
+            "x": 300,
+            "y": 1300,
+            "anchor_x": 500,
+            "anchor_y": 1350
+          }
+        ],
+        "custom_svg": "<g><path d=\"M450 600 L550 700\" stroke=\"#ff4400\" stroke-width=\"4\"/><circle cx=\"500\" cy=\"650\" r=\"30\" fill=\"#777\"/><rect x=\"480\" y=\"630\" width=\"40\" height=\"10\" fill=\"#999\"/><path d=\"M500 650 Q550 600 600 550\" stroke=\"#ffff00\" stroke-width=\"2\"/><path d=\"M400 1350 L500 1380 L600 1350\" fill=\"#333\"/><rect x=\"480\" y=\"1340\" width=\"40\" height=\"20\" fill=\"#555\"/><circle cx=\"490\" cy=\"1350\" r=\"5\" fill=\"#888\"/><path d=\"M300 1380 H700\" stroke=\"#222\" stroke-width=\"5\"/></g>"
+      },
+      {
+        "narration": "Al estar lejos de corrientes ricas en nutrientes, casi no hay vida, siendo el vertedero más seguro para evitar cualquier colisión accidental.",
+        "mood": "science_teal",
+        "component": "story_world",
+        "world_theme": "ocean_day",
+        "prop_rig": "custom_svg_scene",
+        "cloud_intro": false,
+        "highlight": [
+          "VERTEDERO"
+        ],
+        "label": "DESIERTO BIOLÓGICO",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "SIN VIDA",
+            "x": 540,
+            "y": 1100,
+            "anchor_x": 540,
+            "anchor_y": 1250
+          }
+        ],
+        "custom_svg": "<g><circle cx=\"540\" cy=\"1200\" r=\"15\" fill=\"#ffcc00\"/><path d=\"M540 1185 V1100\" stroke=\"#ffcc00\" stroke-width=\"3\"/><rect x=\"300\" y=\"1350\" width=\"480\" height=\"100\" fill=\"#004466\"/><path d=\"M300 1350 Q420 1330 540 1350 T780 1350\" fill=\"none\" stroke=\"#44ccff\" stroke-width=\"2\"/></g>"
+      },
+      {
+        "narration": "Sin embargo, en mil novecientos noventa y siete, un estruendo orgánico masivo detectado aquí desconcertó a la comunidad científica de todo el mundo.",
+        "mood": "sleep_night",
+        "component": "story_world",
+        "world_theme": "cross_section_earth",
+        "prop_rig": "deep_dive_submersible",
+        "cloud_intro": false,
+        "highlight": [
+          "ESTRUENDO"
+        ],
+        "label": "EL BLOOP",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "MISTERIO",
+            "x": 700,
+            "y": 1400,
+            "anchor_x": 540,
+            "anchor_y": 1300
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Desde la estación Mir hasta cohetes de SpaceX, más de trescientas naves forman este cementerio metálico en el abismo marino profundo.",
+        "mood": "tech_navy",
+        "component": "story_world",
+        "world_theme": "editorial_daylight",
+        "prop_rig": "scale_twin_compare",
+        "cloud_intro": false,
+        "highlight": [
+          "CEMENTERIO"
+        ],
+        "label": "INVENTARIO ESPACIAL",
+        "params": {
+          "left_label": "NAVES",
+          "right_label": "AÑOS",
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "counter",
+            "start": 0,
+            "end": 300,
+            "unit": "OBJETOS",
+            "x": 540,
+            "y": 1500
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "¿Es ético convertir el rincón más puro del océano en un basurero tecnológico o deberíamos buscar otra solución definitiva para el futuro?",
+        "mood": "science_teal",
+        "component": "story_world",
+        "world_theme": "topdown_coast_river",
+        "prop_rig": "custom_svg_scene",
+        "cloud_intro": false,
+        "highlight": [
+          "SOLUCIÓN"
+        ],
+        "label": "¿QUÉ OPINAS?",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [],
+        "custom_svg": "<g><circle cx=\"540\" cy=\"1000\" r=\"200\" fill=\"#2244aa\"/><path d=\"M400 900 Q450 850 500 900 T600 950\" fill=\"#44aa44\"/><circle cx=\"540\" cy=\"1000\" r=\"205\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-dasharray=\"10,10\"/><circle cx=\"650\" cy=\"850\" r=\"5\" fill=\"#ff0000\"/><circle cx=\"430\" cy=\"1100\" r=\"5\" fill=\"#ff0000\"/><circle cx=\"580\" cy=\"1150\" r=\"5\" fill=\"#ff0000\"/></g>"
+      }
+    ],
+    "pillar": "geografia_naturaleza",
+    "id": "HF_20261220_200855_geografi"
   }
 ]
