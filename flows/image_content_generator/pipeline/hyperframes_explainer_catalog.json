@@ -2143,5 +2143,226 @@
     ],
     "pillar": "atlas_geografia_mundial",
     "id": "HF_20261219_183844_atlas"
+  },
+  {
+    "title": "¿Por qué sientes que CAES al dormir? 🧠💤",
+    "description": "Tu cerebro te salva la vida con una descarga eléctrica cada noche. Descubre el misterio de la mioclonía del sueño. ¿Te ha pasado anoche? Comenta tu experiencia. #ciencia #curiosidades #salud #cerebro #enigmaiq",
+    "first_comment": "¿Cuál es la caída más real que has sentido justo antes de despertar? 👇",
+    "hook_badge": "CEREBRO EN ALERTA",
+    "mode": "components",
+    "scenes": [
+      {
+        "narration": "Tu cerebro cree que estás muriendo y envía una descarga eléctrica para salvarte de un paro respiratorio inminente.",
+        "mood": "sleep_night",
+        "label": "ERROR CRÍTICO",
+        "highlight": [
+          "MURIENDO",
+          "DESCARGA ELÉCTRICA"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "hi_sleepy",
+        "stage_style": "spotlight",
+        "fx": "warning_slash",
+        "params": {
+          "stat_value": "0%",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": true
+        }
+      },
+      {
+        "narration": "Esta sacudida violenta se llama mioclonía del sueño y ocurre justo cuando tus músculos comienzan a relajarse profundamente.",
+        "mood": "science_teal",
+        "label": "SACUDIDA FÍSICA",
+        "highlight": [
+          "MIOCLONÍA",
+          "MÚSCULOS"
+        ],
+        "component": "threejs_neuron_synapse",
+        "asset_id": "",
+        "stage_style": "hud_radar",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "100ms",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Mientras te duermes, tu ritmo cardíaco baja tanto que el cerebro confunde esta relajación con una muerte real.",
+        "mood": "medical_red",
+        "label": "SIGNOS VITALES",
+        "highlight": [
+          "RITMO CARDÍACO",
+          "RELAJACIÓN"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "heart_conduction",
+        "stage_style": "hud_radar",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "BPM",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "En pánico, el sistema motor envía un impulso masivo para reactivar tus extremidades y confirmar que sigues vivo.",
+        "mood": "tech_navy",
+        "label": "REACCIÓN MOTOR",
+        "highlight": [
+          "IMPULSO MASIVO",
+          "EXTREMIDADES"
+        ],
+        "component": "hand_nerve",
+        "asset_id": "",
+        "stage_style": "orbit_ring",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "FAST",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Algunos científicos creen que es un instinto ancestral para evitar que nuestros antepasados cayeran de los árboles altos.",
+        "mood": "sun_gold",
+        "label": "EVOLUCIÓN",
+        "highlight": [
+          "INSTINTO ANCESTRAL",
+          "ÁRBOLES"
+        ],
+        "component": "timeline_steps",
+        "asset_id": "",
+        "stage_style": "spotlight",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "GENET",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Por eso sientes ese vacío infinito; es una interpretación visual rápida de una caída física que no existe.",
+        "mood": "cold_blue",
+        "label": "EFECTO VISUAL",
+        "highlight": [
+          "VACÍO",
+          "CAÍDA FÍSICA"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "eye_crosssection",
+        "stage_style": "glass_card",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "ERROR",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "El estrés y la falta de sueño agotan tus neuronas, haciendo que estos fallos eléctricos sean mucho más frecuentes.",
+        "mood": "medical_red",
+        "label": "DETONANTES",
+        "highlight": [
+          "ESTRÉS",
+          "FALLOS ELÉCTRICOS"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "brain_detailed",
+        "stage_style": "orbit_ring",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "MAX",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Estas señales erróneas viajan por la médula espinal a gran velocidad, activando todos tus músculos en un instante.",
+        "mood": "science_teal",
+        "label": "TRANSMISIÓN",
+        "highlight": [
+          "MÉDULA ESPINAL",
+          "VELOCIDAD"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "neuron_pyramidal",
+        "stage_style": "spotlight",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "×10",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "No te preocupes, le sucede al setenta por ciento de la población y es una señal de protección cerebral.",
+        "mood": "finance_emerald",
+        "label": "ESTADÍSTICA",
+        "highlight": [
+          "SETENTA POR CIENTO",
+          "PROTECCIÓN"
+        ],
+        "component": "radial_gauge",
+        "asset_id": "",
+        "stage_style": "spotlight",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "70%",
+          "container_label": "",
+          "weight_label": "SANO",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "¿Te ha pasado alguna vez justo antes de un sueño profundo? Cuéntame tu experiencia más extraña en los comentarios.",
+        "mood": "sleep_night",
+        "label": "TU OPINIÓN",
+        "highlight": [
+          "SUEÑO PROFUNDO",
+          "EXPERIENCIA"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "hi_running",
+        "stage_style": "glass_card",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "?",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      }
+    ],
+    "pillar": "nutricion_metabolismo",
+    "id": "HF_20261220_022214_nutricio"
   }
 ]
