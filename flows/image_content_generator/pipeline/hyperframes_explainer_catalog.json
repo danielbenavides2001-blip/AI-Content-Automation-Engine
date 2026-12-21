@@ -2584,5 +2584,320 @@
     ],
     "pillar": "geografia_naturaleza",
     "id": "HF_20261220_200855_geografi"
+  },
+  {
+    "title": "Los 8 Países Imposibles de Conquistar 🌍🛡️",
+    "description": "Descubre por qué la geografía es la defensa más poderosa del mundo. ¿Podría alguien invadir estos gigantes? #Viajes #Curiosidades #enigmaiq #Geografia #Historia",
+    "first_comment": "¿Qué otro país crees que debería estar en esta lista por su terreno? 👇",
+    "mode": "components",
+    "style": "world_atlas",
+    "scenes": [
+      {
+        "narration": "Conquistar estos ocho países es geográficamente imposible. ¿Está el tuyo en la lista? Empezamos este viaje por las fortalezas naturales.",
+        "mood": "tech_navy",
+        "component": "atlas_globe_arcs",
+        "country_iso": "CH",
+        "country_name": "MUNDO",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "IMPOSIBLE"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "En el puesto ocho, Canadá. Su clima ártico y territorio masivo son una pesadilla logística para cualquier ejército extranjero.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "CA",
+        "country_name": "CANADÁ",
+        "rank": "8",
+        "stat_value": "9.9",
+        "stat_unit": "millones km²",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "CANADÁ"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "CH"
+      },
+      {
+        "narration": "En el siete, Corea del Norte. El ochenta por ciento de su territorio es terreno montañoso y bosques impenetrables.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "KP",
+        "country_name": "COREA DEL NORTE",
+        "rank": "7",
+        "stat_value": "80",
+        "stat_unit": "por ciento montañas",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "MONTAÑOSO"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "CA"
+      },
+      {
+        "narration": "Irán ocupa el sexto lugar. Protegido por las masivas montañas Zagros, entrar con tanques es simplemente una misión suicida.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "IR",
+        "country_name": "IRÁN",
+        "rank": "6",
+        "stat_value": "1.6",
+        "stat_unit": "millones km²",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "ZAGROS"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "KP"
+      },
+      {
+        "narration": "Sus cordilleras actúan como murallas naturales gigantescas que han mantenido a raya a los imperios durante siglos.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "IR",
+        "country_name": "IRÁN",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Zagros mountains Iran landscape aerial view",
+        "bars": [],
+        "highlight": [
+          "MURALLAS"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "En el cinco, Bután. Escondido en el Himalaya, su altitud extrema deja sin aire a cualquier soldado no entrenado.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "BT",
+        "country_name": "BUTÁN",
+        "rank": "5",
+        "stat_value": "38",
+        "stat_unit": "mil km²",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "HIMALAYA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "IR"
+      },
+      {
+        "narration": "Australia es el cuarto. Su aislamiento oceánico y el desierto mortal del Outback detendrían cualquier avance terrestre rápidamente.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "4",
+        "stat_value": "7.6",
+        "stat_unit": "millones km²",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "OUTBACK"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "BT"
+      },
+      {
+        "narration": "En el tres, Rusia. Su inmenso tamaño y el legendario general invierno han derrotado a Napoleón y a Hitler.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "RU",
+        "country_name": "RUSIA",
+        "rank": "3",
+        "stat_value": "17.1",
+        "stat_unit": "millones km²",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "INVIERNO"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "AU"
+      },
+      {
+        "narration": "Compara su tamaño masivo frente a otros gigantes. Rusia es casi el doble de grande que los Estados Unidos.",
+        "mood": "tech_navy",
+        "component": "atlas_bars_3d",
+        "country_iso": "RU",
+        "country_name": "RUSIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "far",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [
+          {
+            "country_iso": "RU",
+            "label": "RUSIA",
+            "value": 17.1,
+            "display": "17.1",
+            "color": "#ef4444"
+          },
+          {
+            "country_iso": "US",
+            "label": "EE.UU.",
+            "value": 9.8,
+            "display": "9.8",
+            "color": "#3b82f6"
+          }
+        ],
+        "highlight": [
+          "MASIVO"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Japón ocupa el segundo lugar. Un archipiélago de islas volcánicas con acantilados y montañas que protegen cada costa.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "JP",
+        "country_name": "JAPÓN",
+        "rank": "2",
+        "stat_value": "6852",
+        "stat_unit": "islas",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "VOLCÁNICAS"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "RU"
+      },
+      {
+        "narration": "Sus costas escarpadas y el Monte Fuji dominan un paisaje donde la defensa es natural y absoluta.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "JP",
+        "country_name": "JAPÓN",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "fuji_sakura",
+        "media_query": "Mount Fuji cherry blossoms Japan",
+        "bars": [],
+        "highlight": [
+          "DEFENSA"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Finalmente, el número uno es Suiza. Los Alpes son una fortaleza y cada puente está diseñado para ser detonado.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "CH",
+        "country_name": "SUIZA",
+        "rank": "1",
+        "stat_value": "41",
+        "stat_unit": "mil km²",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "SUIZA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "JP"
+      },
+      {
+        "narration": "Incluso sus hermosos paisajes esconden búnkeres militares ocultos dentro de las montañas para resistir cualquier ataque prolongado.",
+        "mood": "cold_blue",
+        "component": "atlas_landmark_scene",
+        "country_iso": "CH",
+        "country_name": "SUIZA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Swiss Alps mountains snow landscape bunker hidden",
+        "bars": [],
+        "highlight": [
+          "BÚNKERES"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "La geografía es, sin duda, el arma más poderosa de la historia. ¿Crees que tu país debería estar aquí?",
+        "mood": "tech_navy",
+        "component": "atlas_globe_arcs",
+        "country_iso": "CH",
+        "country_name": "MUNDO",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "PODEROSA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "CH"
+      }
+    ],
+    "pillar": "atlas_geografia_mundial",
+    "id": "HF_20261221_023932_atlas"
   }
 ]
