@@ -2899,5 +2899,226 @@
     ],
     "pillar": "atlas_geografia_mundial",
     "id": "HF_20261221_023932_atlas"
+  },
+  {
+    "title": "¿Por qué tus manos se arrugan en el agua? 🌊✋",
+    "description": "Descubre el secreto evolutivo detrás del 'Modo 4x4' de tus dedos y cómo tu cerebro activa esta tracción bajo el agua. ¿Sabías que no es por ósmosis? \n\n¿Prefieres tus dedos secos o con agarre todoterreno? #enigmaiq #biologia #curiosidades #ciencia #cuerpohumano",
+    "first_comment": "Si se te arrugan rápido las manos, ¿significa que tienes mejores reflejos? 🤔✨",
+    "hook_badge": "MODO TODO-TERRENO",
+    "mode": "components",
+    "scenes": [
+      {
+        "narration": "Tu cerebro arruga tus dedos para darte un agarre todoterreno bajo el agua. No es una simple reacción química externa.",
+        "mood": "skin_warm",
+        "label": "AGARRE 4X4",
+        "highlight": [
+          "AGARRE",
+          "TODOTERRENO"
+        ],
+        "component": "hand_nerve",
+        "asset_id": "",
+        "stage_style": "spotlight",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "×10",
+          "container_label": "",
+          "weight_label": "TRACCIÓN",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Durante décadas creímos que la piel absorbía agua como una esponja, pero esa teoría científica resultó ser totalmente falsa.",
+        "mood": "science_teal",
+        "label": "PIEL HUMANA",
+        "highlight": [
+          "ESPONJA",
+          "FALSA"
+        ],
+        "component": "tissue_cross_section",
+        "asset_id": "",
+        "stage_style": "glass_card",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "0%",
+          "container_label": "",
+          "weight_label": "ÓSMOSIS",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": true
+        }
+      },
+      {
+        "narration": "En realidad, es tu sistema nervioso enviando señales eléctricas para contraer los vasos sanguíneos bajo la yema del dedo.",
+        "mood": "medical_red",
+        "label": "CONTRACCIÓN",
+        "highlight": [
+          "SEÑALES",
+          "SANGUÍNEOS"
+        ],
+        "component": "threejs_blood_tunnel",
+        "asset_id": "",
+        "stage_style": "orbit_ring",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "100%",
+          "container_label": "",
+          "weight_label": "FLUJO",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Al reducirse el volumen interno, la piel se colapsa formando estos pliegues estratégicos que actúan como auténticos neumáticos de lluvia.",
+        "mood": "tech_navy",
+        "label": "PLIEGUES",
+        "highlight": [
+          "COLAPSA",
+          "ESTRATÉGICOS"
+        ],
+        "component": "split_compare",
+        "asset_id": "",
+        "stage_style": "glass_card",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "2–5",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "SECO",
+          "right_label": "MOJADO",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Estos canales permiten que el agua se escape rápidamente, permitiéndote sujetar objetos resbaladizos con una precisión asombrosa.",
+        "mood": "science_teal",
+        "label": "CANALES",
+        "highlight": [
+          "ESCAPE",
+          "RESBALADIZOS"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "magnifying_glass",
+        "stage_style": "hud_radar",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "75%",
+          "container_label": "",
+          "weight_label": "AGARRE",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Es un truco evolutivo de miles de años para que nuestros ancestros pudieran recolectar alimentos en ríos o zonas húmedas.",
+        "mood": "skin_warm",
+        "label": "EVOLUCIÓN",
+        "highlight": [
+          "ANCESTROS",
+          "RECOLECTAR"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "skin_layers",
+        "stage_style": "spotlight",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "10k",
+          "container_label": "",
+          "weight_label": "AÑOS",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Si se cortan los nervios de un dedo, este jamás volverá a arrugarse, demostrando que es un proceso biológico activo.",
+        "mood": "cold_blue",
+        "label": "NERVIOS",
+        "highlight": [
+          "JAMÁS",
+          "ACTIVO"
+        ],
+        "component": "nerve_to_brain",
+        "asset_id": "",
+        "stage_style": "orbit_ring",
+        "fx": "warning_slash",
+        "params": {
+          "stat_value": "0%",
+          "container_label": "",
+          "weight_label": "RESPUESTA",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": true
+        }
+      },
+      {
+        "narration": "Tu cuerpo literalmente activa un modo de alta tracción para que nunca pierdas el control en condiciones de humedad extrema.",
+        "mood": "tech_navy",
+        "label": "TRACCIÓN",
+        "highlight": [
+          "CONTROL",
+          "EXTREMA"
+        ],
+        "component": "wave_spectrum",
+        "asset_id": "",
+        "stage_style": "glass_card",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "MAX",
+          "container_label": "",
+          "weight_label": "SEÑAL",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Así que la próxima vez que veas tus manos arrugadas, recuerda que tu cerebro está optimizando tu rendimiento físico.",
+        "mood": "science_teal",
+        "label": "CEREBRO",
+        "highlight": [
+          "OPTIMIZANDO",
+          "RENDIMIENTO"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "brain_detailed",
+        "stage_style": "spotlight",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "100%",
+          "container_label": "",
+          "weight_label": "FOCUS",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "¿Alguna vez has notado este agarre extra al abrir un frasco con las manos mojadas? Cuéntanos tu experiencia aquí debajo.",
+        "mood": "skin_warm",
+        "label": "TU EXPERIENCIA",
+        "highlight": [
+          "AGARRE",
+          "EXTRA"
+        ],
+        "component": "zoom_anatomy_lens",
+        "asset_id": "",
+        "stage_style": "hud_radar",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "?",
+          "container_label": "",
+          "weight_label": "COMENTA",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      }
+    ],
+    "pillar": "psicologia_cerebro",
+    "id": "HF_20261221_230402_psicolog"
   }
 ]
