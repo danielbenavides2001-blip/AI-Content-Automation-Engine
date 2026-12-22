@@ -877,7 +877,14 @@ async def _edge_tts_words(text: str, out_mp3: Path, voice: str = "es-US-AlonsoNe
     return words
 
 
-def synthesize_explainer_audio(scenes: list[dict], work_dir: Path, out_voice_wav: Path) -> tuple[list[float], float, list[dict]]:
+def synthesize_explainer_audio(
+    scenes: list[dict],
+    work_dir: Path,
+    out_voice_wav: Path,
+    rate: str = "+10%",
+    pitch: str = "-2Hz",
+    inter_pad: float = 0.08,
+) -> tuple[list[float], float, list[dict]]:
     """Synthesizes each scene narration via Edge-TTS, trims dead air, and returns scene durations + exact word timings."""
     clean_wavs: list[Path] = []
     scene_durs: list[float] = []
@@ -893,7 +900,7 @@ def synthesize_explainer_audio(scenes: list[dict], work_dir: Path, out_voice_wav
         for voice in ("es-US-AlonsoNeural", "es-MX-JorgeNeural"):
             for _ in range(2):
                 try:
-                    raw_words = asyncio.run(_edge_tts_words(text, raw_mp3, voice=voice, rate="+10%", pitch="-2Hz"))
+                    raw_words = asyncio.run(_edge_tts_words(text, raw_mp3, voice=voice, rate=rate, pitch=pitch))
                     if raw_mp3.exists() and raw_mp3.stat().st_size > 1000:
                         ok = True
                         break
@@ -902,7 +909,7 @@ def synthesize_explainer_audio(scenes: list[dict], work_dir: Path, out_voice_wav
             if ok:
                 break
 
-        pad = 0.08 if idx < len(scenes) - 1 else 0.28
+        pad = inter_pad if idx < len(scenes) - 1 else 0.22
         trim_start = max(0.0, raw_words[0]["start"] - 0.02) if raw_words else 0.0
         trim_end = (raw_words[-1]["end"] + 0.04) if raw_words else None
         atrim = f"atrim=start={trim_start:.3f}:end={trim_end:.3f}," if trim_end else f"atrim=start={trim_start:.3f},"
