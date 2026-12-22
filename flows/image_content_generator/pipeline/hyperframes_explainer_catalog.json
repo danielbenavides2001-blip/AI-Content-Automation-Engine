@@ -3120,5 +3120,236 @@
     ],
     "pillar": "psicologia_cerebro",
     "id": "HF_20261221_230402_psicolog"
+  },
+  {
+    "title": "El día que la Tierra se detuvo 🌍🛑",
+    "description": "Descubre el caos absoluto si nuestro planeta dejara de girar en un segundo. ¿Sobreviviríamos en los polos? Comenta tu teoría. #ciencia #curiosidades #tierra #espacio #enigmaiq",
+    "first_comment": "¿Crees que la humanidad podría adaptarse a vivir en la oscuridad eterna? 🌑❄️",
+    "mode": "components",
+    "style": "story_world",
+    "scenes": [
+      {
+        "narration": "Si la Tierra se detuviera de golpe, todos saldríamos volando a mil seiscientos kilómetros por hora por la inercia absoluta.",
+        "mood": "tech_navy",
+        "component": "story_world",
+        "world_theme": "deep_space_horizon",
+        "prop_rig": "continent_flow_and_mountains",
+        "cloud_intro": true,
+        "highlight": [
+          "INERCIA",
+          "MIL"
+        ],
+        "label": "1670 KM/H",
+        "params": {
+          "continent": "world_globe",
+          "show_mountains": false,
+          "reverse_flow": false
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "1.670 km/h",
+            "x": 540,
+            "y": 1000,
+            "anchor_x": 540,
+            "anchor_y": 800
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "La atmósfera, que aún conserva su rotación, generaría vientos supersónicos que barrerían ciudades enteras y bosques como si fueran simples migajas.",
+        "mood": "cold_blue",
+        "component": "story_world",
+        "world_theme": "editorial_daylight",
+        "prop_rig": "custom_svg_scene",
+        "cloud_intro": false,
+        "highlight": [
+          "VIENTOS",
+          "SUPERSÓNICOS"
+        ],
+        "label": "CAOS TOTAL",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "MACH 1",
+            "x": 800,
+            "y": 600,
+            "anchor_x": 600,
+            "anchor_y": 700
+          }
+        ],
+        "custom_svg": "<g><rect x='200' y='1200' width='150' height='200' fill='#555'/><rect x='400' y='1100' width='100' height='300' fill='#666'/><path d='M140 1000 Q 300 950 940 1000' stroke='white' stroke-width='5' fill='none' opacity='0.6'/><path d='M140 1100 Q 400 1050 940 1100' stroke='white' stroke-width='8' fill='none' opacity='0.4'/><circle cx='800' cy='1150' r='30' fill='#8B4513'/><circle cx='850' cy='1100' r='20' fill='#228B22'/></g>"
+      },
+      {
+        "narration": "Los océanos se desplazarían violentamente hacia los polos, creando tsunamis de kilómetros de altura que sumergirían continentes en pocos segundos.",
+        "mood": "science_teal",
+        "component": "story_world",
+        "world_theme": "editorial_daylight",
+        "prop_rig": "dusk_wave_surfer",
+        "cloud_intro": false,
+        "highlight": [
+          "TSUNAMIS",
+          "OCÉANOS"
+        ],
+        "label": "MEGATSUNAMI",
+        "params": {
+          "show_surfer": false,
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "ruler",
+            "text": "10.000 m",
+            "x": 200,
+            "y": 1400,
+            "height": 800
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Al cesar la fuerza centrífuga, la Tierra dejaría de ser un elipsoide para convertirse en una esfera perfecta, cambiando toda la geografía.",
+        "mood": "sun_gold",
+        "component": "story_world",
+        "world_theme": "cross_section_earth",
+        "prop_rig": "scale_twin_compare",
+        "cloud_intro": false,
+        "highlight": [
+          "ESFERA",
+          "PERFECTA"
+        ],
+        "label": "REAJUSTE",
+        "params": {
+          "left_label": "ELIPSE",
+          "right_label": "ESFERA",
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "-21 km",
+            "x": 540,
+            "y": 1300,
+            "anchor_x": 540,
+            "anchor_y": 1100
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "El agua se acumularía en dos océanos polares gigantescos, dejando un megacontinente seco y árido rodeando todo el ecuador del planeta.",
+        "mood": "tech_navy",
+        "component": "story_world",
+        "world_theme": "continent_map",
+        "prop_rig": "continent_flow_and_mountains",
+        "cloud_intro": false,
+        "highlight": [
+          "MEGACONTINENTE",
+          "ECUADOR"
+        ],
+        "label": "NUEVO MUNDO",
+        "params": {
+          "continent": "world_globe",
+          "show_mountains": true,
+          "reverse_flow": true
+        },
+        "callouts": [
+          {
+            "kind": "map_tag",
+            "text": "Tierra Firme",
+            "x": 540,
+            "y": 1100
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Sin rotación, un día duraría un año entero. Tendrías seis meses de sol abrasador seguidos de seis meses de oscuridad congelante.",
+        "mood": "sun_gold",
+        "component": "story_world",
+        "world_theme": "ocean_day",
+        "prop_rig": "custom_svg_scene",
+        "cloud_intro": false,
+        "highlight": [
+          "SEIS",
+          "MESES"
+        ],
+        "label": "365 DÍAS",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "counter",
+            "start": 1,
+            "end": 182,
+            "unit": "días",
+            "x": 540,
+            "y": 1500
+          }
+        ],
+        "custom_svg": "<g><circle cx='540' cy='700' r='100' fill='url(#sun_grad)'/><defs><radialGradient id='sun_grad'><stop offset='0%' stop-color='#FFF700'/><stop offset='100%' stop-color='#FF8C00'/></radialGradient></defs><rect x='140' y='1200' width='800' height='200' fill='#D2B48C'/><path d='M300 1200 L300 1100 L320 1100 L320 1200' fill='#555'/><path d='M280 1100 L340 1100 L310 1050 Z' fill='#A52A2A'/></g>"
+      },
+      {
+        "narration": "El campo magnético podría desaparecer, dejándonos vulnerables a la radiación cósmica que terminaría por destruir cualquier rastro de vida biológica.",
+        "mood": "science_teal",
+        "component": "story_world",
+        "world_theme": "deep_space_horizon",
+        "prop_rig": "rocket_orbit_arc",
+        "cloud_intro": false,
+        "highlight": [
+          "RADIACIÓN",
+          "CÓSMICA"
+        ],
+        "label": "SIN ESCUDO",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "UV PELIGRO",
+            "x": 700,
+            "y": 800,
+            "anchor_x": 540,
+            "anchor_y": 700
+          }
+        ],
+        "custom_svg": "<g><circle cx='540' cy='1000' r='200' fill='#4169E1'/><path d='M140 600 Q 540 500 940 600' stroke='#FF4500' stroke-width='10' fill='none' opacity='0.8'/><path d='M140 700 Q 540 600 940 700' stroke='#FF4500' stroke-width='5' fill='none' opacity='0.6'/></g>"
+      },
+      {
+        "narration": "Solo en la delgada línea del crepúsculo entre el calor y el frío la vida podría resistir. ¿Lograríamos sobrevivir allí?",
+        "mood": "sleep_night",
+        "component": "story_world",
+        "world_theme": "dusk_river",
+        "prop_rig": "custom_svg_scene",
+        "cloud_intro": false,
+        "highlight": [
+          "CREPÚSCULO",
+          "RESISTIR"
+        ],
+        "label": "ZONA HABITABLE",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "ZONA VIDA",
+            "x": 540,
+            "y": 1300,
+            "anchor_x": 540,
+            "anchor_y": 1100
+          }
+        ],
+        "custom_svg": "<g><rect x='140' y='540' width='400' height='880' fill='#1a1a1a'/><rect x='540' y='540' width='400' height='880' fill='#FFDAB9'/><linearGradient id='grad_twilight' x1='0' y1='0' x2='1' y2='0'><stop offset='0%' stop-color='#1a1a1a'/><stop offset='50%' stop-color='#8A2BE2'/><stop offset='100%' stop-color='#FFDAB9'/></linearGradient><rect x='490' y='540' width='100' height='880' fill='url(#grad_twilight)'/><circle cx='540' cy='1000' r='20' fill='white'/></g>"
+      }
+    ],
+    "pillar": "cuerpo_salud_cotidiana",
+    "id": "HF_20261222_041124_cuerpo_s"
   }
 ]
