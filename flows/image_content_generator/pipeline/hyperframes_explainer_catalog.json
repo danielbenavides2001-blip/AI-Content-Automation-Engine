@@ -3351,5 +3351,347 @@
     ],
     "pillar": "cuerpo_salud_cotidiana",
     "id": "HF_20261222_041124_cuerpo_s"
+  },
+  {
+    "title": "¿Por qué Australia está VACÍA? 🇦🇺 El misterio geográfico",
+    "description": "El 80% de Australia es un desierto inhabitable. Descubre el secreto de su geografía extrema. 🌍\n\n¿Vivirías en el centro del desierto? 👇\n\n#Australia #Geografia #Curiosidades #Viajes #enigmaiq",
+    "first_comment": "¿Sabías que la mayoría de los australianos nunca han visitado el centro de su propio país? 🇦🇺🏜️",
+    "mode": "components",
+    "style": "world_atlas",
+    "scenes": [
+      {
+        "narration": "El ochenta por ciento de este gigante está totalmente vacío y esta es la razón detrás del misterio.",
+        "mood": "tech_navy",
+        "component": "atlas_globe_arcs",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "",
+        "stat_value": "80",
+        "stat_unit": "vacío",
+        "highlight_mode": "flag",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "TOTALMENTE",
+          "VACÍO"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Australia es el sexto país más grande del mundo, pero casi toda su población vive apiñada en las costas.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "6",
+        "stat_value": "26",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "SEXTO",
+          "GRANDE"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "AU"
+      },
+      {
+        "narration": "Mientras ciudades como Sídney brillan con millones de luces, el centro es un desierto masivo, silencioso e implacable.",
+        "mood": "cold_blue",
+        "component": "atlas_landmark_scene",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Sydney Opera House skyline at night drone",
+        "bars": [],
+        "highlight": [
+          "SÍDNEY",
+          "LUCES"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Para entender el vacío, mira esta diferencia. El Reino Unido tiene doscientas ochenta personas por cada kilómetro cuadrado.",
+        "mood": "tech_navy",
+        "component": "atlas_bars_3d",
+        "country_iso": "GB",
+        "country_name": "REINO UNIDO",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "far",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [
+          {
+            "country_iso": "GB",
+            "label": "R. Unido",
+            "value": 280,
+            "display": "280",
+            "color": "#38bdf8"
+          },
+          {
+            "country_iso": "AU",
+            "label": "Australia",
+            "value": 3,
+            "display": "3",
+            "color": "#fbbf24"
+          }
+        ],
+        "highlight": [
+          "DIFERENCIA",
+          "KILÓMETRO"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Australia apenas llega a tres personas en el mismo espacio. Es como tener un continente entero para ti solo.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "",
+        "stat_value": "3",
+        "stat_unit": "pers/km2",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "TRES",
+          "CONTINENTE"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "AU"
+      },
+      {
+        "narration": "La culpable es la Gran Cordillera Divisoria, una muralla de montañas que bloquea toda la humedad del océano.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "CORDILLERA",
+          "BLOQUEA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "AU"
+      },
+      {
+        "narration": "Esto crea el efecto de sombra de lluvia, convirtiendo el interior en el famoso Outback, un horno gigante.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Australian outback red dirt desert road",
+        "bars": [],
+        "highlight": [
+          "SOMBRA",
+          "HORNO"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Aquí las temperaturas superan frecuentemente los cincuenta grados y la lluvia es un mito que ocurre rara vez.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "",
+        "stat_value": "50",
+        "stat_unit": "grados",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "TEMPERATURAS",
+          "CINCUENTA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "AU"
+      },
+      {
+        "narration": "El ochenta y cinco por ciento de los australianos viven a menos de cincuenta kilómetros de la costa azul.",
+        "mood": "cold_blue",
+        "component": "atlas_bars_3d",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "far",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [
+          {
+            "country_iso": "AU",
+            "label": "Costa",
+            "value": 85,
+            "display": "85%",
+            "color": "#38bdf8"
+          },
+          {
+            "country_iso": "AU",
+            "label": "Interior",
+            "value": 15,
+            "display": "15%",
+            "color": "#ef4444"
+          }
+        ],
+        "highlight": [
+          "OCHENTA",
+          "COSTA"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "En el centro exacto está Uluru, el corazón rojo, rodeado de miles de kilómetros de tierra árida.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Uluru Ayers Rock Australia sunset aerial",
+        "bars": [],
+        "highlight": [
+          "ULURU",
+          "CORAZÓN"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Incluso hay pueblos subterráneos como Coober Pedy donde la gente vive bajo tierra para escapar del calor infernal.",
+        "mood": "sleep_night",
+        "component": "atlas_landmark_scene",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Coober Pedy underground house interior Australia",
+        "bars": [],
+        "highlight": [
+          "SUBTERRÁNEOS",
+          "ESCAPAR"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Sin agua dulce ni suelo fértil, el centro de Australia es geográficamente casi imposible de colonizar masivamente.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "",
+        "stat_value": "0",
+        "stat_unit": "agua",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "IMPOSIBLE",
+          "COLONIZAR"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "AU"
+      },
+      {
+        "narration": "Es una isla continente donde la naturaleza puso reglas muy estrictas que los humanos no pueden romper.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "NATURALEZA",
+          "REGLAS"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "AU"
+      },
+      {
+        "narration": "¿Vivirías en una ciudad aislada en medio del desierto o prefieres la brisa marina? Comenta tu opinión.",
+        "mood": "tech_navy",
+        "component": "atlas_globe_arcs",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "VIVIRÍAS",
+          "DESIERTO"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "AU"
+      }
+    ],
+    "pillar": "atlas_geografia_mundial",
+    "id": "HF_20261222_213119_atlas"
   }
 ]
