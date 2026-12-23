@@ -3693,5 +3693,226 @@
     ],
     "pillar": "atlas_geografia_mundial",
     "id": "HF_20261222_213119_atlas"
+  },
+  {
+    "title": "¿Tienes un CEREBRO en el ESTÓMAGO? 🧠🧬",
+    "description": "Descubre el sistema nervioso entérico, la red de 500 millones de neuronas que controla tu felicidad. ¿Confías más en tu lógica o en tu instinto? #ciencia #biologia #salud #curiosidades #enigmaiq",
+    "first_comment": "¿Alguna vez has sentido 'mariposas' o un nudo en el estómago por nervios? 🦋🤢",
+    "hook_badge": "CEREBRO OCULTO",
+    "mode": "components",
+    "scenes": [
+      {
+        "narration": "Tienes un cerebro oculto en tus intestinos que controla tus emociones y salud. Se llama sistema nervioso entérico.",
+        "mood": "medical_red",
+        "label": "CEREBRO OCULTO",
+        "highlight": [
+          "CEREBRO",
+          "OCULTO"
+        ],
+        "component": "threejs_neuron_synapse",
+        "asset_id": "",
+        "stage_style": "spotlight",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Esta red cuenta con más de quinientos millones de neuronas, una cifra asombrosa para un órgano de digestión.",
+        "mood": "science_teal",
+        "label": "500 MILLONES",
+        "highlight": [
+          "QUINIENTOS",
+          "MILLONES"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "stomach",
+        "stage_style": "orbit_ring",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "500M",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Para que te des una idea, este segundo cerebro posee más neuronas que toda tu propia médula espinal.",
+        "mood": "medical_red",
+        "label": "MÉDULA ESPINAL",
+        "highlight": [
+          "MÉDULA",
+          "ESPINAL"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "hi_spine",
+        "stage_style": "glass_card",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "+MÁS",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "A diferencia de otros órganos, este sistema es autónomo y puede funcionar sin órdenes directas de tu cabeza.",
+        "mood": "tech_navy",
+        "label": "SISTEMA AUTÓNOMO",
+        "highlight": [
+          "AUTÓNOMO",
+          "ÓRDENES"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "brain_detailed",
+        "stage_style": "hud_radar",
+        "fx": "warning_slash",
+        "params": {
+          "stat_value": "100%",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": true
+        }
+      },
+      {
+        "narration": "Ambos se comunican mediante el nervio vago, una red eléctrica que envía señales constantes en ambas direcciones ahora.",
+        "mood": "science_teal",
+        "label": "NERVIO VAGO",
+        "highlight": [
+          "NERVIO",
+          "VAGO"
+        ],
+        "component": "threejs_blood_tunnel",
+        "asset_id": "",
+        "stage_style": "spotlight",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "",
+          "container_label": "NERVIO",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "De hecho, el noventa y cinco por ciento de la serotonina, la hormona de la felicidad, nace en tus intestinos.",
+        "mood": "sun_gold",
+        "label": "95% SEROTONINA",
+        "highlight": [
+          "NOVENTA",
+          "CINCO"
+        ],
+        "component": "radial_gauge",
+        "asset_id": "",
+        "stage_style": "glass_card",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "95%",
+          "container_label": "",
+          "weight_label": "HORMONA",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Si tu microbiota falla, tu ánimo se desploma, creando un ciclo de ansiedad que afecta tu vida diaria.",
+        "mood": "cold_blue",
+        "label": "CICLO ANSIEDAD",
+        "highlight": [
+          "MICROBIOTA",
+          "ANSIEDAD"
+        ],
+        "component": "split_compare",
+        "asset_id": "",
+        "stage_style": "glass_card",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "SANO",
+          "right_label": "ANSIEDAD",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Esas mariposas que sientes al estar nervioso son ráfagas eléctricas reales recorriendo las paredes de tu sistema digestivo.",
+        "mood": "medical_red",
+        "label": "SEÑALES REALES",
+        "highlight": [
+          "MARIPOSAS",
+          "RÁFAGAS"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "neuron_pyramidal",
+        "stage_style": "spotlight",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "VOLT",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Incluso los trillones de bacterias en tu interior liberan químicos que alteran tu forma de pensar y decidir.",
+        "mood": "science_teal",
+        "label": "MICROBIOTA VIVA",
+        "highlight": [
+          "BACTERIAS",
+          "PENSAR"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "bacterium",
+        "stage_style": "orbit_ring",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "×10T",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "¿Alguna vez has tomado una decisión importante basándote solo en lo que sentía tu estómago? Cuéntanos tu experiencia.",
+        "mood": "skin_warm",
+        "label": "INSTINTO PURO",
+        "highlight": [
+          "ESTÓMAGO",
+          "EXPERIENCIA"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "stomach_ulcer",
+        "stage_style": "spotlight",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "?",
+          "container_label": "",
+          "weight_label": "DECISIÓN",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      }
+    ],
+    "pillar": "psicologia_cerebro",
+    "id": "HF_20261223_034104_psicolog"
   }
 ]
