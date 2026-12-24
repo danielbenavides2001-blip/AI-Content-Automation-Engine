@@ -4150,5 +4150,390 @@
     ],
     "pillar": "geografia_naturaleza",
     "id": "HF_20261223_212308_geografi"
+  },
+  {
+    "title": "Los 7 Países con más ISLAS del Mundo 🏝️🌍",
+    "description": "Muchos creen que Grecia o Indonesia ganan, pero el primer puesto es una locura geográfica. ¿Cuántas islas creías que tenía tu país? #Viajes #Curiosidades #enigmaiq #Geografia #Islas",
+    "first_comment": "¿En cuál de estas miles de islas te gustaría perderte para siempre? 👇🏝️",
+    "mode": "components",
+    "style": "world_atlas",
+    "scenes": [
+      {
+        "narration": "Muchos creen que Grecia gana, pero este país tiene doscientas sesenta y siete mil islas. ¡Es una locura geográfica!",
+        "mood": "tech_navy",
+        "component": "atlas_globe_arcs",
+        "country_iso": "SE",
+        "country_name": "SUECIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "GRECIA",
+          "ISLAS"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "En el puesto siete, Australia posee ocho mil doscientas veintidós islas rodeando su gigantesco territorio continental.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "7",
+        "stat_value": "8,222",
+        "stat_unit": "islas",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "AUSTRALIA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "SE"
+      },
+      {
+        "narration": "Desde la salvaje isla de Tasmania hasta los pequeños cayos turquesas de la Gran Barrera de Coral.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Great Barrier Reef aerial turquoise water islands Australia",
+        "bars": [],
+        "highlight": [
+          "TASMANIA",
+          "CORAL"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "El puesto seis es para Indonesia, el mayor estado archipielágico del mundo con diecisiete mil quinientas ocho islas.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "ID",
+        "country_name": "INDONESIA",
+        "rank": "6",
+        "stat_value": "17,508",
+        "stat_unit": "islas",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "INDONESIA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "AU"
+      },
+      {
+        "narration": "Es un paraíso volcánico y tropical, aunque solo seis mil de estas islas están realmente habitadas hoy.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "ID",
+        "country_name": "INDONESIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Bali tropical beach temple Indonesia",
+        "bars": [],
+        "highlight": [
+          "VOLCÁNICO",
+          "HABITADAS"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "En el cinco, Estados Unidos registra dieciocho mil seiscientas diecisiete islas, sumando territorios en Alaska y Hawái.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "US",
+        "country_name": "ESTADOS UNIDOS",
+        "rank": "5",
+        "stat_value": "18,617",
+        "stat_unit": "islas",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "ESTADOS UNIDOS"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "ID"
+      },
+      {
+        "narration": "Desde los volcanes activos del Pacífico hasta las islas barrera que protegen toda su costa atlántica.",
+        "mood": "cold_blue",
+        "component": "atlas_landmark_scene",
+        "country_iso": "US",
+        "country_name": "ESTADOS UNIDOS",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "statue_liberty_ny",
+        "media_query": "Liberty Island New York aerial view",
+        "bars": [],
+        "highlight": [
+          "VOLCANES",
+          "ATLÁNTICA"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Subimos al puesto cuatro con Canadá, que suma cincuenta y dos mil cuatrocientas cincuenta y cinco islas.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "CA",
+        "country_name": "CANADÁ",
+        "rank": "4",
+        "stat_value": "52,455",
+        "stat_unit": "islas",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "CANADÁ"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "US"
+      },
+      {
+        "narration": "Su costa ártica es un laberinto de tierra y hielo eterno que pocos seres humanos han explorado.",
+        "mood": "cold_blue",
+        "component": "atlas_landmark_scene",
+        "country_iso": "CA",
+        "country_name": "CANADÁ",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Canadian arctic archipelago islands ice aerial",
+        "bars": [],
+        "highlight": [
+          "ÁRTICA",
+          "HIELO"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Aquí la escala se rompe. Comparemos a Indonesia contra los gigantes nórdicos que dominan el ranking mundial.",
+        "mood": "tech_navy",
+        "component": "atlas_bars_3d",
+        "country_iso": "SE",
+        "country_name": "SUECIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "far",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [
+          {
+            "country_iso": "ID",
+            "label": "Indonesia",
+            "value": 17.5,
+            "display": "17k",
+            "color": "#ef4444"
+          },
+          {
+            "country_iso": "SE",
+            "label": "Suecia",
+            "value": 267.5,
+            "display": "267k",
+            "color": "#3b82f6"
+          }
+        ],
+        "highlight": [
+          "ESCALA",
+          "NÓRDICOS"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "En el tres, Finlandia, la tierra de los mil lagos, tiene en realidad ciento setenta y ocho mil islas.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "FI",
+        "country_name": "FINLANDIA",
+        "rank": "3",
+        "stat_value": "178,947",
+        "stat_unit": "islas",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "FINLANDIA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "CA"
+      },
+      {
+        "narration": "La mayoría se encuentran en el Archipiélago de Aland, formando un paisaje acuático que parece no terminar nunca.",
+        "mood": "cold_blue",
+        "component": "atlas_landmark_scene",
+        "country_iso": "FI",
+        "country_name": "FINLANDIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Aland islands archipelago Finland aerial",
+        "bars": [],
+        "highlight": [
+          "ALAND",
+          "PAISAJE"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "El segundo lugar es para Noruega con doscientas treinta y nueve mil cincuenta y siete islas registradas.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "NO",
+        "country_name": "NORUEGA",
+        "rank": "2",
+        "stat_value": "239,057",
+        "stat_unit": "islas",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "NORUEGA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "FI"
+      },
+      {
+        "narration": "Sus famosos fiordos esconden miles de picos rocosos que emergen directamente del mar helado del norte.",
+        "mood": "cold_blue",
+        "component": "atlas_landmark_scene",
+        "country_iso": "NO",
+        "country_name": "NORUEGA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Lofoten islands Norway fjords aerial",
+        "bars": [],
+        "highlight": [
+          "FIORDOS",
+          "HELADO"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Y el ganador absoluto es Suecia, con la increíble cifra de doscientas sesenta y siete mil quinientas setenta islas.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "SE",
+        "country_name": "SUECIA",
+        "rank": "1",
+        "stat_value": "267,570",
+        "stat_unit": "islas",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "SUECIA",
+          "GANADOR"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "NO"
+      },
+      {
+        "narration": "Es el resultado de glaciares milenarios que esculpieron la costa creando este laberinto infinito de tierra y agua.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "SE",
+        "country_name": "SUECIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Stockholm archipelago islands aerial summer",
+        "bars": [],
+        "highlight": [
+          "GLACIARES",
+          "LABERINTO"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Ni Grecia ni el Caribe pueden competir con la geografía nórdica. ¿En cuál de estas islas vivirías tú?",
+        "mood": "tech_navy",
+        "component": "atlas_globe_arcs",
+        "country_iso": "SE",
+        "country_name": "SUECIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "GEOGRAFÍA",
+          "VIVIRÍAS"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "SE"
+      }
+    ],
+    "pillar": "atlas_geografia_mundial",
+    "id": "HF_20261224_034331_atlas"
   }
 ]
