@@ -4535,5 +4535,225 @@
     ],
     "pillar": "atlas_geografia_mundial",
     "id": "HF_20261224_034331_atlas"
+  },
+  {
+    "title": "¿Qué sucede realmente al tronarte los dedos? 🦴💨",
+    "description": "Descubre la ciencia detrás del crujido de tus nudillos y por qué no es lo que imaginas. ¿Te truenas los dedos a diario? + #enigmaiq #ciencia #salud #curiosidades #anatomia",
+    "first_comment": "¿Eres del equipo que ama el sonido o del que no lo soporta? 👇🦴",
+    "hook_badge": "MISTERIO ARTICULAR",
+    "mode": "components",
+    "scenes": [
+      {
+        "narration": "Esto es lo que ocurre dentro de tus articulaciones al tronarte los dedos. No es el hueso rompiéndose.",
+        "mood": "medical_red",
+        "label": "EL CRUJIDO",
+        "highlight": [
+          "ARTICULACIONES",
+          "HUESO"
+        ],
+        "component": "hand_nerve",
+        "asset_id": "",
+        "stage_style": "spotlight",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "0%",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Tus nudillos están bañados en un líquido sinovial que actúa como un lubricante natural para evitar la fricción.",
+        "mood": "science_teal",
+        "label": "LUBRICANTE NATURAL",
+        "highlight": [
+          "LÍQUIDO SINOVIAL",
+          "LUBRICANTE"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "hi_skeleton",
+        "stage_style": "orbit_ring",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "100%",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Al estirar el dedo, el espacio entre tus huesos aumenta y la presión interna cae de forma drástica.",
+        "mood": "tech_navy",
+        "label": "TENSIÓN FÍSICA",
+        "highlight": [
+          "PRESIÓN INTERNA"
+        ],
+        "component": "tissue_cross_section",
+        "asset_id": "",
+        "stage_style": "glass_card",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "↓BAR",
+          "container_label": "",
+          "weight_label": "PRESIÓN",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Esta caída de presión provoca que los gases disueltos en el líquido formen rápidamente pequeñas burbujas de aire.",
+        "mood": "cold_blue",
+        "label": "GASES DISUELTOS",
+        "highlight": [
+          "GASES",
+          "BURBUJAS"
+        ],
+        "component": "threejs_cell_membrane",
+        "asset_id": "",
+        "stage_style": "spotlight",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "CO2",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Es un fenómeno físico llamado cavitación, donde el vacío succiona el gas creando una esfera que pronto colapsará.",
+        "mood": "science_teal",
+        "label": "CAVITACIÓN",
+        "highlight": [
+          "CAVITACIÓN",
+          "VACÍO"
+        ],
+        "component": "cellular_swarm",
+        "asset_id": "",
+        "stage_style": "hud_radar",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "VACÍO",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "El sonido que escuchas es el estallido de esa burbuja, liberando una onda de choque dentro de tu mano.",
+        "mood": "medical_red",
+        "label": "EL IMPACTO",
+        "highlight": [
+          "ESTALLIDO",
+          "ONDA DE CHOQUE"
+        ],
+        "component": "decompression_burst",
+        "asset_id": "",
+        "stage_style": "spotlight",
+        "fx": "warning_slash",
+        "params": {
+          "stat_value": "POP",
+          "container_label": "",
+          "weight_label": "CHOQUE",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": true
+        }
+      },
+      {
+        "narration": "Contrario al mito popular, tronarse los dedos no causa artritis, según demuestran diversos estudios científicos realizados durante décadas.",
+        "mood": "sun_gold",
+        "label": "MITO FALSO",
+        "highlight": [
+          "ARTRITIS",
+          "CIENTÍFICOS"
+        ],
+        "component": "split_compare",
+        "asset_id": "",
+        "stage_style": "glass_card",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "OK",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "SANO",
+          "right_label": "TRONADO",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Debes esperar veinte minutos para volver a hacerlo, tiempo necesario para que el gas se disuelva nuevamente.",
+        "mood": "tech_navy",
+        "label": "RECARGA",
+        "highlight": [
+          "VEINTE MINUTOS",
+          "GAS"
+        ],
+        "component": "timeline_steps",
+        "asset_id": "",
+        "stage_style": "orbit_ring",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "20min",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Este proceso estimula los receptores nerviosos, provocando una sensación de alivio y mayor movilidad en toda tu mano.",
+        "mood": "science_teal",
+        "label": "ALIVIO NERVIOSO",
+        "highlight": [
+          "RECEPTORES NERVIOSOS",
+          "ALIVIO"
+        ],
+        "component": "zoom_anatomy_lens",
+        "asset_id": "",
+        "stage_style": "hud_radar",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "75%",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "¿Eres de los que se truenan los dedos constantemente o te da dentera el sonido? Cuéntanos tu hábito.",
+        "mood": "skin_warm",
+        "label": "TU OPINIÓN",
+        "highlight": [
+          "TRUENAN",
+          "SONIDO"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "magnifying_glass",
+        "stage_style": "spotlight",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "?",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      }
+    ],
+    "pillar": "microbiologia_defensas",
+    "id": "HF_20261224_212022_microbio"
   }
 ]
