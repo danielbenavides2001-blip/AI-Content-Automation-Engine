@@ -4985,5 +4985,410 @@
     ],
     "pillar": "historia_espacio_ingenieria",
     "id": "HF_20261225_032334_historia"
+  },
+  {
+    "title": "💰 Los 8 Países con los Sueldos más Altos del Mundo",
+    "description": "¿En qué país vivirías mejor con estos salarios? Descubre dónde se paga más dinero por trabajar hoy mismo. \n\n¿Te mudarías por este sueldo? 👇\n\n#Viajes #Curiosidades #enigmaiq #Economía #Sueldos",
+    "first_comment": "¿En cuál de estos países te gustaría trabajar un año? 👇",
+    "mode": "components",
+    "style": "world_atlas",
+    "scenes": [
+      {
+        "narration": "Este es el país donde ganarías seis mil dólares al mes lavando platos. ¿Te imaginas ganar eso cada mes?",
+        "mood": "sun_gold",
+        "component": "atlas_globe_arcs",
+        "country_iso": "CH",
+        "country_name": "SUIZA",
+        "rank": "",
+        "stat_value": "6,800",
+        "stat_unit": "USD",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "SEIS MIL"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Pero antes de llegar al número uno, veamos dónde se esconden las mejores fortunas laborales del planeta actualmente.",
+        "mood": "tech_navy",
+        "component": "atlas_globe_arcs",
+        "country_iso": "GB",
+        "country_name": "REINO UNIDO",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "FORTUNAS"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "CH"
+      },
+      {
+        "narration": "En el puesto ocho tenemos al Reino Unido, con un sueldo promedio de tres mil ochocientos dólares mensuales.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "GB",
+        "country_name": "REINO UNIDO",
+        "rank": "8",
+        "stat_value": "3,800",
+        "stat_unit": "USD",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "REINO UNIDO"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "GB"
+      },
+      {
+        "narration": "Londres es su motor financiero, donde los salarios en tecnología y finanzas elevan este promedio nacional considerablemente.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "GB",
+        "country_name": "REINO UNIDO",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Big Ben and Palace of Westminster London sunset",
+        "bars": [],
+        "highlight": [
+          "LONDRES"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Subimos al puesto siete con Alemania, donde los trabajadores promedian unos cuatro mil doscientos dólares al mes.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "DE",
+        "country_name": "ALEMANIA",
+        "rank": "7",
+        "stat_value": "4,200",
+        "stat_unit": "USD",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "ALEMANIA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "GB"
+      },
+      {
+        "narration": "La potencia industrial europea ofrece estabilidad y beneficios sociales que pocos países en el mundo pueden igualar.",
+        "mood": "cold_blue",
+        "component": "atlas_landmark_scene",
+        "country_iso": "DE",
+        "country_name": "ALEMANIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Brandenburg Gate Berlin Germany",
+        "bars": [],
+        "highlight": [
+          "ESTABILIDAD"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "El gigante Estados Unidos ocupa el sexto lugar, con un salario promedio de cuatro mil ochocientos dólares.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "US",
+        "country_name": "ESTADOS UNIDOS",
+        "rank": "6",
+        "stat_value": "4,800",
+        "stat_unit": "USD",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "ESTADOS UNIDOS"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "DE"
+      },
+      {
+        "narration": "Aquí la diferencia entre profesiones es abismal, pero sigue siendo el destino preferido para buscar el sueño americano.",
+        "mood": "tech_navy",
+        "component": "atlas_bars_3d",
+        "country_iso": "US",
+        "country_name": "COMPARATIVA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "far",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [
+          {
+            "country_iso": "GB",
+            "label": "R. Unido",
+            "value": 3800,
+            "display": "3.8k",
+            "color": "#ef4444"
+          },
+          {
+            "country_iso": "DE",
+            "label": "Alemania",
+            "value": 4200,
+            "display": "4.2k",
+            "color": "#facc15"
+          },
+          {
+            "country_iso": "US",
+            "label": "EE.UU.",
+            "value": 4800,
+            "display": "4.8k",
+            "color": "#3b82f6"
+          }
+        ],
+        "highlight": [
+          "SUEÑO"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Dinamarca entra en el puesto cinco, ofreciendo cinco mil doscientos dólares a sus ciudadanos con alta calidad de vida.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "DK",
+        "country_name": "DINAMARCA",
+        "rank": "5",
+        "stat_value": "5,200",
+        "stat_unit": "USD",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "DINAMARCA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "US"
+      },
+      {
+        "narration": "En el puesto cuatro, Noruega destaca con cinco mil quinientos dólares, impulsado por su inmensa riqueza energética y petróleo.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "NO",
+        "country_name": "NORUEGA",
+        "rank": "4",
+        "stat_value": "5,500",
+        "stat_unit": "USD",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "NORUEGA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "DK"
+      },
+      {
+        "narration": "Sus majestuosos fiordos ocultan una de las economías más sólidas y equitativas de todo el continente europeo.",
+        "mood": "cold_blue",
+        "component": "atlas_landmark_scene",
+        "country_iso": "NO",
+        "country_name": "NORUEGA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Geirangerfjord Norway mountains water",
+        "bars": [],
+        "highlight": [
+          "FIORDOS"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Islandia se lleva el tercer puesto con cinco mil ochocientos dólares en una isla volcánica llena de oportunidades.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "IS",
+        "country_name": "ISLANDIA",
+        "rank": "3",
+        "stat_value": "5,800",
+        "stat_unit": "USD",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "ISLANDIA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "NO"
+      },
+      {
+        "narration": "El pequeño Luxemburgo es segundo, con seis mil doscientos dólares, siendo un paraíso financiero en el corazón de Europa.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "LU",
+        "country_name": "LUXEMBURGO",
+        "rank": "2",
+        "stat_value": "6,200",
+        "stat_unit": "USD",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "LUXEMBURGO"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "IS"
+      },
+      {
+        "narration": "¡Y el número uno es Suiza! Aquí el sueldo promedio roza los siete mil dólares mensuales, el más alto.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "CH",
+        "country_name": "SUIZA",
+        "rank": "1",
+        "stat_value": "6,800",
+        "stat_unit": "USD",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "SUIZA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "LU"
+      },
+      {
+        "narration": "Vivir entre los Alpes tiene un precio alto, pero con estos salarios, la vida parece mucho más sencilla.",
+        "mood": "cold_blue",
+        "component": "atlas_landmark_scene",
+        "country_iso": "CH",
+        "country_name": "SUIZA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Matterhorn mountain Swiss Alps Zermatt",
+        "bars": [],
+        "highlight": [
+          "ALPES"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Mira la enorme diferencia entre el top tres mundial y las potencias tradicionales. La brecha es simplemente impresionante.",
+        "mood": "tech_navy",
+        "component": "atlas_bars_3d",
+        "country_iso": "CH",
+        "country_name": "TOP 3 MUNDIAL",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "far",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [
+          {
+            "country_iso": "IS",
+            "label": "Islandia",
+            "value": 5800,
+            "display": "5.8k",
+            "color": "#60a5fa"
+          },
+          {
+            "country_iso": "LU",
+            "label": "Luxemburgo",
+            "value": 6200,
+            "display": "6.2k",
+            "color": "#4ade80"
+          },
+          {
+            "country_iso": "CH",
+            "label": "Suiza",
+            "value": 6800,
+            "display": "6.8k",
+            "color": "#fbbf24"
+          }
+        ],
+        "highlight": [
+          "DIFERENCIA"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Aunque el costo de vida sea elevado, ¿en cuál de estos ocho países elegirías vivir para mejorar tu futuro?",
+        "mood": "sun_gold",
+        "component": "atlas_globe_arcs",
+        "country_iso": "CH",
+        "country_name": "MUNDO",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "FUTURO"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "CH"
+      }
+    ],
+    "pillar": "atlas_geografia_mundial",
+    "id": "HF_20261225_212204_atlas"
   }
 ]
