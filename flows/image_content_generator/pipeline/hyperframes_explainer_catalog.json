@@ -4755,5 +4755,235 @@
     ],
     "pillar": "microbiologia_defensas",
     "id": "HF_20261224_212022_microbio"
+  },
+  {
+    "title": "El impacto de una aguja a la velocidad de la luz 🧵💥",
+    "description": "Descubre qué sucede cuando la física extrema convierte un objeto cotidiano en un arma de destrucción masiva planetaria. ¿Crees que sobreviviríamos? #ciencia #fisica #espacio #apocalipsis #enigmaiq",
+    "first_comment": "Si pudieras viajar a esa velocidad, ¿a qué planeta irías primero? 🚀✨",
+    "mode": "components",
+    "style": "story_world",
+    "scenes": [
+      {
+        "narration": "Una simple aguja a la velocidad de la luz impactando la Tierra causaría una explosión nuclear de proporciones realmente catastróficas.",
+        "mood": "science_teal",
+        "component": "story_world",
+        "world_theme": "deep_space_horizon",
+        "prop_rig": "rocket_orbit_arc",
+        "cloud_intro": true,
+        "highlight": [
+          "EXPLOSIÓN",
+          "NUCLEAR"
+        ],
+        "label": "AMENAZA CINÉTICA",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "300,000 km/s",
+            "x": 540,
+            "y": 800,
+            "anchor_x": 540,
+            "anchor_y": 700
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Aunque solo pese un gramo, al viajar al noventa y nueve por ciento de la velocidad luz, su energía es infinita.",
+        "mood": "tech_navy",
+        "component": "story_world",
+        "world_theme": "editorial_daylight",
+        "prop_rig": "scale_twin_compare",
+        "cloud_intro": false,
+        "highlight": [
+          "ENERGÍA",
+          "INFINITA"
+        ],
+        "label": "MASA VS VELOCIDAD",
+        "params": {
+          "left_label": "1 GRAMO",
+          "right_label": "ENERGÍA",
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "E=mc²",
+            "x": 540,
+            "y": 1400,
+            "anchor_x": 540,
+            "anchor_y": 1200
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Al entrar en la atmósfera, la aguja no se quemaría, simplemente atravesaría el aire como si este no existiera en absoluto.",
+        "mood": "cold_blue",
+        "component": "story_world",
+        "world_theme": "cross_section_earth",
+        "prop_rig": "deep_dive_submersible",
+        "cloud_intro": false,
+        "highlight": [
+          "ATMÓSFERA",
+          "AIRE"
+        ],
+        "label": "PENETRACIÓN TOTAL",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "ruler",
+            "text": "100 km",
+            "x": 800,
+            "y": 900,
+            "height": 400
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "El impacto liberaría instantáneamente una energía equivalente a cuarenta y tres megatones, superando a las bombas atómicas más potentes conocidas.",
+        "mood": "sun_gold",
+        "component": "story_world",
+        "world_theme": "editorial_daylight",
+        "prop_rig": "custom_svg_scene",
+        "cloud_intro": false,
+        "highlight": [
+          "CUARENTA",
+          "MEGATONES"
+        ],
+        "label": "PUNTO CERO",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "TSAR BOMB",
+            "x": 300,
+            "y": 700,
+            "anchor_x": 500,
+            "anchor_y": 900
+          }
+        ],
+        "custom_svg": "<g><circle cx='540' cy='1000' r='300' fill='url(#grad1)' opacity='0.8'/><path d='M540 600 L580 900 L540 1200 L500 900 Z' fill='#FFD700'/><rect x='400' y='1300' width='280' height='20' fill='#333'/><circle cx='540' cy='1000' r='50' fill='#FFF'/><path d='M200 1000 Q540 500 880 1000' stroke='#FFA500' stroke-width='10' fill='none'/><circle cx='300' cy='850' r='20' fill='#FF4500'/><circle cx='780' cy='850' r='20' fill='#FF4500'/><defs><radialGradient id='grad1'><stop offset='0%' stop-color='#FFFF00'/><stop offset='100%' stop-color='#FF0000'/></radialGradient></defs></g>"
+      },
+      {
+        "narration": "Una onda de choque térmica vaporizaría todo en un radio de cien kilómetros, convirtiendo ciudades enteras en ceniza y puro plasma.",
+        "mood": "sun_gold",
+        "component": "story_world",
+        "world_theme": "continent_map",
+        "prop_rig": "continent_flow_and_mountains",
+        "cloud_intro": false,
+        "highlight": [
+          "VAPORIZARÍA",
+          "PLASMA"
+        ],
+        "label": "RADIO DE ACCIÓN",
+        "params": {
+          "continent": "europe",
+          "show_mountains": false,
+          "reverse_flow": false
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "100 km",
+            "x": 540,
+            "y": 1000,
+            "anchor_x": 540,
+            "anchor_y": 1100
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "El suelo se comportaría como un líquido, creando un cráter masivo mientras la corteza terrestre se fractura por la presión.",
+        "mood": "tech_navy",
+        "component": "story_world",
+        "world_theme": "cross_section_earth",
+        "prop_rig": "custom_svg_scene",
+        "cloud_intro": false,
+        "highlight": [
+          "CRÁTER",
+          "LÍQUIDO"
+        ],
+        "label": "FRACTURA CORTEZA",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "counter",
+            "start": 0,
+            "end": 5000,
+            "unit": "km/h",
+            "x": 540,
+            "y": 1500
+          }
+        ],
+        "custom_svg": "<g><path d='M140 1000 Q540 1400 940 1000' fill='none' stroke='#8B4513' stroke-width='20'/><circle cx='540' cy='1200' r='150' fill='#FF4500' opacity='0.6'/><path d='M400 1000 L450 1150 L540 1200 L630 1150 L680 1000' fill='#555'/><rect x='140' y='1000' width='800' height='400' fill='#3d2b1f' opacity='0.3'/><path d='M300 1050 L320 1080' stroke='#FFF' stroke-width='5'/><path d='M760 1050 L740 1080' stroke='#FFF' stroke-width='5'/></g>"
+      },
+      {
+        "narration": "El polvo lanzado a la estratosfera bloquearía la luz del sol durante décadas, provocando un invierno global extremadamente frío y oscuro.",
+        "mood": "sleep_night",
+        "component": "story_world",
+        "world_theme": "deep_space_horizon",
+        "prop_rig": "rocket_orbit_arc",
+        "cloud_intro": false,
+        "highlight": [
+          "INVIERNO",
+          "GLOBAL"
+        ],
+        "label": "COLAPSO CLIMÁTICO",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "-30°C",
+            "x": 400,
+            "y": 900,
+            "anchor_x": 540,
+            "anchor_y": 1000
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "¿Seríamos capaces de detectar un objeto tan pequeño antes de que destruya nuestra civilización? La física no perdona ningún error.",
+        "mood": "science_teal",
+        "component": "story_world",
+        "world_theme": "editorial_daylight",
+        "prop_rig": "custom_svg_scene",
+        "cloud_intro": false,
+        "highlight": [
+          "FÍSICA",
+          "ERROR"
+        ],
+        "label": "REFLEXIÓN FINAL",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "¿DETECTABLE?",
+            "x": 540,
+            "y": 1300,
+            "anchor_x": 540,
+            "anchor_y": 1100
+          }
+        ],
+        "custom_svg": "<g><circle cx='540' cy='1000' r='100' fill='#EEE' stroke='#333' stroke-width='5'/><path d='M540 900 V1100 M440 1000 H640' stroke='#333' stroke-width='2'/><circle cx='540' cy='1000' r='10' fill='#F00'/><path d='M140 1400 H940' stroke='#AAA' stroke-dasharray='10 5'/><text x='480' y='850' font-family='Arial' font-size='40' fill='#333'>RADAR</text></g>"
+      }
+    ],
+    "pillar": "historia_espacio_ingenieria",
+    "id": "HF_20261225_032334_historia"
   }
 ]
