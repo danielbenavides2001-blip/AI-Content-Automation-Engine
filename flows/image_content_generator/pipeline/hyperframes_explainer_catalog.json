@@ -5390,5 +5390,226 @@
     ],
     "pillar": "atlas_geografia_mundial",
     "id": "HF_20261225_212204_atlas"
+  },
+  {
+    "title": "¿Tu cerebro se lava solo? 🧠💦",
+    "description": "Descubre el sistema glinfático: el mecanismo de limpieza profunda que solo funciona mientras duermes. ¿Sientes que piensas mejor tras una buena siesta? #biologia #cerebro #sueño #salud #enigmaiq",
+    "first_comment": "¿Cuántas horas dormiste anoche realmente? 😴👇",
+    "hook_badge": "LAVADO CEREBRAL",
+    "mode": "components",
+    "scenes": [
+      {
+        "narration": "Tu cerebro se encoge por la noche para dejar que un líquido lo lave y elimine toxinas peligrosas.",
+        "mood": "sleep_night",
+        "label": "LAVADO NOCTURNO",
+        "highlight": [
+          "CEREBRO",
+          "ENCOGE"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "brain",
+        "stage_style": "spotlight",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "SHRINK",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Este es el sistema glinfático, una red de limpieza profunda que solo se activa durante el sueño profundo.",
+        "mood": "tech_navy",
+        "label": "RED DE LIMPIEZA",
+        "highlight": [
+          "SISTEMA",
+          "GLINFÁTICO"
+        ],
+        "component": "threejs_neuron_synapse",
+        "asset_id": "",
+        "stage_style": "orbit_ring",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "ACTIVE",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Durante el día, tus neuronas acumulan desechos metabólicos y proteínas tóxicas que pueden dañar tu salud mental permanente.",
+        "mood": "medical_red",
+        "label": "RESIDUOS TÓXICOS",
+        "highlight": [
+          "DESECHOS",
+          "TÓXICAS"
+        ],
+        "component": "cellular_swarm",
+        "asset_id": "",
+        "stage_style": "glass_card",
+        "fx": "warning_slash",
+        "params": {
+          "stat_value": "DANGER",
+          "container_label": "TOXINAS",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": true
+        }
+      },
+      {
+        "narration": "Al dormir, las células cerebrales se contraen, aumentando el espacio entre ellas hasta un sesenta por ciento más.",
+        "mood": "science_teal",
+        "label": "CONTRACCIÓN CELULAR",
+        "highlight": [
+          "SESENTA",
+          "CIENTO"
+        ],
+        "component": "split_compare",
+        "asset_id": "",
+        "stage_style": "orbit_ring",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "60%",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "DÍA",
+          "right_label": "NOCHE",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "El líquido cefalorraquídeo inunda estos túneles, arrastrando la basura microscópica como si fuera un potente lavavajillas biológico.",
+        "mood": "cold_blue",
+        "label": "FLUJO VITAL",
+        "highlight": [
+          "LÍQUIDO",
+          "TÚNELES"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "bloodstream",
+        "stage_style": "hud_radar",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "FLOW",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Si no duermes lo suficiente, estas toxinas se quedan atrapadas, nublando tu memoria y ralentizando tus pensamientos.",
+        "mood": "medical_red",
+        "label": "MEMORIA NUBLADA",
+        "highlight": [
+          "TOXINAS",
+          "ATRAPADAS"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "hi_sleepy",
+        "stage_style": "glass_card",
+        "fx": "warning_slash",
+        "params": {
+          "stat_value": "LOW",
+          "container_label": "SUEÑO",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": true
+        }
+      },
+      {
+        "narration": "Este sistema es diez veces más activo mientras descansas que cuando estás despierto y bajo mucha presión.",
+        "mood": "science_teal",
+        "label": "ACTIVIDAD PICO",
+        "highlight": [
+          "DIEZ",
+          "VECES"
+        ],
+        "component": "wave_spectrum",
+        "asset_id": "",
+        "stage_style": "orbit_ring",
+        "fx": "energy_sparks",
+        "params": {
+          "stat_value": "x10",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Incluso la posición importa, ya que dormir de lado facilita un drenaje mucho más eficiente de estos residuos.",
+        "mood": "tech_navy",
+        "label": "DRENAJE ÓPTIMO",
+        "highlight": [
+          "DORMIR",
+          "LADO"
+        ],
+        "component": "svg_asset_stage",
+        "asset_id": "brain_detailed",
+        "stage_style": "hud_radar",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "SIDE",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Por eso, una noche de descanso reparador se siente como un reinicio completo para toda tu claridad mental.",
+        "mood": "finance_emerald",
+        "label": "RECUPERACIÓN",
+        "highlight": [
+          "REPOSO",
+          "REINICIO"
+        ],
+        "component": "recovery_dial",
+        "asset_id": "",
+        "stage_style": "orbit_ring",
+        "fx": "pulse_ring",
+        "params": {
+          "stat_value": "100%",
+          "container_label": "MENTE",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      },
+      {
+        "narration": "Después de saber esto, ¿seguirás sacrificando tus horas de sueño por ver un episodio más de tu serie?",
+        "mood": "sun_gold",
+        "label": "¿DORMIRÁS MÁS?",
+        "highlight": [
+          "SACRIFICANDO",
+          "SUEÑO"
+        ],
+        "component": "zoom_anatomy_lens",
+        "asset_id": "",
+        "stage_style": "spotlight",
+        "fx": "scanner_beam",
+        "params": {
+          "stat_value": "SLEEP",
+          "container_label": "",
+          "weight_label": "",
+          "left_label": "",
+          "right_label": "",
+          "warning_slash": false
+        }
+      }
+    ],
+    "pillar": "geografia_naturaleza",
+    "id": "HF_20261226_032218_geografi"
   }
 ]
