@@ -5611,5 +5611,241 @@
     ],
     "pillar": "geografia_naturaleza",
     "id": "HF_20261226_032218_geografi"
+  },
+  {
+    "title": "¿Un PUENTE entre Rusia y EE.UU.? 🌉🇷🇺🇺🇸",
+    "description": "El megaproyecto de 80 kilómetros que uniría al mundo por tierra. ¿Crees que el clima o la política son el mayor obstáculo? #ingenieria #geopolitica #rusia #eeuu #enigmaiq",
+    "first_comment": "Si el puente existiera, ¿te atreverías a cruzarlo en pleno invierno? ❄️🚗",
+    "mode": "components",
+    "style": "story_world",
+    "scenes": [
+      {
+        "narration": "Solo ochenta kilómetros separan a estas potencias, pero construir un puente es imposible por razones que desafían la ingeniería moderna.",
+        "mood": "cold_blue",
+        "component": "story_world",
+        "world_theme": "continent_map",
+        "prop_rig": "continent_flow_and_mountains",
+        "cloud_intro": true,
+        "highlight": [
+          "ochenta",
+          "imposible"
+        ],
+        "label": "EL ESTRECHO",
+        "params": {
+          "continent": "world_globe",
+          "show_mountains": false,
+          "reverse_flow": false
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "80 km",
+            "x": 540,
+            "y": 900,
+            "anchor_x": 540,
+            "anchor_y": 850
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "En medio del Estrecho de Bering, dos islas separadas por apenas cuatro kilómetros marcan la frontera real entre Rusia y Estados Unidos.",
+        "mood": "tech_navy",
+        "component": "story_world",
+        "world_theme": "topdown_coast_river",
+        "prop_rig": "custom_svg_scene",
+        "cloud_intro": false,
+        "highlight": [
+          "cuatro",
+          "frontera"
+        ],
+        "label": "ISLAS DIOMEDES",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "map_tag",
+            "text": "RUSIA",
+            "x": 300,
+            "y": 800
+          },
+          {
+            "kind": "map_tag",
+            "text": "EE.UU.",
+            "x": 780,
+            "y": 800
+          }
+        ],
+        "custom_svg": "<g><ellipse cx=\"320\" cy=\"1000\" rx=\"120\" ry=\"180\" fill=\"#4a5568\"/><ellipse cx=\"760\" cy=\"1000\" rx=\"80\" ry=\"120\" fill=\"#718096\"/><path d=\"M540 800 L540 1200\" stroke=\"white\" stroke-dasharray=\"20\" stroke-width=\"4\"/><circle cx=\"320\" cy=\"1000\" r=\"10\" fill=\"#ecc94b\"/><circle cx=\"760\" cy=\"1000\" r=\"10\" fill=\"#ecc94b\"/><rect x=\"440\" y=\"1050\" width=\"200\" height=\"40\" rx=\"20\" fill=\"#ecc94b\"/><text x=\"540\" y=\"1078\" text-anchor=\"middle\" fill=\"black\" font-size=\"24\" font-weight=\"bold\">4 KM</text></g>"
+      },
+      {
+        "narration": "Unir Alaska y Siberia crearía la ruta terrestre más larga del planeta, permitiendo viajar en auto desde Londres hasta Nueva York.",
+        "mood": "sun_gold",
+        "component": "story_world",
+        "world_theme": "continent_map",
+        "prop_rig": "continent_flow_and_mountains",
+        "cloud_intro": false,
+        "highlight": [
+          "ruta",
+          "larga"
+        ],
+        "label": "SUPER AUTOPISTA",
+        "params": {
+          "continent": "north_america",
+          "show_mountains": true,
+          "reverse_flow": true
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "LONDRES-NY",
+            "x": 540,
+            "y": 1400,
+            "anchor_x": 540,
+            "anchor_y": 1300
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Aunque el mar tiene solo cincuenta metros de profundidad, el lecho marino está compuesto por permafrost inestable y fango movedizo peligroso.",
+        "mood": "science_teal",
+        "component": "story_world",
+        "world_theme": "cross_section_earth",
+        "prop_rig": "deep_dive_submersible",
+        "cloud_intro": false,
+        "highlight": [
+          "cincuenta",
+          "peligroso"
+        ],
+        "label": "EL ABISMO",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "ruler",
+            "text": "50 m",
+            "x": 800,
+            "y": 1000,
+            "height": 400
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Las temperaturas caen a cincuenta grados bajo cero, creando bloques de hielo gigantescos que golpearían los pilares con fuerza demoledora.",
+        "mood": "cold_blue",
+        "component": "story_world",
+        "world_theme": "ocean_day",
+        "prop_rig": "custom_svg_scene",
+        "cloud_intro": false,
+        "highlight": [
+          "hielo",
+          "demoledora"
+        ],
+        "label": "CLIMA ÁRTICO",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "-50°C",
+            "x": 250,
+            "y": 700,
+            "anchor_x": 300,
+            "anchor_y": 800
+          }
+        ],
+        "custom_svg": "<g><rect x=\"480\" y=\"600\" width=\"120\" height=\"820\" fill=\"#cbd5e0\"/><path d=\"M200 1200 Q400 1100 600 1250 T1000 1200\" fill=\"none\" stroke=\"#a0aec0\" stroke-width=\"8\"/><path d=\"M300 1150 L500 1100 L700 1200 L400 1300 Z\" fill=\"white\" opacity=\"0.9\"/><path d=\"M600 1180 L850 1120 L900 1250 Z\" fill=\"white\" opacity=\"0.8\"/><rect x=\"460\" y=\"1350\" width=\"160\" height=\"40\" fill=\"#ecc94b\"/><text x=\"540\" y=\"1378\" text-anchor=\"middle\" fill=\"black\" font-size=\"20\" font-weight=\"bold\">IMPACTO DE HIELO</text></g>"
+      },
+      {
+        "narration": "Además del clima extremo, no existen carreteras ni trenes en miles de kilómetros a la redonda en ambos extremos del puente.",
+        "mood": "tech_navy",
+        "component": "story_world",
+        "world_theme": "editorial_daylight",
+        "prop_rig": "scale_twin_compare",
+        "cloud_intro": false,
+        "highlight": [
+          "carreteras",
+          "kilómetros"
+        ],
+        "label": "AISLAMIENTO",
+        "params": {
+          "left_label": "SIBERIA",
+          "right_label": "ALASKA",
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "VACÍO",
+            "x": 540,
+            "y": 1100,
+            "anchor_x": 540,
+            "anchor_y": 1000
+          }
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "El costo superaría los cien mil millones de dólares, una inversión colosal que ninguna nación está dispuesta a financiar actualmente.",
+        "mood": "sun_gold",
+        "component": "story_world",
+        "world_theme": "editorial_daylight",
+        "prop_rig": "custom_svg_scene",
+        "cloud_intro": false,
+        "highlight": [
+          "cien mil",
+          "millones"
+        ],
+        "label": "COSTO TOTAL",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "counter",
+            "start": 0,
+            "end": 105,
+            "unit": "B USD",
+            "x": 540,
+            "y": 1400
+          }
+        ],
+        "custom_svg": "<g><rect x=\"300\" y=\"900\" width=\"480\" height=\"300\" fill=\"#2f855a\" rx=\"10\"/><rect x=\"320\" y=\"920\" width=\"440\" height=\"260\" fill=\"none\" stroke=\"#48bb78\" stroke-width=\"4\"/><circle cx=\"540\" cy=\"1050\" r=\"80\" fill=\"#276749\"/><text x=\"540\" y=\"1070\" text-anchor=\"middle\" fill=\"#9ae6b4\" font-size=\"60\" font-weight=\"bold\">$</text><path d=\"M280 950 L320 950 M760 950 L800 950\" stroke=\"#ecc94b\" stroke-width=\"10\"/></g>"
+      },
+      {
+        "narration": "Físicamente es posible, pero ¿crees que la política mundial permitirá algún día que crucemos este estrecho caminando libremente?",
+        "mood": "sleep_night",
+        "component": "story_world",
+        "world_theme": "deep_space_horizon",
+        "prop_rig": "rocket_orbit_arc",
+        "cloud_intro": false,
+        "highlight": [
+          "política",
+          "libremente"
+        ],
+        "label": "¿SUEÑO O REALIDAD?",
+        "params": {
+          "continent": "world_globe"
+        },
+        "callouts": [
+          {
+            "kind": "pill",
+            "text": "¿2050?",
+            "x": 540,
+            "y": 950,
+            "anchor_x": 540,
+            "anchor_y": 890
+          }
+        ],
+        "custom_svg": ""
+      }
+    ],
+    "pillar": "historia_espacio_ingenieria",
+    "id": "HF_20261226_201043_historia"
   }
 ]
