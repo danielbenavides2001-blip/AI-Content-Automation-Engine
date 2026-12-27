@@ -6233,5 +6233,159 @@
     ],
     "pillar": "atlas_geografia_mundial",
     "id": "HF_20261227_025136_atlas"
+  },
+  {
+    "title": "¡Por qué tu Piel se pone de Gallina! 🐓❄️",
+    "description": "Tu cuerpo intenta protegerte de un peligro que ya no existe. Descubre el mecanismo evolutivo detrás de este fenómeno.\n¿Alguna vez te ha pasado sin tener frío?\n#pieldegallina #curiosidades #biologia #cuerpo #enigmaiq",
+    "first_comment": "¿Te sucede muy seguido o casi nunca? 🧐",
+    "visual_palette": {
+      "bg_top": "#1a1a2e",
+      "bg_mid": "#16213e",
+      "bg_bot": "#0f3460",
+      "accent_hex": "#e94560",
+      "accent_rgb": "233, 69, 96",
+      "backdrop_mode": "bokeh"
+    },
+    "mode": "atelier_canvas",
+    "style": "atelier_canvas",
+    "archetype": "macro_anatomy",
+    "voice_rate": "+17%",
+    "inter_pad": 0.04,
+    "id": "HF_20261227_204329_macro_",
+    "scenes": [
+      {
+        "id": "sc01",
+        "narration": "Tu piel reacciona en segundos ante un estímulo, pero esto no es un simple error. Es un reflejo antiguo que tu cuerpo ha conservado durante millones de años.",
+        "visual_brief": "Primer plano macro extremo de la superficie de la piel humana. Vemos los poros dilatándose y los vellos erizándose en cámara lenta. Gradiente radial cálido de fondo.",
+        "callout_text": "REFLEJO ANTIGUO",
+        "callout_sub": "ESTÍMULO INMEDIATO",
+        "sfx_events": [
+          {
+            "kind": "swoosh",
+            "ratio": 0.05,
+            "vol": 0.3
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.8,
+            "vol": 0.25
+          }
+        ]
+      },
+      {
+        "id": "sc02",
+        "narration": "Todo empieza en el sistema nervioso simpático. Cuando sientes frío o miedo, tu cerebro envía una descarga eléctrica a los diminutos músculos llamados erectores del pelo.",
+        "visual_brief": "Corte transversal anatómico de la dermis. Un impulso eléctrico brillante viaja por una fibra nerviosa hasta llegar a un músculo pequeño conectado al folículo piloso.",
+        "callout_text": "IMPULSO ELÉCTRICO",
+        "callout_sub": "SISTEMA NERVIOSO",
+        "sfx_events": [
+          {
+            "kind": "drip",
+            "ratio": 0.2,
+            "vol": 0.2
+          },
+          {
+            "kind": "weave",
+            "ratio": 0.7,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc03",
+        "narration": "Estos músculos se contraen de forma instantánea. Al hacerlo, tiran de la base del vello, obligándolo a ponerse completamente vertical sobre la superficie de tu piel.",
+        "visual_brief": "Zoom a la animación 3D del músculo erector contrayéndose. Se ve la fibra muscular acortándose y el vello pasando de una posición horizontal a vertical.",
+        "callout_text": "CONTRACCIÓN",
+        "callout_sub": "MÚSCULO ERECTOR",
+        "sfx_events": [
+          {
+            "kind": "crunch",
+            "ratio": 0.4,
+            "vol": 0.35
+          },
+          {
+            "kind": "stitch",
+            "ratio": 0.9,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc04",
+        "narration": "Antiguamente, esto servía para dos cosas vitales. Primero, atrapar una capa de aire caliente cerca de la piel para mantener el calor corporal en climas gélidos.",
+        "visual_brief": "Animación de una capa de aire invisible (representada con partículas brillantes) quedando atrapada entre los vellos erizados, creando un escudo térmico.",
+        "callout_text": "ESCUDO TÉRMICO",
+        "callout_sub": "CAPA DE AIRE",
+        "sfx_events": [
+          {
+            "kind": "wind",
+            "ratio": 0.3,
+            "vol": 0.38
+          },
+          {
+            "kind": "ice",
+            "ratio": 0.8,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc05",
+        "narration": "Segundo, para parecer más grande y amenazante ante un depredador. Nuestros ancestros peludos usaban esto para intimidar a otros animales en situaciones de peligro extremo.",
+        "visual_brief": "Comparación visual: un humano erizando su vello vs un animal peludo inflando su pelaje para verse más grande. Siluetas estilizadas en contraste.",
+        "callout_text": "INTIMIDACIÓN",
+        "callout_sub": "SUPERVIVENCIA",
+        "sfx_events": [
+          {
+            "kind": "swoosh",
+            "ratio": 0.1,
+            "vol": 0.3
+          },
+          {
+            "kind": "crunch",
+            "ratio": 0.6,
+            "vol": 0.25
+          }
+        ]
+      },
+      {
+        "id": "sc06",
+        "narration": "Hoy en día, apenas tenemos vello corporal, por lo que este mecanismo ya no nos mantiene calientes ni nos ayuda a ganar peleas, es un residuo evolutivo.",
+        "visual_brief": "Cámara macro enfocando un brazo humano con vello corto. El fondo muestra una línea de tiempo difuminada que retrocede hacia el pasado.",
+        "callout_text": "RESIDUO EVOLUTIVO",
+        "callout_sub": "TECNOLOGÍA BIOLÓGICA",
+        "sfx_events": [
+          {
+            "kind": "pop",
+            "ratio": 0.4,
+            "vol": 0.2
+          },
+          {
+            "kind": "dig",
+            "ratio": 0.9,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc07",
+        "narration": "Es fascinante cómo tu cuerpo aún guarda secretos de tu pasado animal. ¿Te gustaría saber qué otros vestigios evolutivos escondes bajo tu piel? Comenta qué parte te sorprendió más.",
+        "visual_brief": "La piel vuelve a su estado normal. El encuadre se aleja mostrando todo el brazo mientras las luces del bokeh se intensifican. Texto final de invitación.",
+        "callout_text": "¡COMENTA TU OPINIÓN!",
+        "callout_sub": "SECRETOS BIOLÓGICOS",
+        "sfx_events": [
+          {
+            "kind": "swoosh",
+            "ratio": 0.2,
+            "vol": 0.38
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.9,
+            "vol": 0.3
+          }
+        ]
+      }
+    ]
   }
 ]
