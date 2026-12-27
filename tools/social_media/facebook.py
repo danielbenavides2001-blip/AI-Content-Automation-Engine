@@ -30,11 +30,13 @@ class FacebookTool(BaseModelTool):
         self,
         file_path: Path,
         title: str = "",
-        description: str = ""
+        description: str = "",
+        scheduled_publish_time: Optional[int] = None,
     ) -> str:
         """
         Uploads a vertical Reel to Facebook Page using the official Meta Video Reels API:
         POST /{page_id}/video_reels (start -> transfer -> finish).
+        If scheduled_publish_time (future Unix timestamp) is supplied, schedules as SCHEDULED.
         """
         if not file_path.exists():
             raise FileNotFoundError(f"Reel video file not found: {file_path}")
@@ -73,10 +75,12 @@ class FacebookTool(BaseModelTool):
                     "upload_phase": "finish",
                     "access_token": self.access_token,
                     "video_id": video_id,
-                    "video_state": "PUBLISHED",
+                    "video_state": "SCHEDULED" if scheduled_publish_time else "PUBLISHED",
                     "description": description,
-                    "title": title
+                    "title": title,
                 }
+                if scheduled_publish_time:
+                    finish_payload["scheduled_publish_time"] = int(scheduled_publish_time)
                 finish_res = requests.post(f"{self.base_url}/{self.page_id}/video_reels", json=finish_payload)
                 finish_res.raise_for_status()
                 Messenger.success(f"🎉 Reel published successfully! Video ID: {video_id}")

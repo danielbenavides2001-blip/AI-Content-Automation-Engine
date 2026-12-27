@@ -32,6 +32,11 @@ from flows.image_content_generator.hyperframes_components.world_atlas import (
     LANDMARK_CATALOG,
     load_countries_compact,
 )
+from flows.image_content_generator.hyperframes_components.atelier_canvas_engine import (
+    ATELIER_ARCHETYPES,
+    build_atelier_canvas_project,
+    generate_atelier_canvas_episode,
+)
 
 HF_PROJECT_DIR = BASE_DIR / "flows" / "image_content_generator" / "hyperframes_project"
 CATALOG_FILE = BASE_DIR / "flows" / "image_content_generator" / "pipeline" / "hyperframes_explainer_catalog.json"
@@ -1721,7 +1726,7 @@ def produce_fast_ffmpeg_explainer(ep: dict, fps: int = 30, include_bgm: bool = F
     return out_mp4
 
 
-def produce_hyperframes_explainer(ep: dict, fps: int = 30, quality: str = "looks", include_bgm: bool = False) -> Path:
+def produce_hyperframes_explainer(ep: dict, fps: int = 30, quality: str = "looks", include_bgm: bool = False, build_only: bool = False) -> Path:
     t0 = time.time()
     work_dir = BASE_DIR / "scratch" / "hf_explainer" / ep["id"]
     if work_dir.exists():
@@ -1730,11 +1735,19 @@ def produce_hyperframes_explainer(ep: dict, fps: int = 30, quality: str = "looks
 
     Messenger.info(f"\n🎨 [HYPERFRAMES 2D EXPLAINER] Produciendo: {ep['id']} — {ep['title']}")
     voice_wav = work_dir / "voice_master.wav"
-    scene_durs, total_dur, word_events = synthesize_explainer_audio(ep["scenes"], work_dir, voice_wav)
+    v_rate = ep.get("voice_rate", "+17%" if ep.get("mode") == "atelier_canvas" else "+15%")
+    v_pad = float(ep.get("inter_pad", 0.04 if ep.get("mode") == "atelier_canvas" else 0.08))
+    scene_durs, total_dur, word_events = synthesize_explainer_audio(ep["scenes"], work_dir, voice_wav, rate=v_rate, pitch="-2Hz", inter_pad=v_pad)
     Messenger.success(f"🎙️ Audio listo: {total_dur:.2f}s ({len(ep['scenes'])} escenas, {len(word_events)} palabras)")
 
+    is_atelier_mode = ep.get("mode") == "atelier_canvas" or any(sc.get("scene_js") for sc in ep.get("scenes", []))
     is_component_mode = ep.get("mode") == "components" or any(sc.get("component") or sc.get("asset_id") for sc in ep.get("scenes", []))
-    if is_component_mode:
+    if is_atelier_mode:
+        if HF_PROJECT_DIR.exists():
+            shutil.rmtree(HF_PROJECT_DIR, ignore_errors=True)
+        HF_PROJECT_DIR.mkdir(parents=True, exist_ok=True)
+        proj_dir = build_atelier_canvas_project(ep, scene_durs, total_dur, word_events, voice_wav, HF_PROJECT_DIR, fps=fps)
+    elif is_component_mode:
         if HF_PROJECT_DIR.exists():
             shutil.rmtree(HF_PROJECT_DIR, ignore_errors=True)
         HF_PROJECT_DIR.mkdir(parents=True, exist_ok=True)
@@ -1747,6 +1760,10 @@ def produce_hyperframes_explainer(ep: dict, fps: int = 30, quality: str = "looks
     chk = subprocess.run([*hf_cmd, "check", "--json"], cwd=str(proj_dir), capture_output=True, text=True)
     if chk.returncode != 0:
         Messenger.warning(f"⚠️ Check reportó hallazgos:\n{chk.stdout[:800]}\n{chk.stderr[:400]}")
+
+    if build_only:
+        Messenger.success(f"✅ Proyecto listo para inspección (build-only): {proj_dir} ({total_dur:.2f}s)")
+        return proj_dir
 
     out_mp4 = OUT_DIR / f"{ep['id']}.mp4"
     Messenger.info(f"🎬 Renderizando con HyperFrames ({fps} fps, quality={quality})...")
@@ -1774,13 +1791,14 @@ def main():
     import argparse
     parser = argparse.ArgumentParser(description="2D Vector Explainer Engine via HyperFrames (PC-free Cloud Automation)")
     parser.add_argument("--topic", type=str, default="", help="Tema específico para generar")
-    parser.add_argument("--style", type=str, default="auto", choices=["auto", "world_atlas", "story_world", "components"], help="Estilo visual: world_atlas (Globo 3D+países+monumentos), story_world (documental 2D), components (SVG+3D), o auto (rota los 3)")
+    parser.add_argument("--style", type=str, default="atelier_canvas", choices=["auto", "atelier_canvas", "macro_anatomy", "inside_diorama", "paradox_experiment", "world_atlas", "story_world", "components"], help="Estilo visual: atelier_canvas (rota los 3 formatos virales Canvas2D+SFX), macro_anatomy, inside_diorama, paradox_experiment, world_atlas, story_world, components")
     parser.add_argument("--episode-json", type=str, default="", help="Ruta a JSON de episodio pre-armado (ej. con imágenes de Flow MCP)")
     parser.add_argument("--episode-id", type=str, default="", help="Re-renderizar un episodio del catálogo")
     parser.add_argument("--fps", type=int, default=30, help="Frame rate (default 30, optional 60)")
     parser.add_argument("--quality", type=str, default="looks", help="HyperFrames quality: draft|looks|delivery")
     parser.add_argument("--with-bgm", action="store_true", help="Incluir música de fondo (desactivada por defecto)")
     parser.add_argument("--fast-render", action="store_true", help="Renderizado rápido FFmpeg en paralelo (ideal para escenas con imágenes de Flow)")
+    parser.add_argument("--build-only", action="store_true", help="Solo construir y validar con hyperframes check (sin render MP4 ni upload)")
     parser.add_argument("--upload", action="store_true", help="Publicar en Facebook Reels")
     args = parser.parse_args()
 
@@ -1793,20 +1811,35 @@ def main():
 
     if not ep:
         past = _load_past_titles() + [e.get("title", "") for e in catalog]
-        last_style = catalog[-1].get("style", "components") if catalog else "components"
-        cycle = {"components": "story_world", "story_world": "world_atlas", "world_atlas": "components"}
-        chosen_style = cycle.get(last_style, "world_atlas") if args.style == "auto" else args.style
+        requested_style = args.style
+        if requested_style in ("auto", "atelier_canvas", "macro_anatomy", "inside_diorama", "paradox_experiment"):
+            top_examples = _fetch_page_top_performers()
+            if requested_style in ATELIER_ARCHETYPES:
+                chosen_arch = requested_style
+            else:
+                last_arch = next((e.get("archetype") for e in reversed(catalog) if e.get("archetype") in ATELIER_ARCHETYPES), None)
+                arch_cycle = {
+                    "macro_anatomy": "inside_diorama",
+                    "inside_diorama": "paradox_experiment",
+                    "paradox_experiment": "macro_anatomy",
+                }
+                chosen_arch = arch_cycle.get(last_arch, "macro_anatomy")
+            Messenger.info(f"✨ Generando Reel viral Atelier Canvas2D (arquetipo={chosen_arch}) con SFX táctiles...")
+            ep = generate_atelier_canvas_episode(past, archetype=chosen_arch, topic_hint=args.topic.strip(), top_examples=top_examples)
+            chosen_style = "world_atlas" if not ep else "atelier_canvas"
+        else:
+            chosen_style = requested_style
 
         topic_req = args.topic.strip()
         viral_comment = ""
-        if not topic_req:
+        if not ep and not topic_req:
             top_examples = _fetch_page_top_performers()
             v_topic, v_hook, v_cmt = _select_viral_concept(chosen_style, past, top_examples)
             if v_topic:
                 topic_req = f"{v_topic} (Gancho de apertura obligatorio <3s: {v_hook})" if v_hook else v_topic
                 viral_comment = v_cmt
 
-        if chosen_style == "world_atlas":
+        if not ep and chosen_style == "world_atlas":
             Messenger.info("🌐 Generando guión + Globo 3D + siluetas reales de países con Gemini...")
             ep = generate_world_atlas_episode(past, topic_hint=topic_req)
             if not ep:
@@ -1821,19 +1854,24 @@ def main():
             Messenger.info("🧠 Generando guión + diagramas 2D SVG animados + 3D con Gemini...")
             ep = generate_explainer_episode(past, topic_hint=topic_req)
         if not ep:
-            Messenger.error("❌ No se pudo generar el guión/diagramas 2D con Gemini.")
+            Messenger.error("❌ No se pudo generar el guión/escenas con Gemini.")
             sys.exit(1)
         if not ep.get("first_comment") and viral_comment:
             ep["first_comment"] = viral_comment
-        catalog.append(ep)
-        CATALOG_FILE.write_text(json.dumps(catalog, indent=2, ensure_ascii=False), encoding="utf-8")
+
+        # Compact catalog record (avoid storing huge scene_js blobs in Git history)
+        catalog_entry = {k: v for k, v in ep.items() if k != "scenes"}
+        catalog_entry["scenes"] = [{k: v for k, v in sc.items() if k != "scene_js"} for sc in ep.get("scenes", [])]
+        if not args.build_only:
+            catalog.append(catalog_entry)
+            CATALOG_FILE.write_text(json.dumps(catalog[-40:], indent=2, ensure_ascii=False), encoding="utf-8")
 
     if args.fast_render and all(sc.get("image_path") and Path(sc["image_path"]).exists() for sc in ep.get("scenes", [])):
         out_mp4 = produce_fast_ffmpeg_explainer(ep, fps=args.fps, include_bgm=args.with_bgm)
     else:
-        out_mp4 = produce_hyperframes_explainer(ep, fps=args.fps, quality=args.quality, include_bgm=args.with_bgm)
+        out_mp4 = produce_hyperframes_explainer(ep, fps=args.fps, quality=args.quality, include_bgm=args.with_bgm, build_only=args.build_only)
 
-    if args.upload and out_mp4.exists():
+    if args.upload and not args.build_only and out_mp4.exists():
         fb = FacebookTool(
             page_id=os.getenv("FACEBOOK_PAGE_ID", "").strip(),
             access_token=os.getenv("FACEBOOK_PAGE_ACCESS_TOKEN", "").strip(),

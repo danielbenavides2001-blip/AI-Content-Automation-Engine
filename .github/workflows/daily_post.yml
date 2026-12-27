@@ -1,4 +1,4 @@
-name: Daily Content Automation (HyperFrames 2D Components)
+name: Daily Content Automation (HyperFrames Atelier Canvas2D)
 
 on:
   schedule:
@@ -22,10 +22,10 @@ on:
         type: string
         default: '1'
       force_style:
-        description: 'auto (rota) | world_atlas (Globo 3D+países) | story_world (documental 2D) | components (SVG+3D)'
+        description: 'atelier_canvas (rota 3 formatos virales) | macro_anatomy | inside_diorama | paradox_experiment | world_atlas'
         required: false
         type: string
-        default: 'auto'
+        default: 'atelier_canvas'
 
 jobs:
   post-content:
@@ -113,8 +113,8 @@ jobs:
               TOPIC_ARG=(--topic "$TOPIC_INPUT")
             fi
             STYLE_INPUT="${{ github.event.inputs.force_style }}"
-            STYLE_VAL="${STYLE_INPUT:-auto}"
-            echo "🎨 GENERATING HYPERFRAMES COMPONENT REEL IN GITHUB ACTIONS CLOUD (style=$STYLE_VAL)..."
+            STYLE_VAL="${STYLE_INPUT:-atelier_canvas}"
+            echo "✨ GENERATING HYPERFRAMES ATELIER CANVAS2D REEL IN GITHUB ACTIONS CLOUD (style=$STYLE_VAL)..."
             poetry run python flows/image_content_generator/pipeline/hyperframes_explainer_engine.py --fps 30 --quality looks --style "$STYLE_VAL" --upload "${TOPIC_ARG[@]}"
             sleep 5
           fi
