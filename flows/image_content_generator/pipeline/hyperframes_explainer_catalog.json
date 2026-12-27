@@ -5847,5 +5847,391 @@
     ],
     "pillar": "historia_espacio_ingenieria",
     "id": "HF_20261226_201043_historia"
+  },
+  {
+    "title": "💰 8 Países para vivir como un REY con 500 dólares en 2024",
+    "description": "Descubre los destinos más económicos del planeta para vivir con lujos y poco presupuesto. ¿Te mudarías a alguno de estos lugares? #Viajes #Curiosidades #enigmaiq #Economia #VivirMejor",
+    "first_comment": "Si tuvieras 500 dólares mensuales asegurados, ¿en cuál de estos países te gustaría vivir? ✈️👇",
+    "mode": "components",
+    "style": "world_atlas",
+    "scenes": [
+      {
+        "narration": "En estos ocho países puedes vivir como un millonario con solo quinientos dólares mensuales, donde el lujo es sorprendentemente accesible.",
+        "mood": "sun_gold",
+        "component": "atlas_globe_arcs",
+        "country_iso": "CH",
+        "country_name": "EL MUNDO",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "MILLONARIO",
+          "ACCESIBLE"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "En el puesto número ocho está Indonesia. Un paraíso tropical donde islas como Bali ofrecen villas de lujo a precios increíbles.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "ID",
+        "country_name": "INDONESIA",
+        "rank": "8",
+        "stat_value": "650",
+        "stat_unit": "USD/mes",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "INDONESIA",
+          "VILLAS"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "CH"
+      },
+      {
+        "narration": "Playas de arena blanca y selvas exóticas te esperan en este archipiélago que es el sueño de cualquier nómada digital hoy.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "ID",
+        "country_name": "INDONESIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Bali tropical beach luxury villa drone shot",
+        "bars": [],
+        "highlight": [
+          "PARAÍSO",
+          "NÓMADA"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "El puesto siete lo ocupa Vietnam. Famoso por su vibrante cultura y una de las gastronomías más baratas y deliciosas del mundo.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "VN",
+        "country_name": "VIETNAM",
+        "rank": "7",
+        "stat_value": "600",
+        "stat_unit": "USD/mes",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "VIETNAM",
+          "BARATAS"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "ID"
+      },
+      {
+        "narration": "En el sexto lugar, Egipto. Más allá de sus pirámides, su moneda actual permite que un presupuesto pequeño rinda una fortuna entera.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "EG",
+        "country_name": "EGIPTO",
+        "rank": "6",
+        "stat_value": "550",
+        "stat_unit": "USD/mes",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "EGIPTO",
+          "FORTUNA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "VN"
+      },
+      {
+        "narration": "Puedes disfrutar de cruceros por el Nilo y visitas a templos milenarios mientras pagas rentas de solo ciento cincuenta dólares mensuales.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "EG",
+        "country_name": "EGIPTO",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Great Pyramids of Giza Egypt sunset",
+        "bars": [],
+        "highlight": [
+          "CRUCEROS",
+          "RENTAS"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "En el quinto lugar está Laos. Este tesoro escondido del sudeste asiático destaca por su ritmo lento y precios extremadamente bajos.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "LA",
+        "country_name": "LAOS",
+        "rank": "5",
+        "stat_value": "500",
+        "stat_unit": "USD/mes",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "LAOS",
+          "BAJOS"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "EG"
+      },
+      {
+        "narration": "Observa la diferencia de costo mensual: mientras en Estados Unidos necesitas tres mil dólares, en Laos vives cómodamente con solo quinientos.",
+        "mood": "tech_navy",
+        "component": "atlas_bars_3d",
+        "country_iso": "LA",
+        "country_name": "LAOS",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [
+          {
+            "country_iso": "US",
+            "label": "EE.UU.",
+            "value": 3000,
+            "display": "3000",
+            "color": "#ef4444"
+          },
+          {
+            "country_iso": "LA",
+            "label": "LAOS",
+            "value": 500,
+            "display": "500",
+            "color": "#22c55e"
+          }
+        ],
+        "highlight": [
+          "DIFERENCIA",
+          "CÓMODAMENTE"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "El puesto cuatro es para Uzbekistán. Una joya de la Ruta de la Seda con arquitectura majestuosa y costos de vida mínimos.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "UZ",
+        "country_name": "UZBEKISTÁN",
+        "rank": "4",
+        "stat_value": "480",
+        "stat_unit": "USD/mes",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "UZBEKISTÁN",
+          "MAJESTUOSA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "LA"
+      },
+      {
+        "narration": "En el tercer lugar, Nepal. El techo del mundo ofrece una vida espiritual y tranquila con gastos mensuales realmente reducidos.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "NP",
+        "country_name": "NEPAL",
+        "rank": "3",
+        "stat_value": "450",
+        "stat_unit": "USD/mes",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "NEPAL",
+          "REDUCIDOS"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "UZ"
+      },
+      {
+        "narration": "Sus impresionantes vistas al Everest y templos antiguos son accesibles para cualquier persona con un presupuesto de mochilero o jubilado.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "NP",
+        "country_name": "NEPAL",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Himalayas Everest mountain range Nepal",
+        "bars": [],
+        "highlight": [
+          "EVEREST",
+          "PRESUPUESTO"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "En el puesto número dos está Pakistán. Con un costo de vida bajísimo, este país ofrece paisajes montañosos y hospitalidad inigualable.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "PK",
+        "country_name": "PAKISTÁN",
+        "rank": "2",
+        "stat_value": "400",
+        "stat_unit": "USD/mes",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "PAKISTÁN",
+          "BAJÍSIMO"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "NP"
+      },
+      {
+        "narration": "Y en el puesto número uno, la India. El país de los contrastes donde tu poder adquisitivo se multiplica exponencialmente cada día.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "IN",
+        "country_name": "INDIA",
+        "rank": "1",
+        "stat_value": "350",
+        "stat_unit": "USD/mes",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "INDIA",
+          "MULTIPLICA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "PK"
+      },
+      {
+        "narration": "Desde palacios en Rajastán hasta playas en Goa, la India ofrece una calidad de vida real a un precio imbatible para extranjeros.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "IN",
+        "country_name": "INDIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "taj_mahal_india",
+        "media_query": "Taj Mahal India sunrise reflection",
+        "bars": [],
+        "highlight": [
+          "PALACIOS",
+          "IMBATIBLE"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Mira la renta: mientras en Londres pagas dos mil dólares, en la India consigues apartamentos increíbles por apenas ciento ochenta dólares.",
+        "mood": "tech_navy",
+        "component": "atlas_bars_3d",
+        "country_iso": "IN",
+        "country_name": "INDIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [
+          {
+            "country_iso": "GB",
+            "label": "LONDRES",
+            "value": 2000,
+            "display": "2000",
+            "color": "#ef4444"
+          },
+          {
+            "country_iso": "IN",
+            "label": "INDIA",
+            "value": 180,
+            "display": "180",
+            "color": "#22c55e"
+          }
+        ],
+        "highlight": [
+          "RENTA",
+          "INCREÍBLES"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "¿En cuál de estos destinos te gustaría retirarte hoy mismo para vivir como un rey? Cuéntanos en los comentarios.",
+        "mood": "sun_gold",
+        "component": "atlas_globe_arcs",
+        "country_iso": "CH",
+        "country_name": "TU DESTINO",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "RETIRARTE",
+          "COMENTARIOS"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "IN"
+      }
+    ],
+    "pillar": "atlas_geografia_mundial",
+    "id": "HF_20261227_025136_atlas"
   }
 ]
