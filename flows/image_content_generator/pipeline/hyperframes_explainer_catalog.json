@@ -6387,5 +6387,178 @@
         ]
       }
     ]
+  },
+  {
+    "title": "El aire acondicionado natural de las termitas 🐜❄️",
+    "description": "Descubre cómo estos insectos mantienen su hogar fresco a cuarenta grados sin usar electricidad. 🏗️ Una obra maestra de ingeniería animal que humilla a nuestros rascacielos. ¿Vivirías en una casa así? #enigmaiq #ingenieria #naturaleza #curiosidades #termitas",
+    "first_comment": "¿Sabías que sus muros son tan duros como el concreto? 🧱🐜",
+    "visual_palette": {
+      "bg_top": "#D2691E",
+      "bg_mid": "#8B4513",
+      "bg_bot": "#3E2723",
+      "accent_hex": "#00E5FF",
+      "accent_rgb": "0, 229, 255",
+      "backdrop_mode": "atelier"
+    },
+    "mode": "atelier_canvas",
+    "style": "atelier_canvas",
+    "archetype": "inside_diorama",
+    "voice_rate": "+17%",
+    "inter_pad": 0.04,
+    "id": "HF_20261228_033742_inside",
+    "scenes": [
+      {
+        "id": "sc01",
+        "narration": "Imagina vivir bajo un sol abrasador de cuarenta grados sin electricidad pero disfrutando de una brisa fresca de veinticinco grados durante todo el día.",
+        "visual_brief": "Un sol radiante sobre una sabana seca. La cámara desciende hasta un termitero gigante. Un termómetro digital sobre el suelo marca CUARENTA GRADOS.",
+        "callout_text": "40 °C EXTERIOR",
+        "callout_sub": "SOL DESÉRTICO",
+        "sfx_events": [
+          {
+            "kind": "swoosh",
+            "ratio": 0.1,
+            "vol": 0.3
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.8,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc02",
+        "narration": "Esta no es una simple montaña de barro sino una obra maestra de ingeniería con ocho metros de altura y millones de habitantes organizados.",
+        "visual_brief": "Corte transversal vertical del termitero. Se revelan miles de túneles internos. Píldoras de texto señalan la altura total de ocho metros.",
+        "callout_text": "8 METROS",
+        "callout_sub": "ALTURA RÉCORD",
+        "sfx_events": [
+          {
+            "kind": "slice",
+            "ratio": 0.05,
+            "vol": 0.38
+          },
+          {
+            "kind": "weave",
+            "ratio": 0.6,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc03",
+        "narration": "Al cortar el nido vemos un laberinto perfecto donde el aire caliente sube por una chimenea central impulsado únicamente por el calor corporal.",
+        "visual_brief": "Zoom al centro del termitero. Flechas rojas animadas fluyen hacia arriba por un conducto central ancho. Pequeñas partículas de calor ascienden.",
+        "callout_text": "EFECTO CHIMENEA",
+        "callout_sub": "CONVECCIÓN NATURAL",
+        "sfx_events": [
+          {
+            "kind": "wind",
+            "ratio": 0.2,
+            "vol": 0.25
+          },
+          {
+            "kind": "swoosh",
+            "ratio": 0.7,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc04",
+        "narration": "Mientras el aire viciado escapa por arriba túneles profundos succionan aire fresco del subsuelo que se enfría al pasar por canales de barro húmedo.",
+        "visual_brief": "La cámara baja al subsuelo. Flechas azul neón entran por la base. El aire atraviesa pasajes estrechos cerca de la humedad de la tierra.",
+        "callout_text": "25 °C INTERIOR",
+        "callout_sub": "AIRE FILTRADO",
+        "sfx_events": [
+          {
+            "kind": "drip",
+            "ratio": 0.3,
+            "vol": 0.38
+          },
+          {
+            "kind": "wind",
+            "ratio": 0.8,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc05",
+        "narration": "En el corazón blindado reside la reina protegida por muros de arcilla tan duros como el hormigón que mantienen la humedad exacta para sobrevivir.",
+        "visual_brief": "Primer plano de la cámara real. Una reina enorme pulsa rítmicamente. Los muros a su alrededor brillan con una textura mineral sólida.",
+        "callout_text": "CÁMARA REAL",
+        "callout_sub": "NÚCLEO PROTEGIDO",
+        "sfx_events": [
+          {
+            "kind": "pop",
+            "ratio": 0.2,
+            "vol": 0.3
+          },
+          {
+            "kind": "crunch",
+            "ratio": 0.7,
+            "vol": 0.38
+          }
+        ]
+      },
+      {
+        "id": "sc06",
+        "narration": "Estas arquitectas incluso cultivan sus propios hongos en cámaras especiales que filtran el oxígeno y alimentan a toda la colonia sin descanso alguno.",
+        "visual_brief": "Corte de una cámara lateral llena de estructuras blancas similares a esponjas. Pequeñas termitas cuidan los hongos. El aire se vuelve verde claro.",
+        "callout_text": "BIO-FILTROS",
+        "callout_sub": "CULTIVO DE HONGOS",
+        "sfx_events": [
+          {
+            "kind": "stitch",
+            "ratio": 0.4,
+            "vol": 0.2
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.9,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc07",
+        "narration": "Si los humanos construyéramos a su escala nuestros edificios tendrían kilómetros de altura y se enfriarían solos sin gastar un solo vatio de energía.",
+        "visual_brief": "Comparación visual: un rascacielos humano de cristal al lado de un termitero a escala proporcional. El rascacielos se ve pequeño y frágil.",
+        "callout_text": "EFICIENCIA 100%",
+        "callout_sub": "CERO ELECTRICIDAD",
+        "sfx_events": [
+          {
+            "kind": "swoosh",
+            "ratio": 0.1,
+            "vol": 0.3
+          },
+          {
+            "kind": "slice",
+            "ratio": 0.6,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc08",
+        "narration": "La naturaleza ya resolvió el cambio climático hace millones de años. ¿Vivirías en una casa inspirada en un termitero para salvar el planeta hoy?",
+        "visual_brief": "La cámara se aleja mostrando todo el paisaje con varios termiteros. El texto final aparece en el centro con un diseño elegante.",
+        "callout_text": "¿TE MUDARÍAS?",
+        "callout_sub": "COMENTA 'SÍ' O 'NO'",
+        "sfx_events": [
+          {
+            "kind": "pop",
+            "ratio": 0.5,
+            "vol": 0.38
+          },
+          {
+            "kind": "wind",
+            "ratio": 0.9,
+            "vol": 0.2
+          }
+        ]
+      }
+    ]
   }
 ]
