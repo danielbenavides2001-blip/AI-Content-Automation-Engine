@@ -6714,5 +6714,178 @@
         ]
       }
     ]
+  },
+  {
+    "title": "¿Cómo expulsa tu cuerpo una astilla? 🪵🔬",
+    "description": "Tu piel es una fortaleza, pero cuando algo la atraviesa, se desata una guerra microscópica. Así es como tu cuerpo fabrica su propio 'cañón' para escupir intrusos. ¿Te ha pasado alguna vez? #enigmaiq #biologia #curiosidades #salud #cuerpohumano",
+    "first_comment": "¿Cuál es el objeto más raro que se te ha enterrado en la piel? 🌵🧐",
+    "visual_palette": {
+      "bg_top": "#2D1B1B",
+      "bg_mid": "#8E443D",
+      "bg_bot": "#E6A192",
+      "accent_hex": "#FFD700",
+      "accent_rgb": "255, 215, 0",
+      "backdrop_mode": "bokeh"
+    },
+    "mode": "atelier_canvas",
+    "style": "atelier_canvas",
+    "archetype": "macro_anatomy",
+    "voice_rate": "+17%",
+    "inter_pad": 0.04,
+    "id": "HF_20261229_051528_macro_",
+    "scenes": [
+      {
+        "id": "sc01",
+        "narration": "¿Sabías que tu piel es capaz de escupir objetos extraños por sí sola? Cuando una astilla atraviesa tus defensas, se activa un protocolo de eyección mecánica impresionante.",
+        "visual_brief": "Primer plano macro 2.5D de una superficie de piel humana. Una astilla de madera afilada desciende lentamente y perfora la epidermis, creando grietas radiales orgánicas.",
+        "callout_text": "INTRUSO DETECTADO",
+        "callout_sub": "CAPA EPIDÉRMICA",
+        "sfx_events": [
+          {
+            "kind": "slice",
+            "ratio": 0.35,
+            "vol": 0.38
+          },
+          {
+            "kind": "crunch",
+            "ratio": 0.85,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc02",
+        "narration": "Al instante, miles de bacterias aprovechan la brecha abierta. Tu cuerpo no solo detecta la madera, sino el ataque microscópico que viene con ella hacia tus nervios.",
+        "visual_brief": "Corte transversal anatómico. Se ven bacterias de color verde neón entrando por el hueco de la astilla mientras los filamentos nerviosos de abajo brillan en amarillo.",
+        "callout_text": "INVASIÓN BACTERIANA",
+        "callout_sub": "ALERTA INMUNE",
+        "sfx_events": [
+          {
+            "kind": "weave",
+            "ratio": 0.2,
+            "vol": 0.25
+          },
+          {
+            "kind": "swoosh",
+            "ratio": 0.7,
+            "vol": 0.35
+          }
+        ]
+      },
+      {
+        "id": "sc03",
+        "narration": "Los vasos sanguíneos cercanos se dilatan, enviando un ejército de glóbulos blancos que rodean la zona, causando ese calor y enrojecimiento que sientes en el dedo.",
+        "visual_brief": "Zoom a un capilar sanguíneo que se ensancha. Esferas blancas brillantes viajan a gran velocidad hacia el sitio de la herida rodeando la base de la astilla.",
+        "callout_text": "VASODILATACIÓN",
+        "callout_sub": "RESPUESTA TÉRMICA",
+        "sfx_events": [
+          {
+            "kind": "swoosh",
+            "ratio": 0.15,
+            "vol": 0.38
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.6,
+            "vol": 0.25
+          }
+        ]
+      },
+      {
+        "id": "sc04",
+        "narration": "Estas células liberan enzimas potentes que disuelven el tejido dañado alrededor de la madera, creando una especie de túnel lubricado para facilitar su futura salida.",
+        "visual_brief": "Partículas brillantes doradas empiezan a deshacer los bordes de la carne que toca la astilla. La madera se ve ahora más suelta dentro de un anillo de fluido.",
+        "callout_text": "LUBRICACIÓN",
+        "callout_sub": "ENZIMAS ACTIVAS",
+        "sfx_events": [
+          {
+            "kind": "drip",
+            "ratio": 0.4,
+            "vol": 0.3
+          },
+          {
+            "kind": "slice",
+            "ratio": 0.8,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc05",
+        "narration": "Se forma una acumulación de presión interna llamada pus. Aunque parezca desagradable, es el combustible biológico que empuja al intruso hacia la superficie de tu piel.",
+        "visual_brief": "Debajo de la astilla se genera una bolsa de líquido denso y amarillento que crece gradualmente, empujando la punta de la madera hacia arriba.",
+        "callout_text": "ACUMULACIÓN",
+        "callout_sub": "PRESIÓN POSITIVA",
+        "sfx_events": [
+          {
+            "kind": "dig",
+            "ratio": 0.3,
+            "vol": 0.35
+          },
+          {
+            "kind": "weave",
+            "ratio": 0.9,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc06",
+        "narration": "Con cada hora que pasa, la presión aumenta hasta que la piel se debilita en el punto más alto, dejando la astilla lista para ser expulsada finalmente.",
+        "visual_brief": "La superficie de la piel se abulta hacia afuera creando un domo de tensión. La astilla sobresale notablemente mientras el tejido circundante se estira.",
+        "callout_text": "PUNTO CRÍTICO",
+        "callout_sub": "UMBRAL DE SALIDA",
+        "sfx_events": [
+          {
+            "kind": "stitch",
+            "ratio": 0.25,
+            "vol": 0.25
+          },
+          {
+            "kind": "wind",
+            "ratio": 0.75,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc07",
+        "narration": "Es un proceso de ingeniería perfecta donde tu propio sistema inmunológico actúa como una prensa hidráulica natural para proteger tu integridad física de cualquier amenaza.",
+        "visual_brief": "La astilla sale disparada suavemente hacia arriba. Los glóbulos blancos limpian los restos de bacterias en un estallido de luz blanca sanadora.",
+        "callout_text": "EXTRACCIÓN",
+        "callout_sub": "ÉXITO BIOLÓGICO",
+        "sfx_events": [
+          {
+            "kind": "pop",
+            "ratio": 0.1,
+            "vol": 0.38
+          },
+          {
+            "kind": "swoosh",
+            "ratio": 0.5,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc08",
+        "narration": "Sin este mecanismo, una simple astilla podría causar una infección grave en pocos días. ¿Alguna vez dejaste que tu cuerpo la expulsara sola o siempre la sacas tú?",
+        "visual_brief": "La herida se cierra con un tejido rosado nuevo y limpio. Aparece una barra de porcentaje de curación llegando al cien por ciento mientras la cámara se aleja.",
+        "callout_text": "CIEN POR CIENTO",
+        "callout_sub": "SISTEMA PROTEGIDO",
+        "sfx_events": [
+          {
+            "kind": "stitch",
+            "ratio": 0.3,
+            "vol": 0.35
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.85,
+            "vol": 0.38
+          }
+        ]
+      }
+    ]
   }
 ]
