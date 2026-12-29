@@ -6887,5 +6887,178 @@
         ]
       }
     ]
+  },
+  {
+    "title": "La ciudad secreta bajo tus pies 🐜🏛️",
+    "description": "Un laberinto de ocho millones de habitantes oculto a cinco metros bajo tierra. ¿Sabías que las hormigas inventaron el aire acondicionado? 🌬️🐜 #enigmaiq #naturaleza #ciencia #animales #curiosidades",
+    "first_comment": "¿Vivirías en una ciudad bajo tierra o prefieres las alturas? 🌍🏢",
+    "visual_palette": {
+      "bg_top": "#8B4513",
+      "bg_mid": "#A0522D",
+      "bg_bot": "#3E2723",
+      "accent_hex": "#4CAF50",
+      "accent_rgb": "76, 175, 80",
+      "backdrop_mode": "bokeh"
+    },
+    "mode": "atelier_canvas",
+    "style": "atelier_canvas",
+    "archetype": "inside_diorama",
+    "voice_rate": "+17%",
+    "inter_pad": 0.04,
+    "id": "HF_20261229_222007_inside",
+    "scenes": [
+      {
+        "id": "sc01",
+        "narration": "Bajo este simple montículo de tierra se esconde una obra maestra. Una ciudad subterránea con ocho millones de habitantes y un sistema de ventilación natural perfecto.",
+        "visual_brief": "Vista inicial de un montículo de tierra seco en la superficie. La cámara desciende rápidamente atravesando el suelo para revelar un hormiguero en corte transversal iluminado.",
+        "callout_text": "8 MILLONES",
+        "callout_sub": "DE RESIDENTES",
+        "sfx_events": [
+          {
+            "kind": "swoosh",
+            "ratio": 0.05,
+            "vol": 0.3
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.6,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc02",
+        "narration": "Al cortar el terreno, descubrimos un laberinto que desciende cinco metros. Aquí arriba el sol quema a cuarenta grados, pero abajo la temperatura es siempre constante.",
+        "visual_brief": "Plano general del corte transversal. Arriba un sol brillante y flechas de calor rojas. Abajo, túneles azules que indican frescura y calma térmica.",
+        "callout_text": "5 METROS",
+        "callout_sub": "DE PROFUNDIDAD",
+        "sfx_events": [
+          {
+            "kind": "slice",
+            "ratio": 0.1,
+            "vol": 0.38
+          },
+          {
+            "kind": "wind",
+            "ratio": 0.7,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc03",
+        "narration": "Estas hormigas no comen hojas. Las usan para cultivar un hongo especial en cámaras secretas. Es la agricultura más antigua del planeta, protegida por gruesos muros.",
+        "visual_brief": "Zoom a una cámara lateral donde hormigas depositan trozos verdes. Un hongo blanco algodonoso crece en el centro. Animación de crecimiento orgánico.",
+        "callout_text": "GRANJA",
+        "callout_sub": "DE HONGOS",
+        "sfx_events": [
+          {
+            "kind": "crunch",
+            "ratio": 0.3,
+            "vol": 0.25
+          },
+          {
+            "kind": "weave",
+            "ratio": 0.8,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc04",
+        "narration": "Para que el hongo no muera, necesitan aire puro. Diseñaron chimeneas de ventilación que expulsan el dióxido de carbono, succionando oxígeno fresco desde los bordes exteriores.",
+        "visual_brief": "Flechas de flujo de aire animadas. Aire viciado naranja sube por el túnel central. Aire azul fresco entra por túneles laterales inclinados.",
+        "callout_text": "AIRE ACONDICIONADO",
+        "callout_sub": "CIEN POR CIENTO NATURAL",
+        "sfx_events": [
+          {
+            "kind": "wind",
+            "ratio": 0.2,
+            "vol": 0.3
+          },
+          {
+            "kind": "swoosh",
+            "ratio": 0.9,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc05",
+        "narration": "Incluso tienen cementerios biológicos. Las hormigas llevan los desechos y bacterias a las cámaras más profundas para evitar que una plaga destruya a la colonia entera.",
+        "visual_brief": "Cámaras en la base del diorama, lejos de las granjas. Se ven detritos oscuros. Una hormiga deja un residuo y se retira rápidamente.",
+        "callout_text": "ZONA DE RIESGO",
+        "callout_sub": "GESTIÓN DE RESIDUOS",
+        "sfx_events": [
+          {
+            "kind": "dig",
+            "ratio": 0.4,
+            "vol": 0.2
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.8,
+            "vol": 0.25
+          }
+        ]
+      },
+      {
+        "id": "sc06",
+        "narration": "En el corazón del refugio descansa la reina. Ella es protegida por miles de soldados mientras pone treinta mil huevos cada día para mantener viva la ciudad.",
+        "visual_brief": "Cámara central amplia y cálida. La reina es gigantesca comparada con las demás. Cientos de esferas blancas pequeñas se apilan a su alrededor.",
+        "callout_text": "REINA",
+        "callout_sub": "30 MIL HUEVOS / DÍA",
+        "sfx_events": [
+          {
+            "kind": "stitch",
+            "ratio": 0.3,
+            "vol": 0.2
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.7,
+            "vol": 0.15
+          }
+        ]
+      },
+      {
+        "id": "sc07",
+        "narration": "Esta estructura es tan resistente que soporta el peso de un camión. Una red de túneles colosal que se extiende por más de cincuenta metros de largo.",
+        "visual_brief": "Zoom out para ver la escala completa del hormiguero comparado con la superficie. Se dibuja una línea de medida que marca la extensión horizontal.",
+        "callout_text": "50 METROS",
+        "callout_sub": "DE INGENIERÍA",
+        "sfx_events": [
+          {
+            "kind": "crunch",
+            "ratio": 0.2,
+            "vol": 0.35
+          },
+          {
+            "kind": "dig",
+            "ratio": 0.6,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc08",
+        "narration": "La naturaleza siempre encuentra la forma de construir lo imposible sin una gota de cemento. ¿Vivirías en una ciudad bajo tierra o prefieres las alturas?",
+        "visual_brief": "La cámara vuelve a la superficie. El montículo se ve pequeño mientras el texto de la pregunta final aparece en el centro de la pantalla.",
+        "callout_text": "¿DÓNDE VIVIRÍAS?",
+        "callout_sub": "COMENTA TU ELECCIÓN",
+        "sfx_events": [
+          {
+            "kind": "swoosh",
+            "ratio": 0.1,
+            "vol": 0.3
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.5,
+            "vol": 0.38
+          }
+        ]
+      }
+    ]
   }
 ]
