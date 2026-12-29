@@ -6560,5 +6560,159 @@
         ]
       }
     ]
+  },
+  {
+    "title": "¡Tu cerebro alucina el tiempo! ⏳🧠",
+    "description": "Tu cerebro es un mentiroso profesional y aquí te explico por qué el tiempo vuela cuando envejeces. ¿Sientes que los años pasan más rápido ahora? 👇\n#ciencia #curiosidades #psicologia #tiempo #enigmaiq",
+    "first_comment": "¿Sientes que los años pasan más rápido que antes? ⏳",
+    "visual_palette": {
+      "bg_top": "#1a1a2e",
+      "bg_mid": "#16213e",
+      "bg_bot": "#0f3460",
+      "accent_hex": "#e94560",
+      "accent_rgb": "233, 69, 96",
+      "backdrop_mode": "bokeh"
+    },
+    "mode": "atelier_canvas",
+    "style": "atelier_canvas",
+    "archetype": "paradox_experiment",
+    "voice_rate": "+17%",
+    "inter_pad": 0.04,
+    "id": "HF_20261229_004214_parado",
+    "scenes": [
+      {
+        "id": "sc01",
+        "narration": "Parece que ayer tenías diez años, pero hoy miras el calendario y han pasado décadas. El tiempo no se acelera, es tu cerebro el que te engaña vilmente.",
+        "visual_brief": "Un reloj de arena digital se rompe con una cruz roja gigante (drawRedCross) mientras los números de los años pasan volando en el centro.",
+        "callout_text": "EL TIEMPO ES FALSO",
+        "callout_sub": "TU CEREBRO MIENTE",
+        "sfx_events": [
+          {
+            "kind": "swoosh",
+            "ratio": 0.05,
+            "vol": 0.3
+          },
+          {
+            "kind": "crunch",
+            "ratio": 0.8,
+            "vol": 0.38
+          }
+        ]
+      },
+      {
+        "id": "sc02",
+        "narration": "Científicos descubrieron que cuando eres niño, tu cerebro registra cada detalle nuevo como una película en alta definición, procesando mil imágenes por segundo sin esfuerzo alguno.",
+        "visual_brief": "Animación de un ojo humano capturando fotogramas que se almacenan en una matriz de datos brillante que se llena rápidamente.",
+        "callout_text": "CEREBRO EN ALTA DEF",
+        "callout_sub": "PROCESAMIENTO LENTO",
+        "sfx_events": [
+          {
+            "kind": "pop",
+            "ratio": 0.2,
+            "vol": 0.2
+          },
+          {
+            "kind": "stitch",
+            "ratio": 0.7,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc03",
+        "narration": "Pero al crecer, tu mente crea atajos. Ya no guardas cada segundo, solo guardas lo que es rutina, y lo que es rutina, para tu cerebro, simplemente no existe.",
+        "visual_brief": "Dibujo anatómico de un cerebro (drawAnatomicalBrain) donde las conexiones neuronales se vuelven grises y se simplifican en líneas rectas.",
+        "callout_text": "MECANISMO DE RUTINA",
+        "callout_sub": "EL CEREBRO SE AHORRA",
+        "sfx_events": [
+          {
+            "kind": "weave",
+            "ratio": 0.4,
+            "vol": 0.3
+          },
+          {
+            "kind": "wind",
+            "ratio": 0.9,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc04",
+        "narration": "Menos recuerdos nuevos significan que tu cerebro percibe menos eventos, y menos eventos hacen que tu memoria sienta que el tiempo pasó en un parpadeo total.",
+        "visual_brief": "Una línea de tiempo que se contrae violentamente hacia un punto central mientras las escenas de memoria se borran como agua goteando.",
+        "callout_text": "MEMORIA CONTRAÍDA",
+        "callout_sub": "MENOS EVENTOS",
+        "sfx_events": [
+          {
+            "kind": "drip",
+            "ratio": 0.3,
+            "vol": 0.38
+          },
+          {
+            "kind": "slice",
+            "ratio": 0.85,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc05",
+        "narration": "Para hackear esto, debes romper tu rutina hoy mismo. Aprende una habilidad nueva o cambia tu ruta al trabajo, así obligas a tus neuronas a grabar.",
+        "visual_brief": "Iconos de un libro, una bicicleta y una brújula que se iluminan al activarse, representando la novedad cerebral necesaria.",
+        "callout_text": "ROMPE TU RUTINA",
+        "callout_sub": "HACKEA EL TIEMPO",
+        "sfx_events": [
+          {
+            "kind": "pop",
+            "ratio": 0.4,
+            "vol": 0.3
+          },
+          {
+            "kind": "dig",
+            "ratio": 0.9,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc06",
+        "narration": "Al introducir experiencias frescas, tu cerebro vuelve a grabar en alta definición y el tiempo recupera esa sensación de durar mucho más, tal como en tu infancia.",
+        "visual_brief": "El cerebro de la escena anterior recupera colores brillantes y redes neuronales activas llenas de energía eléctrica.",
+        "callout_text": "TIEMPO LENTO",
+        "callout_sub": "VIVE MÁS",
+        "sfx_events": [
+          {
+            "kind": "ice",
+            "ratio": 0.5,
+            "vol": 0.3
+          },
+          {
+            "kind": "swoosh",
+            "ratio": 0.92,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc07",
+        "narration": "Si quieres que la vida dure, deja de vivir en piloto automático. ¿Prefieres vivir muchos años rápidos o pocos años intensos y bien recordados? Dime abajo.",
+        "visual_brief": "Un reloj de arena que se voltea, dejando caer arena de colores vibrantes sobre un fondo oscuro, con un botón de interacción grande.",
+        "callout_text": "VIVE INTENSO",
+        "callout_sub": "COMENTA ABAJO",
+        "sfx_events": [
+          {
+            "kind": "drip",
+            "ratio": 0.2,
+            "vol": 0.38
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.8,
+            "vol": 0.3
+          }
+        ]
+      }
+    ]
   }
 ]
