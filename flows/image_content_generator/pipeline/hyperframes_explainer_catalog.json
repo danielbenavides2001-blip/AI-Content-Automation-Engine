@@ -7473,5 +7473,159 @@
         "prev_country_iso": "NZ"
       }
     ]
+  },
+  {
+    "title": "¡Tus ojos te mienten al pestañear! 👁️⚡",
+    "description": "Tu cerebro borra el mundo cada vez que parpadeas. ¿Por qué no lo notas? Te explico el truco que tu mente usa para editar tu realidad. ¿Lo sabías? Comenta: ¡SÍ o NO! #ciencia #curiosidades #cerebro #mente #enigmaiq",
+    "first_comment": "¿Alguna vez sentiste que el mundo se congeló un microsegundo? 🧠✨",
+    "visual_palette": {
+      "bg_top": "#1a1a2e",
+      "bg_mid": "#16213e",
+      "bg_bot": "#0f3460",
+      "accent_hex": "#e94560",
+      "accent_rgb": "233, 69, 96",
+      "backdrop_mode": "bokeh"
+    },
+    "mode": "atelier_canvas",
+    "style": "atelier_canvas",
+    "archetype": "paradox_experiment",
+    "voice_rate": "+17%",
+    "inter_pad": 0.04,
+    "id": "HF_20261230_220952_parado",
+    "scenes": [
+      {
+        "id": "sc01",
+        "narration": "Crees que ves el mundo como una película continua, pero no es así. Cada vez que parpadeas, tu cerebro corta la transmisión y borra tu realidad visual por completo.",
+        "visual_brief": "Un ojo humano realista parpadeando en el centro. Al abrirse, aparece una X roja grande sobre el ojo (drawRedCross). Fondo oscuro con luces desenfocadas.",
+        "callout_text": "CEREBRO EDITOR",
+        "callout_sub": "PARPADEO INVISIBLE",
+        "sfx_events": [
+          {
+            "kind": "swoosh",
+            "ratio": 0.05,
+            "vol": 0.25
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.85,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc02",
+        "narration": "Hagamos la cuenta. Parpadeas unas quince veces por minuto. Eso significa que pasas casi una hora al día a oscuras, aunque tu cerebro te oculte la verdad.",
+        "visual_brief": "Matriz animada con el número 15 parpadeando, luego un reloj que acelera hasta marcar una hora completa bajo un icono de ojo cerrado.",
+        "callout_text": "60 MINUTOS",
+        "callout_sub": "CIEGOS POR DÍA",
+        "sfx_events": [
+          {
+            "kind": "drip",
+            "ratio": 0.2,
+            "vol": 0.2
+          },
+          {
+            "kind": "stitch",
+            "ratio": 0.7,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc03",
+        "narration": "La ciencia llama a esto supresión sacádica. Tu corteza cerebral desconecta los canales visuales justo antes del movimiento para evitar que veas el borrón del párpado móvil.",
+        "visual_brief": "Gráfico animado (drawAnatomicalBrain) mostrando una descarga eléctrica pasando por la corteza visual. Líneas brillantes conectando neuronas.",
+        "callout_text": "SUPRESIÓN",
+        "callout_sub": "CORTA LA SEÑAL",
+        "sfx_events": [
+          {
+            "kind": "weave",
+            "ratio": 0.3,
+            "vol": 0.2
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.9,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc04",
+        "narration": "Es un truco de edición magistral. Tu cerebro toma el fotograma previo al parpadeo y lo superpone al siguiente, creando una ilusión de continuidad que no existe realmente.",
+        "visual_brief": "Animación de dos fotogramas de película uniéndose con un efecto de pegamento digital (stitch) para formar una línea de tiempo fluida.",
+        "callout_text": "ILUSIÓN",
+        "callout_sub": "EDICIÓN CEREBRAL",
+        "sfx_events": [
+          {
+            "kind": "stitch",
+            "ratio": 0.4,
+            "vol": 0.25
+          },
+          {
+            "kind": "swoosh",
+            "ratio": 0.8,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc05",
+        "narration": "El truco para notarlo: párate frente a un espejo en una habitación oscura y mueve una linterna rápidamente. Verás que tu visión se vuelve borrosa.",
+        "visual_brief": "Un espejo iluminado tenuemente. Una mano sostiene una linterna que se mueve de izquierda a derecha dejando estelas de luz.",
+        "callout_text": "PRUEBA DEL ESPEJO",
+        "callout_sub": "HAZLO HOY",
+        "sfx_events": [
+          {
+            "kind": "wind",
+            "ratio": 0.5,
+            "vol": 0.3
+          },
+          {
+            "kind": "slice",
+            "ratio": 0.9,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc06",
+        "narration": "Pero al parpadear, el cerebro pausa esa linterna. Es la prueba definitiva de que tu mente es el mejor editor de video que jamás haya existido.",
+        "visual_brief": "El haz de luz de la linterna se congela al centro. Efecto de glitch digital sobre la imagen. La luz desaparece brevemente y vuelve.",
+        "callout_text": "TU CEREBRO MIENTE",
+        "callout_sub": "EDITOR MAESTRO",
+        "sfx_events": [
+          {
+            "kind": "crunch",
+            "ratio": 0.4,
+            "vol": 0.3
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.92,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc07",
+        "narration": "Ahora que lo sabes, cada vez que parpadees sentirás ese pequeño salto en la realidad. ¿Crees que tu cerebro te oculta algo más? Déjalo en los comentarios.",
+        "visual_brief": "El ojo del inicio vuelve a aparecer, esta vez mirando directamente a cámara. Zoom lento al iris. Fondo se desvanece a negro.",
+        "callout_text": "¿QUÉ MÁS OCULTA?",
+        "callout_sub": "COMENTA TU TEORÍA",
+        "sfx_events": [
+          {
+            "kind": "swoosh",
+            "ratio": 0.1,
+            "vol": 0.3
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.8,
+            "vol": 0.3
+          }
+        ]
+      }
+    ]
   }
 ]
