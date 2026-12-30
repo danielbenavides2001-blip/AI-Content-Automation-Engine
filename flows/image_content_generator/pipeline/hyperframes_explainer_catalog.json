@@ -7060,5 +7060,418 @@
         ]
       }
     ]
+  },
+  {
+    "title": "8 Refugios seguros ante el COLAPSO GLOBAL 🌍🛡️",
+    "description": "Si el mundo se detiene, estos países son los búnkeres naturales de la humanidad. ¿Cuál elegirías tú para sobrevivir? #Viajes #Curiosidades #Geografía #enigmaiq #Sobrevivencia",
+    "first_comment": "¿En cuál de estos 8 países te sentirías más seguro si el mundo colapsara mañana? 👇",
+    "mode": "components",
+    "style": "world_atlas",
+    "pillar": "atlas_geografia_mundial",
+    "id": "HF_20261230_034442_atlas",
+    "scenes": [
+      {
+        "narration": "Si el mundo colapsara mañana, estos ocho países serían los únicos refugios seguros para sobrevivir a una catástrofe global total.",
+        "mood": "tech_navy",
+        "component": "atlas_globe_arcs",
+        "country_iso": "NZ",
+        "country_name": "MUNDO",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "COLAPSARA",
+          "REFUGIOS"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "En el puesto ocho tenemos a Fiyi. Este archipiélago está a miles de kilómetros de cualquier continente, ofreciendo aislamiento y abundancia pesquera.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "FJ",
+        "country_name": "FIYI",
+        "rank": "8",
+        "stat_value": "300",
+        "stat_unit": "islas",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "FIYI",
+          "AISLAMIENTO"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "NZ"
+      },
+      {
+        "narration": "Sus arrecifes de coral y tierras fértiles permiten una vida autosuficiente lejos de las rutas comerciales que podrían verse interrumpidas bruscamente.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "FJ",
+        "country_name": "FIYI",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "tuvalu_atoll",
+        "media_query": "Fiji tropical island coral reef aerial view",
+        "bars": [],
+        "highlight": [
+          "AUTOSUFICIENTE"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "El puesto siete es para Bután. Protegido por las montañas de los Himalayas, su aislamiento geográfico es una fortaleza natural casi impenetrable.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "BT",
+        "country_name": "BUTÁN",
+        "rank": "7",
+        "stat_value": "38",
+        "stat_unit": "mil km2",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "BUTÁN",
+          "FORTALEZA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "FJ"
+      },
+      {
+        "narration": "Su cultura de baja dependencia tecnológica y sus valles protegidos lo convierten en un santuario ideal ante crisis industriales o energéticas globales.",
+        "mood": "cold_blue",
+        "component": "atlas_landmark_scene",
+        "country_iso": "BT",
+        "country_name": "BUTÁN",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Paro Taktsang Tiger's Nest Bhutan monastery mountains",
+        "bars": [],
+        "highlight": [
+          "SANTUARIO"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "En el seis, Chile. Específicamente su zona sur y la Patagonia, protegidas por la cordillera de los Andes y el océano más vasto.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "CL",
+        "country_name": "CHILE",
+        "rank": "6",
+        "stat_value": "4.2",
+        "stat_unit": "mil km costa",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "CHILE",
+          "PATAGONIA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "BT"
+      },
+      {
+        "narration": "Sus reservas masivas de agua dulce y climas variados permitirían la supervivencia a largo plazo mientras el resto del mundo enfrenta sequías.",
+        "mood": "cold_blue",
+        "component": "atlas_landmark_scene",
+        "country_iso": "CL",
+        "country_name": "CHILE",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Torres del Paine Patagonia Chile landscape",
+        "bars": [],
+        "highlight": [
+          "AGUA_DULCE"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Cinco, Irlanda. Una isla con suelos extremadamente fértiles y una industria agrícola capaz de alimentar a toda su población sin importar el comercio.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "IE",
+        "country_name": "IRLANDA",
+        "rank": "5",
+        "stat_value": "7",
+        "stat_unit": "millones pop",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "IRLANDA",
+          "AGRÍCOLA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "CL"
+      },
+      {
+        "narration": "Rodeada por el Atlántico, su posición estratégica la mantiene alejada de los focos de conflicto directo en la Europa continental y Asia.",
+        "mood": "tech_navy",
+        "component": "atlas_landmark_scene",
+        "country_iso": "IE",
+        "country_name": "IRLANDA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Cliffs of Moher Ireland coastal landscape",
+        "bars": [],
+        "highlight": [
+          "ESTRATÉGICA"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "En el cuatro, Suiza. Su neutralidad histórica y una red de búnkeres diseñada para proteger al cien por ciento de sus ciudadanos son legendarias.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "CH",
+        "country_name": "SUIZA",
+        "rank": "4",
+        "stat_value": "100",
+        "stat_unit": "por ciento",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "SUIZA",
+          "BÚNKERES"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "IE"
+      },
+      {
+        "narration": "Sus montañas funcionan como barreras naturales y sus infraestructuras están preparadas para operar de forma autónoma durante décadas bajo cualquier escenario bélico.",
+        "mood": "cold_blue",
+        "component": "atlas_landmark_scene",
+        "country_iso": "CH",
+        "country_name": "SUIZA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Swiss Alps mountains snow Matterhorn",
+        "bars": [],
+        "highlight": [
+          "AUTÓNOMA"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Puesto tres para Australia, enfocándonos en Tasmania. Su lejanía extrema la protege de la radiación y los conflictos masivos del hemisferio norte.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "3",
+        "stat_value": "26",
+        "stat_unit": "millones",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "TASMANIA",
+          "RADIACIÓN"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "CH"
+      },
+      {
+        "narration": "Es uno de los lugares con el aire más puro del planeta y recursos naturales vastos que garantizan una vida aislada pero próspera.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "AU",
+        "country_name": "AUSTRALIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Tasmania wilderness landscape mountains and lake",
+        "bars": [],
+        "highlight": [
+          "AIRE_PURO"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "En el dos está Islandia. Posee energía geotérmica infinita para calefacción y electricidad, además de estar situada en el remoto Atlántico Norte.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "IS",
+        "country_name": "ISLANDIA",
+        "rank": "2",
+        "stat_value": "100",
+        "stat_unit": "renovable",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "ISLANDIA",
+          "GEOTÉRMICA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "AU"
+      },
+      {
+        "narration": "Su baja densidad de población y difícil acceso por mar la convierten en un bastión de supervivencia ante cualquier colapso social masivo.",
+        "mood": "cold_blue",
+        "component": "atlas_landmark_scene",
+        "country_iso": "IS",
+        "country_name": "ISLANDIA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "custom_landmark",
+        "media_query": "Iceland waterfall Skogafoss landscape",
+        "bars": [],
+        "highlight": [
+          "BASTIÓN"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Y el número uno es Nueva Zelanda. Es el destino favorito de los multimillonarios para construir refugios por su estabilidad política y aislamiento total.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "NZ",
+        "country_name": "NUEVA ZELANDA",
+        "rank": "1",
+        "stat_value": "1",
+        "stat_unit": "ranking",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "NUEVA_ZELANDA",
+          "ESTABILIDAD"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "IS"
+      },
+      {
+        "narration": "Observa cómo Islandia y Nueva Zelanda lideran el índice de seguridad y autosuficiencia energética frente a las potencias mundiales tradicionales.",
+        "mood": "tech_navy",
+        "component": "atlas_bars_3d",
+        "country_iso": "NZ",
+        "country_name": "COMPARATIVA",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [
+          {
+            "country_iso": "NZ",
+            "label": "N. Zelanda",
+            "value": 98,
+            "display": "98",
+            "color": "#38bdf8"
+          },
+          {
+            "country_iso": "IS",
+            "label": "Islandia",
+            "value": 95,
+            "display": "95",
+            "color": "#60a5fa"
+          },
+          {
+            "country_iso": "US",
+            "label": "EE.UU.",
+            "value": 42,
+            "display": "42",
+            "color": "#ef4444"
+          }
+        ],
+        "highlight": [
+          "ÍNDICE",
+          "SEGURIDAD"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "¿En cuál de estos ocho países te sentirías más seguro si todo terminara hoy? El mundo está cambiando, elige bien tu refugio.",
+        "mood": "tech_navy",
+        "component": "atlas_globe_arcs",
+        "country_iso": "NZ",
+        "country_name": "MUNDO",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "ELIGE",
+          "REFUGIO"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "NZ"
+      }
+    ]
   }
 ]
