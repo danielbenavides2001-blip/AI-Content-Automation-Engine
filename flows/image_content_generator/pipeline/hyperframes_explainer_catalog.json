@@ -7800,5 +7800,178 @@
         ]
       }
     ]
+  },
+  {
+    "title": "La fortaleza secreta del castor 🦫❄️",
+    "description": "Afuera hace un frío mortal, pero dentro de esta mansión de barro la temperatura es perfecta. \n\nDescubre el secreto del ingeniero más brillante de la naturaleza. \n\n¿Vivirías en una casa sumergida? 👇\n\n#naturaleza #ingenieria #animales #curiosidades #enigmaiq",
+    "first_comment": "¿Crees que un castor es más inteligente que un arquitecto humano? 🏗️🦫",
+    "visual_palette": {
+      "bg_top": "#A5C9E1",
+      "bg_mid": "#4A3728",
+      "bg_bot": "#1A2E35",
+      "accent_hex": "#E67E22",
+      "accent_rgb": "230, 126, 34",
+      "backdrop_mode": "atelier"
+    },
+    "mode": "atelier_canvas",
+    "style": "atelier_canvas",
+    "archetype": "inside_diorama",
+    "voice_rate": "+17%",
+    "inter_pad": 0.04,
+    "id": "HF_20261231_215730_inside",
+    "scenes": [
+      {
+        "id": "sc01",
+        "narration": "Afuera el viento sopla a menos veinte grados bajo cero, pero bajo este muro de ramas y barro, el calor es casi tropical.",
+        "visual_brief": "Corte transversal de un paisaje nevado. Arriba hay una tormenta de nieve azulada. Abajo, el interior de la madriguera brilla con una luz naranja cálida.",
+        "callout_text": "-veinte GRADOS",
+        "callout_sub": "EXTERIOR EXTREMO",
+        "sfx_events": [
+          {
+            "kind": "wind",
+            "ratio": 0.1,
+            "vol": 0.38
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.6,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc02",
+        "narration": "Para entrar a su mansión privada, el castor debe sumergirse en el agua gélida y cruzar un túnel secreto que bloquea a cualquier depredador terrestre.",
+        "visual_brief": "Cámara bajo el agua. Se dibuja una flecha curva que muestra el trayecto desde el fondo del río hacia el interior seco de la madriguera.",
+        "callout_text": "ENTRADA SECRETA",
+        "callout_sub": "ACCESO SUBACUÁTICO",
+        "sfx_events": [
+          {
+            "kind": "drip",
+            "ratio": 0.2,
+            "vol": 0.3
+          },
+          {
+            "kind": "swoosh",
+            "ratio": 0.7,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc03",
+        "narration": "Al subir, llegamos a la cámara principal. Es un espacio seco, elevado sobre el nivel del agua y cubierto por una alfombra de astillas suaves.",
+        "visual_brief": "Zoom al interior de la cámara. Un castor se sacude el agua. El suelo tiene una textura de madera desmenuzada muy detallada.",
+        "callout_text": "CÁMARA SECA",
+        "callout_sub": "PISO AISLANTE",
+        "sfx_events": [
+          {
+            "kind": "crunch",
+            "ratio": 0.3,
+            "vol": 0.25
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.8,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc04",
+        "narration": "Las paredes son una obra maestra de ingeniería. Una mezcla de troncos y lodo sellado que atrapa el calor corporal, manteniendo el refugio siempre positivo.",
+        "visual_brief": "Primer plano del muro en sección. Se ven las capas de lodo y ramas entrelazadas. Flechas de calor circulares rebotando en las paredes.",
+        "callout_text": "MURO TÉRMICO",
+        "callout_sub": "LODO Y MADERA",
+        "sfx_events": [
+          {
+            "kind": "weave",
+            "ratio": 0.25,
+            "vol": 0.3
+          },
+          {
+            "kind": "stitch",
+            "ratio": 0.75,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc05",
+        "narration": "En la parte superior, un pequeño orificio actúa como chimenea natural, permitiendo que el aire se renueve sin dejar escapar la temperatura acumulada.",
+        "visual_brief": "La cámara se aleja para mostrar la punta de la presa. Un hilo de vapor blanco sale hacia el cielo frío mientras el aire fresco entra.",
+        "callout_text": "CHIMENEA",
+        "callout_sub": "FLUJO DE OXÍGENO",
+        "sfx_events": [
+          {
+            "kind": "wind",
+            "ratio": 0.15,
+            "vol": 0.2
+          },
+          {
+            "kind": "swoosh",
+            "ratio": 0.6,
+            "vol": 0.15
+          }
+        ]
+      },
+      {
+        "id": "sc06",
+        "narration": "Bajo el suelo, guardan su despensa de invierno. Ramas de sauce y álamo clavadas en el lodo del fondo para comer sin salir a la superficie.",
+        "visual_brief": "Corte inferior en el agua. Se ven cientos de ramas verticales clavadas en el lecho del río, justo al lado de la entrada.",
+        "callout_text": "DESPENSA",
+        "callout_sub": "COMIDA CONGELADA",
+        "sfx_events": [
+          {
+            "kind": "dig",
+            "ratio": 0.3,
+            "vol": 0.25
+          },
+          {
+            "kind": "ice",
+            "ratio": 0.8,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc07",
+        "narration": "Esta fortaleza es tan sólida que puede soportar el peso de un oso pardo sin colapsar, protegiendo a la familia durante meses de oscuridad.",
+        "visual_brief": "Vista exterior. Un oso camina sobre la estructura de palos. La estructura no se mueve ni un milímetro. La familia descansa abajo.",
+        "callout_text": "MIL KILOS",
+        "callout_sub": "RESISTENCIA TOTAL",
+        "sfx_events": [
+          {
+            "kind": "crunch",
+            "ratio": 0.4,
+            "vol": 0.3
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.9,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc08",
+        "narration": "El castor es el único animal, además del humano, capaz de modificar un ecosistema entero para sobrevivir. ¿Vivirías en una casa así?",
+        "visual_brief": "Dron alejándose de la presa para mostrar cómo ha creado un lago enorme donde antes solo había un hilo de agua.",
+        "callout_text": "INGENIERO",
+        "callout_sub": "MAESTRO DEL AGUA",
+        "sfx_events": [
+          {
+            "kind": "swoosh",
+            "ratio": 0.2,
+            "vol": 0.3
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.8,
+            "vol": 0.38
+          }
+        ]
+      }
+    ]
   }
 ]
