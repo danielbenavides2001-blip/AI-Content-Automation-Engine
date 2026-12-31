@@ -7627,5 +7627,178 @@
         ]
       }
     ]
+  },
+  {
+    "title": "¿Cómo tu sangre se vuelve SÓLIDA? 🩸🛡️",
+    "description": "Tu cuerpo tiene un equipo de ingeniería secreta que teje redes invisibles para evitar que te vacíes. Mira este milagro biológico en primer plano. ¿Eres de los que se arrancan las costras? 👇 #curiosidades #biologia #cuerpo humano #medicina #enigmaiq",
+    "first_comment": "¿Alguna vez te has preguntado cómo sabe tu sangre exactamente cuándo detenerse? 🤔🩸",
+    "visual_palette": {
+      "bg_top": "#2a0505",
+      "bg_mid": "#5e0b0b",
+      "bg_bot": "#1a0202",
+      "accent_hex": "#ffd700",
+      "accent_rgb": "255, 215, 0",
+      "backdrop_mode": "bokeh"
+    },
+    "mode": "atelier_canvas",
+    "style": "atelier_canvas",
+    "archetype": "macro_anatomy",
+    "voice_rate": "+17%",
+    "inter_pad": 0.04,
+    "id": "HF_20261231_035442_macro_",
+    "scenes": [
+      {
+        "id": "sc01",
+        "narration": "Cuando te cortas, tu cuerpo no solo sangra; inicia una carrera desesperada de ingeniería biológica para evitar que te vacíes por completo en pocos minutos.",
+        "visual_brief": "Corte transversal de un vaso sanguíneo con flujo rápido. Una grieta se abre en la pared y los glóbulos rojos empiezan a escapar hacia el fondo oscuro.",
+        "callout_text": "ALERTA DE FUGA",
+        "callout_sub": "SISTEMA ACTIVADO",
+        "sfx_events": [
+          {
+            "kind": "swoosh",
+            "ratio": 0.05,
+            "vol": 0.3
+          },
+          {
+            "kind": "slice",
+            "ratio": 0.4,
+            "vol": 0.38
+          }
+        ]
+      },
+      {
+        "id": "sc02",
+        "narration": "Primero, miles de diminutos fragmentos llamados plaquetas viajan a toda velocidad hacia la grieta, pegándose entre sí como un pegamento vivo e instantáneo.",
+        "visual_brief": "Zoom macro a partículas doradas (plaquetas) que chocan contra los bordes de la herida, acumulándose y cambiando de forma para sellar el agujero.",
+        "callout_text": "FASE UNO",
+        "callout_sub": "TAPÓN PLAQUETARIO",
+        "sfx_events": [
+          {
+            "kind": "pop",
+            "ratio": 0.2,
+            "vol": 0.25
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.6,
+            "vol": 0.35
+          }
+        ]
+      },
+      {
+        "id": "sc03",
+        "narration": "Pero el pegamento no basta. Una cascada química transforma proteínas líquidas en hilos de fibrina, una red ultra resistente que empieza a tejerse sobre la herida.",
+        "visual_brief": "Capa 2.5D donde aparecen filamentos blancos translúcidos que se cruzan entre sí, creando una malla sobre las plaquetas doradas.",
+        "callout_text": "TEJIDO VIVO",
+        "callout_sub": "FIBRINA ACTIVA",
+        "sfx_events": [
+          {
+            "kind": "weave",
+            "ratio": 0.3,
+            "vol": 0.38
+          },
+          {
+            "kind": "weave",
+            "ratio": 0.8,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc04",
+        "narration": "Esta red actúa como una malla de pesca microscópica, atrapando glóbulos rojos que intentaban escapar, solidificando la estructura en cuestión de segundos.",
+        "visual_brief": "Glóbulos rojos esféricos quedan atrapados en la red blanca. La estructura se vuelve densa y cambia de color rojo brillante a un tono más oscuro.",
+        "callout_text": "90% SELLADO",
+        "callout_sub": "BLOQUEO TOTAL",
+        "sfx_events": [
+          {
+            "kind": "stitch",
+            "ratio": 0.25,
+            "vol": 0.35
+          },
+          {
+            "kind": "swoosh",
+            "ratio": 0.7,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc05",
+        "narration": "Entonces ocurre lo increíble: la red se contrae con una fuerza brutal, tirando de los bordes de tu piel para cerrar el espacio físicamente.",
+        "visual_brief": "La malla de fibrina se tensa y se encoge. Los bordes de la herida (tejido rosado) se acercan visiblemente, cerrando la brecha.",
+        "callout_text": "CONTRACCIÓN",
+        "callout_sub": "CIERRE MECÁNICO",
+        "sfx_events": [
+          {
+            "kind": "stitch",
+            "ratio": 0.1,
+            "vol": 0.38
+          },
+          {
+            "kind": "wind",
+            "ratio": 0.6,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc06",
+        "narration": "Por fuera, lo que ves es una costra seca, pero por dentro, miles de células constructoras usan ese andamio para regenerar tejido nuevo y sano.",
+        "visual_brief": "Transición de la vista interna a la superficie de la piel. Se forma una textura rugosa y marrón (costra) mientras por debajo se ven luces de reconstrucción.",
+        "callout_text": "DÍA DOS",
+        "callout_sub": "RECONSTRUCCIÓN",
+        "sfx_events": [
+          {
+            "kind": "crunch",
+            "ratio": 0.3,
+            "vol": 0.38
+          },
+          {
+            "kind": "dig",
+            "ratio": 0.7,
+            "vol": 0.25
+          }
+        ]
+      },
+      {
+        "id": "sc07",
+        "narration": "Una vez que el muro está firme, tu cuerpo libera enzimas que disuelven la red, reciclando cada hilo para que la sangre fluya libre otra vez.",
+        "visual_brief": "La red de fibrina se disuelve en pequeñas gotas líquidas. El flujo sanguíneo vuelve a la normalidad bajo una piel ya reparada.",
+        "callout_text": "LIMPIEZA",
+        "callout_sub": "FLUJO RESTAURADO",
+        "sfx_events": [
+          {
+            "kind": "drip",
+            "ratio": 0.4,
+            "vol": 0.3
+          },
+          {
+            "kind": "swoosh",
+            "ratio": 0.8,
+            "vol": 0.38
+          }
+        ]
+      },
+      {
+        "id": "sc08",
+        "narration": "Tu cuerpo es una fábrica de reparaciones que nunca descansa. ¿Eres de los que dejan que la costra caiga sola o te gana la tentación de arrancarla?",
+        "visual_brief": "Zoom out final mostrando el brazo sano. Aparece una barra de porcentaje que llega al cien por ciento junto a la pregunta final.",
+        "callout_text": "100% SANO",
+        "callout_sub": "¿LA ARRANCAS?",
+        "sfx_events": [
+          {
+            "kind": "pop",
+            "ratio": 0.1,
+            "vol": 0.3
+          },
+          {
+            "kind": "swoosh",
+            "ratio": 0.9,
+            "vol": 0.38
+          }
+        ]
+      }
+    ]
   }
 ]
