@@ -8304,5 +8304,178 @@
         "prev_country_iso": "JP"
       }
     ]
+  },
+  {
+    "title": "¿Por qué no olvidas tus ERRORES? 🧠❌",
+    "description": "Tu cerebro no es masoquista, está diseñado para no dejarte dormir por un error de hace cinco años. Descubre el Efecto Zeigarnik y cómo apagarlo hoy mismo. #enigmaiq #psicologia #cerebro #curiosidades #productividad",
+    "first_comment": "¿Prefieres olvidar tus peores errores o recordar todos tus aciertos? 👇🧠",
+    "visual_palette": {
+      "bg_top": "#0F172A",
+      "bg_mid": "#1E1B4B",
+      "bg_bot": "#312E81",
+      "accent_hex": "#F43F5E",
+      "accent_rgb": "244, 63, 94",
+      "backdrop_mode": "bokeh"
+    },
+    "mode": "atelier_canvas",
+    "style": "atelier_canvas",
+    "archetype": "paradox_experiment",
+    "voice_rate": "+17%",
+    "inter_pad": 0.04,
+    "id": "HF_20270101_222047_parado",
+    "scenes": [
+      {
+        "id": "sc01",
+        "narration": "Son las tres de la mañana y tu cerebro decide recordarte ese comentario ridículo que hiciste en dos mil diecinueve. ¿Por qué recordamos mejor un error que mil aciertos?",
+        "visual_brief": "Un personaje estilizado en su cama mirando al techo. Burbujas de pensamiento oscuras emergen con textos borrosos de 'ERROR' y 'VERGÜENZA' vibrando.",
+        "callout_text": "TRES A.M.",
+        "callout_sub": "MEMORIA INVASIVA",
+        "sfx_events": [
+          {
+            "kind": "wind",
+            "ratio": 0.1,
+            "vol": 0.3
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.6,
+            "vol": 0.38
+          }
+        ]
+      },
+      {
+        "id": "sc02",
+        "narration": "No es que tengas mala memoria o seas pesimista. drawRedCross. La ciencia demuestra que tu mente odia los bucles abiertos y los finales sin resolver.",
+        "visual_brief": "Aparece un sello rojo de 'ERROR' sobre una foto de un cerebro. Se dibuja una X roja gigante (drawRedCross) que tacha la palabra 'PESIMISMO'.",
+        "callout_text": "MITO FALSO",
+        "callout_sub": "DISEÑO EVOLUTIVO",
+        "sfx_events": [
+          {
+            "kind": "slice",
+            "ratio": 0.2,
+            "vol": 0.38
+          },
+          {
+            "kind": "crunch",
+            "ratio": 0.7,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc03",
+        "narration": "En mil novecientos veintisiete, Bluma Zeigarnik notó algo extraño: los camareros recordaban pedidos complejos perfectamente, pero los olvidaban al instante tras entregar la cuenta.",
+        "visual_brief": "Animación de un camarero con una bandeja llena de platos que brillan. Al entregar un ticket de papel, los platos de su memoria se desvanecen.",
+        "callout_text": "AÑO 1927",
+        "callout_sub": "EFECTO ZEIGARNIK",
+        "sfx_events": [
+          {
+            "kind": "swoosh",
+            "ratio": 0.3,
+            "vol": 0.2
+          },
+          {
+            "kind": "stitch",
+            "ratio": 0.8,
+            "vol": 0.38
+          }
+        ]
+      },
+      {
+        "id": "sc04",
+        "narration": "Su experimento reveló que el cerebro retiene un noventa por ciento más de información sobre tareas interrumpidas que sobre aquellas que ya terminamos con éxito.",
+        "visual_brief": "Gráfico de barras comparativo. La barra de 'TAREAS PENDIENTES' sube hasta el noventa por ciento mientras la de 'LOGROS' cae al suelo.",
+        "callout_text": "90% MÁS",
+        "callout_sub": "RETENCIÓN ACTIVA",
+        "sfx_events": [
+          {
+            "kind": "pop",
+            "ratio": 0.4,
+            "vol": 0.3
+          },
+          {
+            "kind": "swoosh",
+            "ratio": 0.9,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc05",
+        "narration": "drawAnatomicalBrain. Tu amígdala interpreta el error como una amenaza pendiente. Mantiene el recuerdo encendido para que no lo repitas, consumiendo energía mental sin parar.",
+        "visual_brief": "Se dibuja un cerebro anatómico (drawAnatomicalBrain). El centro del cerebro parpadea en rojo como una alarma eléctrica que envía pulsos a los ojos.",
+        "callout_text": "AMÍGDALA",
+        "callout_sub": "ALERTA ROJA",
+        "sfx_events": [
+          {
+            "kind": "weave",
+            "ratio": 0.2,
+            "vol": 0.38
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.7,
+            "vol": 0.38
+          }
+        ]
+      },
+      {
+        "id": "sc06",
+        "narration": "Por eso tus éxitos se sienten efímeros, pero ese error de hace cinco años brilla con fuerza. Tu cerebro ya cerró la carpeta de lo que hiciste bien.",
+        "visual_brief": "Una estantería de archivos. Las carpetas doradas de 'ÉXITOS' se cierran y guardan, mientras una carpeta roja de 'ERROR' se queda abierta y ardiendo.",
+        "callout_text": "BUCLE ABIERTO",
+        "callout_sub": "ENERGÍA MENTAL",
+        "sfx_events": [
+          {
+            "kind": "crunch",
+            "ratio": 0.4,
+            "vol": 0.3
+          },
+          {
+            "kind": "swoosh",
+            "ratio": 0.8,
+            "vol": 0.38
+          }
+        ]
+      },
+      {
+        "id": "sc07",
+        "narration": "El truco para dormir hoy: escribe ese error o tarea pendiente en un papel. Al externalizarlo, engañas al cerebro haciéndole creer que el proceso ha comenzado.",
+        "visual_brief": "Una mano escribe rápidamente en una libreta física. Al terminar de escribir, el brillo rojo del cerebro de la escena anterior se apaga.",
+        "callout_text": "TRUCO REAL",
+        "callout_sub": "CIERRA EL BUCLE",
+        "sfx_events": [
+          {
+            "kind": "stitch",
+            "ratio": 0.3,
+            "vol": 0.38
+          },
+          {
+            "kind": "ice",
+            "ratio": 0.8,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc08",
+        "narration": "Engaña a tu instinto y recupera tu paz. ¿Qué es lo que más te cuesta olvidar de tu pasado? Elige: ¿Un error social o un fracaso laboral?",
+        "visual_brief": "El personaje inicial ahora duerme tranquilo. Dos botones grandes aparecen en pantalla: 'ERROR SOCIAL' y 'FRACASO LABORAL'.",
+        "callout_text": "¿CUÁL TE PESA?",
+        "callout_sub": "COMENTA ABAJO",
+        "sfx_events": [
+          {
+            "kind": "pop",
+            "ratio": 0.5,
+            "vol": 0.38
+          },
+          {
+            "kind": "swoosh",
+            "ratio": 0.9,
+            "vol": 0.3
+          }
+        ]
+      }
+    ]
   }
 ]
