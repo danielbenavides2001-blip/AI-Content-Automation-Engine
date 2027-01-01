@@ -7973,5 +7973,336 @@
         ]
       }
     ]
+  },
+  {
+    "title": "Toda tu vida has visto el mapa del mundo de forma incorrecta. 🌍❌",
+    "description": "El mapa de Mercator nos ha engañado por siglos alterando los tamaños reales. ¿Es hora de cambiar nuestra perspectiva global?\n\n¿Qué país te sorprende más su tamaño real? 👇\n#Mapas #Geografia #Curiosidades #Mentiras #enigmaiq",
+    "first_comment": "¿Sabías que Groenlandia es más pequeña que África? ¿Qué otro país creías gigante? 👇",
+    "mode": "components",
+    "style": "world_atlas",
+    "pillar": "atlas_geografia_mundial",
+    "id": "HF_20270101_040148_atlas",
+    "scenes": [
+      {
+        "narration": "Toda tu vida has visto el mapa del mundo de forma totalmente incorrecta. El secreto está en una proyección matemática.",
+        "mood": "tech_navy",
+        "component": "atlas_globe_arcs",
+        "country_iso": "GL",
+        "country_name": "Groenlandia",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "MAPA",
+          "INCORRECTA"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Gerardus Mercator creó este mapa en mil quinientos sesenta y nueve, diseñado para que los barcos navegaran en línea recta.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "BE",
+        "country_name": "Bélgica",
+        "rank": "",
+        "stat_value": "1569",
+        "stat_unit": "año",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "MERCATOR",
+          "MERCATOR"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "GL"
+      },
+      {
+        "narration": "El problema es que para mantener los ángulos rectos, la proyección infla drásticamente el tamaño de los países cerca de los polos.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "CA",
+        "country_name": "Canadá",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "POLOS",
+          "INFLA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "BE"
+      },
+      {
+        "narration": "Mira esto: Groenlandia parece ser una isla gigantesca, casi tan grande como todo el continente africano en tu mapa escolar.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "GL",
+        "country_name": "Groenlandia",
+        "rank": "",
+        "stat_value": "2.1",
+        "stat_unit": "millones km2",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "GROENLANDIA",
+          "AFRICANO"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "CA"
+      },
+      {
+        "narration": "Pero en realidad, la realidad es muy distinta. África es catorce veces más grande que Groenlandia en superficie real.",
+        "mood": "sun_gold",
+        "component": "atlas_bars_3d",
+        "country_iso": "DZ",
+        "country_name": "África",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [
+          {
+            "country_iso": "GL",
+            "label": "Groenlandia",
+            "value": 2.1,
+            "display": "2.1",
+            "color": "#38bdf8"
+          },
+          {
+            "country_iso": "DZ",
+            "label": "África",
+            "value": 30.3,
+            "display": "30.3",
+            "color": "#f59e0b"
+          }
+        ],
+        "highlight": [
+          "REALIDAD",
+          "SUPERFICIE"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "Esta distorsión visual ha moldeado nuestra percepción geopolítica durante siglos, haciendo que el norte parezca mucho más importante.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "RU",
+        "country_name": "Rusia",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "wide",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "DISTORSIÓN",
+          "GEOPOLÍTICA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "GL"
+      },
+      {
+        "narration": "Incluso países como Brasil, que está justo en el ecuador, sufren menos distorsión y parecen más pequeños de lo que son.",
+        "mood": "sun_gold",
+        "component": "atlas_landmark_scene",
+        "country_iso": "BR",
+        "country_name": "Brasil",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "christ_rio",
+        "media_query": "Christ the Redeemer Rio de Janeiro aerial view",
+        "bars": [],
+        "highlight": [
+          "BRASIL",
+          "ECUADOR"
+        ],
+        "custom_svg": ""
+      },
+      {
+        "narration": "La proyección Mercator es excelente para navegación marítima, pero pésima para entender la verdadera escala de nuestro mundo.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "GB",
+        "country_name": "Reino Unido",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "NAVEGACIÓN",
+          "MARÍTIMA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "RU"
+      },
+      {
+        "narration": "Es un mapa diseñado para navegantes, no para geógrafos ni para ciudadanos que quieren ver la verdad del globo terrestre.",
+        "mood": "tech_navy",
+        "component": "atlas_globe_arcs",
+        "country_iso": "ES",
+        "country_name": "España",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "NAVEGANTES",
+          "GLOBO"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "GB"
+      },
+      {
+        "narration": "La próxima vez que mires un mapa en tu pared, recuerda que el norte ha sido magnificado por una fórmula del siglo dieciséis.",
+        "mood": "sun_gold",
+        "component": "atlas_country_focus",
+        "country_iso": "NO",
+        "country_name": "Noruega",
+        "rank": "",
+        "stat_value": "16",
+        "stat_unit": "siglo",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "MAGNIFICADO",
+          "FÓRMULA"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "ES"
+      },
+      {
+        "narration": "Existen alternativas como la proyección de Gall-Peters, que preserva el tamaño real de las masas de tierra con exactitud técnica.",
+        "mood": "cold_blue",
+        "component": "atlas_country_focus",
+        "country_iso": "DE",
+        "country_name": "Alemania",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "GALL-PETERS",
+          "EXACTITUD"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "NO"
+      },
+      {
+        "narration": "Pero Mercator se quedó, porque es más fácil de imprimir y se ajusta mejor a nuestras pantallas rectangulares de uso diario.",
+        "mood": "tech_navy",
+        "component": "atlas_country_focus",
+        "country_iso": "US",
+        "country_name": "Estados Unidos",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "country",
+        "show_arcs": false,
+        "landmark": "statue_liberty_ny",
+        "media_query": "New York City skyline sunset aerial",
+        "bars": [],
+        "highlight": [
+          "MERCATOR",
+          "IMPRIMIR"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "DE"
+      },
+      {
+        "narration": "La geografía es mucho más que líneas en un papel, es la historia de cómo entendemos nuestro lugar en el espacio.",
+        "mood": "sun_gold",
+        "component": "atlas_globe_arcs",
+        "country_iso": "JP",
+        "country_name": "Japón",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "gold_glow",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "GEOGRAFÍA",
+          "ESPACIO"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "US"
+      },
+      {
+        "narration": "Ahora que conoces la verdad, ¿mirarás el mapa con los mismos ojos o buscarás una representación más fiel y real?",
+        "mood": "tech_navy",
+        "component": "atlas_globe_arcs",
+        "country_iso": "AU",
+        "country_name": "Australia",
+        "rank": "",
+        "stat_value": "",
+        "stat_unit": "",
+        "highlight_mode": "flag",
+        "zoom_level": "far",
+        "show_arcs": true,
+        "landmark": "",
+        "media_query": "",
+        "bars": [],
+        "highlight": [
+          "VERDAD",
+          "REPRESENTACIÓN"
+        ],
+        "custom_svg": "",
+        "prev_country_iso": "JP"
+      }
+    ]
   }
 ]
