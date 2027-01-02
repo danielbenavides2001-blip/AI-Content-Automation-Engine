@@ -8477,5 +8477,159 @@
         ]
       }
     ]
+  },
+  {
+    "title": "¡Por qué tu lengua se quema con el café! 👅🔥",
+    "description": "Tu lengua tiene un mecanismo de defensa que se vuelve en tu contra al beber algo caliente. \n¿Te ha pasado que pierdes el sentido del gusto por días? Comenta 'quemado' si te ha ocurrido. #cuerpo #biologia #curiosidades #ciencia #enigmaiq",
+    "first_comment": "¿Cuál es la bebida más caliente que has tomado? ☕🥵",
+    "visual_palette": {
+      "bg_top": "#2a0800",
+      "bg_mid": "#8b0000",
+      "bg_bot": "#ff4500",
+      "accent_hex": "#ffcc00",
+      "accent_rgb": "255, 204, 0",
+      "backdrop_mode": "bokeh"
+    },
+    "mode": "atelier_canvas",
+    "style": "atelier_canvas",
+    "archetype": "macro_anatomy",
+    "voice_rate": "+17%",
+    "inter_pad": 0.04,
+    "id": "HF_20270102_034415_macro_",
+    "scenes": [
+      {
+        "id": "sc01",
+        "narration": "Ese sorbo de café hirviendo te duele, pero lo que realmente está pasando en tu lengua es una batalla microscópica de temperaturas extremas que destruye tus papilas gustativas instantáneamente.",
+        "visual_brief": "Macro extremo de una gota de café cayendo sobre una superficie rosada rugosa (papilas gustativas) que se contrae violentamente al contacto.",
+        "callout_text": "ERROR TÉRMICO",
+        "callout_sub": "TEMPERATURA CRÍTICA",
+        "sfx_events": [
+          {
+            "kind": "swoosh",
+            "ratio": 0.05,
+            "vol": 0.3
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.8,
+            "vol": 0.38
+          }
+        ]
+      },
+      {
+        "id": "sc02",
+        "narration": "Tu lengua está cubierta por diez mil receptores sensoriales. Al tocar el líquido caliente, las proteínas de tus células se desnaturalizan, perdiendo su forma original y dejando de funcionar.",
+        "visual_brief": "Animación 3D de una papila gustativa como un pilar que se deforma y se derrite como cera al contacto con una onda de calor rojiza.",
+        "callout_text": "DIEZ MIL RECEPTORES",
+        "callout_sub": "ESTRUCTURA DAÑADA",
+        "sfx_events": [
+          {
+            "kind": "drip",
+            "ratio": 0.3,
+            "vol": 0.3
+          },
+          {
+            "kind": "slice",
+            "ratio": 0.7,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc03",
+        "narration": "Inmediatamente, el cuerpo envía una señal de alerta al cerebro. El dolor que sientes es el aviso de que el tejido vivo ha sido cocinado en menos de un segundo.",
+        "visual_brief": "Zoom a nivel celular donde los núcleos de las células brillan en color neón antes de apagarse, con líneas de pulso eléctrico viajando hacia arriba.",
+        "callout_text": "ALERTA CEREBRAL",
+        "callout_sub": "DAÑO TISULAR",
+        "sfx_events": [
+          {
+            "kind": "pop",
+            "ratio": 0.2,
+            "vol": 0.38
+          },
+          {
+            "kind": "swoosh",
+            "ratio": 0.9,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc04",
+        "narration": "La inflamación llega en menos de un minuto. Tus vasos sanguíneos se dilatan para intentar enfriar la zona, lo que provoca esa hinchazón tan característica que sientes después.",
+        "visual_brief": "Corte transversal de la lengua donde se ven los capilares ensanchándose y bombeando fluido rápidamente bajo la superficie de la piel.",
+        "callout_text": "INFLAMACIÓN",
+        "callout_sub": "EFECTO ENFRIADOR",
+        "sfx_events": [
+          {
+            "kind": "weave",
+            "ratio": 0.4,
+            "vol": 0.3
+          },
+          {
+            "kind": "drip",
+            "ratio": 0.8,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc05",
+        "narration": "Por eso, durante los próximos dos o tres días, tu comida sabe extraña o insípida. Tus papilas están en proceso de regeneración total, esperando a recuperar su sensibilidad.",
+        "visual_brief": "Vista macro de nuevas células creciendo desde la base, reemplazando a las células grises y dañadas que se desprenden suavemente.",
+        "callout_text": "REGENERACIÓN",
+        "callout_sub": "TRES DÍAS DE ESPERA",
+        "sfx_events": [
+          {
+            "kind": "stitch",
+            "ratio": 0.5,
+            "vol": 0.3
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.9,
+            "vol": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sc06",
+        "narration": "Lo fascinante es que la lengua es uno de los tejidos con mayor velocidad de curación en todo el cuerpo humano, gracias a su alta irrigación sanguínea constante.",
+        "visual_brief": "Comparación visual: una red de venas vibrantes a la izquierda versus una piel seca a la derecha. La lengua se ilumina con una red dorada.",
+        "callout_text": "CURA VELOZ",
+        "callout_sub": "ALTO FLUJO SANGUÍNEO",
+        "sfx_events": [
+          {
+            "kind": "swoosh",
+            "ratio": 0.2,
+            "vol": 0.3
+          },
+          {
+            "kind": "weave",
+            "ratio": 0.7,
+            "vol": 0.3
+          }
+        ]
+      },
+      {
+        "id": "sc07",
+        "narration": "Así que, la próxima vez que bebas algo hirviendo, recuerda que tu cuerpo está sacrificando sus sensores para protegerte. ¿Prefieres esperar a que se enfríe o arriesgarte?",
+        "visual_brief": "Plano final: una taza de café humeante que se aleja mientras la lengua sana totalmente, dejando ver una barra de progreso completada al cien por ciento.",
+        "callout_text": "100% SANO",
+        "callout_sub": "¿ESPERAS O BEBES?",
+        "sfx_events": [
+          {
+            "kind": "ice",
+            "ratio": 0.3,
+            "vol": 0.3
+          },
+          {
+            "kind": "pop",
+            "ratio": 0.9,
+            "vol": 0.38
+          }
+        ]
+      }
+    ]
   }
 ]
